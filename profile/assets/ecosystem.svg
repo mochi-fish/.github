@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 372" width="920" height="372" role="img" aria-label="mochi-fish 开源生态与四个单一负责人">
+  <defs>
+    <marker id="ec-main" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2A78D6"/>
+    </marker>
+    <marker id="ec-ledger" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1BAF7A"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Editorial Surface (matches baka.studio/p/sessionless-architecture palette) -->
+  <rect x="4" y="4" width="912" height="364" rx="14" fill="#F2F6F7" stroke="#D3DCE0" stroke-width="1.5"/>
+
+  <!-- Header & Semantic Legend -->
+  <text x="32" y="36" font-family="'Noto Serif SC', 'Songti SC', 'PingFang SC', 'Microsoft YaHei', serif" font-size="16.5" font-weight="700" fill="#0E1C24">mochi-fish 开源生态 · 四个单一负责人</text>
+  <rect x="536" y="25" width="14" height="3.5" rx="1.75" fill="#2A78D6"/>
+  <text x="556" y="34" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3F4F59">主链与成长</text>
+  <rect x="632" y="25" width="14" height="3.5" rx="1.75" fill="#EB6834"/>
+  <text x="652" y="34" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3F4F59">受众边界</text>
+  <rect x="716" y="25" width="14" height="3.5" rx="1.75" fill="#1BAF7A"/>
+  <text x="736" y="34" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3F4F59">模型外证据账 · 原物层</text>
+  <line x1="32" y1="50" x2="888" y2="50" stroke="#D3DCE0" stroke-width="1"/>
+
+  <!-- Column 0: Incoming Channels -->
+  <rect x="32" y="66" width="174" height="214" rx="10" fill="#FCFDFD" stroke="#A9B7BE" stroke-width="1.25"/>
+  <text x="119" y="91" text-anchor="middle" font-family="'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif" font-size="14" font-weight="700" fill="#0E1C24">外面的世界</text>
+  <text x="119" y="109" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#62717A">来话带着信封进入 DSH</text>
+
+  <rect x="46" y="122" width="146" height="32" rx="8" fill="#E4EEFB" stroke="#2A78D6" stroke-width="1.2"/>
+  <text x="119" y="142" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#0E1C24">主人私聊 · 桌面 [-a]</text>
+
+  <rect x="46" y="162" width="146" height="32" rx="8" fill="#FDEAE1" stroke="#EB6834" stroke-width="1.2"/>
+  <text x="119" y="182" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#0E1C24">群聊 @ · 来客 [-m]</text>
+
+  <rect x="46" y="202" width="146" height="32" rx="8" fill="#FDEAE1" stroke="#EB6834" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="119" y="222" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="600" fill="#0E1C24">主人含他人引用 [-x]</text>
+
+  <text x="119" y="260" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5" fill="#62717A">DSH · OneBot · Bilibili</text>
+
+  <line x1="206" y1="173" x2="234" y2="173" stroke="#2A78D6" stroke-width="1.8" marker-end="url(#ec-main)"/>
+
+  <!-- Column 1: dsh-fish -->
+  <rect x="240" y="66" width="194" height="214" rx="10" fill="#FCFDFD" stroke="#2A78D6" stroke-width="1.5"/>
+  <rect x="240" y="66" width="194" height="42" rx="10" fill="#E4EEFB"/>
+  <rect x="240" y="96" width="194" height="12" fill="#E4EEFB"/>
+  <text x="337" y="87" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#0E1C24">dsh-fish</text>
+  <text x="337" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#2A78D6">人格诞生与成长插件</text>
+
+  <text x="256" y="132" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0E1C24">• 从空白出发，无面板捏人设</text>
+  <text x="256" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 自主刷 B 站 · 留作品 · 便条</text>
+  <text x="256" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 睡前反思 · 立场固化与检验</text>
+  <text x="256" y="204" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 到点叫醒她 · 本地事件流</text>
+
+  <rect x="256" y="240" width="162" height="26" rx="6" fill="#E9EFF1"/>
+  <text x="337" y="257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#3F4F59">管「她是谁、如何长大」</text>
+
+  <line x1="434" y1="173" x2="462" y2="173" stroke="#2A78D6" stroke-width="1.8" marker-start="url(#ec-main)" marker-end="url(#ec-main)"/>
+
+  <!-- Column 2: fish-sessionless (Bridge + fish-ledger) -->
+  <rect x="468" y="66" width="214" height="214" rx="10" fill="#FCFDFD" stroke="#EB6834" stroke-width="1.75"/>
+  <rect x="468" y="66" width="214" height="42" rx="10" fill="#FDEAE1"/>
+  <rect x="468" y="96" width="214" height="12" fill="#FDEAE1"/>
+  <text x="575" y="87" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#0E1C24">fish-sessionless</text>
+  <text x="575" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C94E1E">桥 local-bridge + 证据账 fish-ledger</text>
+
+  <text x="484" y="132" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0E1C24">• 一份生活史：终身只住主会话</text>
+  <text x="484" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 主链照旧；群/来客走受众链</text>
+  <text x="484" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 受众工具门：出错一律按「不给」</text>
+  <text x="484" y="204" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 隐私扫描 · 规则包 · 合成评测</text>
+
+  <rect x="484" y="240" width="182" height="26" rx="6" fill="#FDEAE1"/>
+  <text x="575" y="257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#B84316">管「每次只带眼前合适的部分」</text>
+
+  <line x1="682" y1="173" x2="710" y2="173" stroke="#2A78D6" stroke-width="1.8" marker-start="url(#ec-main)" marker-end="url(#ec-main)"/>
+
+  <!-- Column 3: trillion-context -->
+  <rect x="716" y="66" width="172" height="214" rx="10" fill="#FCFDFD" stroke="#1BAF7A" stroke-width="1.5"/>
+  <rect x="716" y="66" width="172" height="42" rx="10" fill="#E0F4EC"/>
+  <rect x="716" y="96" width="172" height="12" fill="#E0F4EC"/>
+  <text x="802" y="87" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#0E1C24">trillion-context</text>
+  <text x="802" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#138A5F">陪伴向上下文管理代理</text>
+
+  <text x="730" y="132" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0E1C24">• 越线只催自折、不代写</text>
+  <text x="730" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 中文单双字 BM25 + around</text>
+  <text x="730" y="180" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 旧话相对日期括号注记</text>
+  <text x="730" y="204" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 多模型判窗与切换护栏</text>
+
+  <rect x="730" y="240" width="144" height="26" rx="6" fill="#E0F4EC"/>
+  <text x="802" y="257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="600" fill="#138A5F">管「折得下、翻得回原话」</text>
+
+  <!-- Vertical Connectors to Ledger & Source Layer -->
+  <line x1="337" y1="280" x2="337" y2="300" stroke="#1BAF7A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ec-ledger)"/>
+  <line x1="575" y1="280" x2="575" y2="300" stroke="#1BAF7A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ec-ledger)"/>
+  <line x1="802" y1="280" x2="802" y2="300" stroke="#1BAF7A" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ec-ledger)"/>
+
+  <!-- Bottom Shore: Evidence Ledger + Immutable Source Layer -->
+  <rect x="32" y="304" width="856" height="48" rx="10" fill="#E0F4EC" stroke="#1BAF7A" stroke-width="1.5"/>
+  <text x="50" y="325" font-family="'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif" font-size="13" font-weight="700" fill="#0E1C24">岸边证据账 + 只读原物层</text>
+  <text x="218" y="325" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#138A5F" font-weight="600">（折掉的不等于丢掉：原话永远留在原处，证据账只存指针和带盐哈希）</text>
+  <text x="50" y="343" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11.5" fill="#3F4F59">不论走主链还是受众链，回复都落回同一份 DSH 主日志 · 原物层：DSH 会话日志 / dsh-fish 事件流 / trillion 原文账本 / 平台消息编号</text>
+</svg>
