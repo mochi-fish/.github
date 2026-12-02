@@ -23,6 +23,8 @@
 <a href="https://github.com/mochi-fish/dsh-fish">dsh-fish（人格诞生）</a> ｜
 <a href="https://github.com/mochi-fish/fish-sessionless">fish-sessionless（单会话架构）</a> ｜
 <a href="https://github.com/mochi-fish/trillion-context">trillion-context（陪伴向上下文）</a> ｜
+<a href="https://github.com/mochi-fish/vrc-body">vrc-body（VRChat 身体）</a> ｜
+<a href="https://www.npmjs.com/org/mochi-fish">npm 包</a> ｜
 <a href="https://baka.studio/p/sessionless-architecture/">最初完整设计稿</a> ｜
 <a href="#-english-overview">English</a>
 
@@ -42,13 +44,32 @@
 
 ## 📦 仓库矩阵与四个单一负责人
 
-整套体系不混装职责重叠的外部记忆套件，而是把所有机制收拢进职责正交的**四个单一负责人**（`dsh-fish`、桥 `local-bridge`、证据账 `fish-ledger`、压缩代理 `trillion-context`），对应以下公开仓库：
+整套体系不混装职责重叠的外部记忆套件，而是把所有机制收拢进职责正交的**四个单一负责人**（`dsh-fish`、桥 `fish-bridge`、证据账 `fish-ledger`、压缩代理 `trillion-context`），对应以下公开仓库：
 
 | 仓库 | 定位 | 管哪一件事 | 许可 |
 |---|---|---|---|
 | **[`dsh-fish`](https://github.com/mochi-fish/dsh-fish)** | 人格诞生与自主成长插件 | **「她是谁、如何长大」** —— 没有捏人设面板，默认从空白养起；在日常相处、自主刷 B 站、做作品、记跨天便条、睡前自省与立场检验中自然形成认知与性格。 | MIT |
-| **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** | 单会话（Sessionless）长期陪伴架构主仓 | **「一份生活史，每次只带眼前合适的部分」** —— 她终身只住一条主会话，回复全部落回同一份主日志；主人轮走**主链**照旧放行，群聊与来客轮过**失败即关（Fail-Closed）工具门**并分流**受众链**，岸边由**模型外证据账**（只存指针与带盐哈希，零原文）全程记账对账。 | MIT |
-| **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** | 面向长期陪伴场景的上下文管理代理 | **「折掉的不等于丢掉：原话一直在」** —— 派生自面向代码工程任务的 [`billion-context`](https://github.com/ranxianglei/billion-context)，转为**长期陪伴类上下文管理**：越过水位只催她亲手折叠而绝不代写摘要，定制中文单双字 BM25 原话检索、`around` 前后文展开、旧话相对日期括号注记与多模型平滑切换护栏。 | MIT + 署名 |
+| **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** | 单会话（Sessionless）长期陪伴架构主仓 | **「一份生活史，每次只带眼前合适的部分」** —— 她终身只住一条主会话，回复全部落回同一份主日志；主人轮走**主链**照旧放行，群聊与来客轮过**失败即关（Fail-Closed）工具门**并分流**受众链**，岸边由**模型外证据账**（只存指针与带盐哈希，零原文）全程记账对账。桥 `fish-bridge`、证据账、受众门、身份配置、中文规则包、隐私扫描都在这里，各自发成 npm 包；另带一份 Linux + Docker 参考部署（`deploy/linux-docker`）。 | MIT |
+| **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** | 面向长期陪伴场景的上下文管理代理 | **「折掉的不等于丢掉：原话一直在」** —— 派生自面向代码工程任务的 [`billion-context`](https://github.com/ranxianglei/billion-context)，转为**长期陪伴类上下文管理**：越过水位只催她亲手折叠而绝不代写摘要，定制中文单双字 BM25 原话检索、`around` 前后文展开、旧话相对日期括号注记与多模型平滑切换护栏。npm 包名 `@mochi-fish/trillion-context`；从 `billion-context` 换过来时旧配置照读、旧数据目录原地沿用。 | MIT + 署名 |
+| **[`vrc-body`](https://github.com/mochi-fish/vrc-body)** | VRChat 里的身体 | **「借主人开着的桌面 VRChat 动起来、在头顶说话」** —— 身体进程按 60 Hz 用 OSC 驱动 avatar、排队发聊天框、出事把身体交还给游戏；动作服务器在 [ProjectGabriel-Remastered](https://github.com/HoppouAI/ProjectGabriel-Remastered) 上加 Kimodo 引擎与按 avatar 标定的重定向。桥里的 VRChat 那一条缺省关。**用的是你自己的 VRChat 账号，先读仓库里的风险说明。** | AGPL-3.0-only |
+
+## 🧰 npm 包
+
+| 包 | 在哪个仓 | 是什么 |
+|---|---|---|
+| [`@ssamurias/dsh-fish`](https://www.npmjs.com/package/@ssamurias/dsh-fish) | dsh-fish | DSH 插件：人格诞生与自主成长（包名沿用迁入组织前的发布者） |
+| [`@mochi-fish/fish-bridge`](https://www.npmjs.com/package/@mochi-fish/fish-bridge) | fish-sessionless | DSH 插件：一条会话接 QQ、群、桌面，管来话怎么送进来、回话怎么发出去、哪一轮能用哪些工具 |
+| [`@mochi-fish/fish-ledger`](https://www.npmjs.com/package/@mochi-fish/fish-ledger) | fish-sessionless | DSH 插件：无原文证据账、受众工具门、url-public 先解析再判 |
+| [`@mochi-fish/audience`](https://www.npmjs.com/package/@mochi-fish/audience) | fish-sessionless | 按受众与工具白名单判定的纯函数门，零依赖 |
+| [`@mochi-fish/ledger-core`](https://www.npmjs.com/package/@mochi-fish/ledger-core) | fish-sessionless | 证据账核心：带盐 HMAC 指纹、渠道假名、单写者追加日志与三方对账，零依赖 |
+| [`@mochi-fish/config`](https://www.npmjs.com/package/@mochi-fish/config) | fish-sessionless | 主人和陪伴体的身份配置：读一份 JSON、核过、冻住；读不到就当没有主人 |
+| [`@mochi-fish/reldate`](https://www.npmjs.com/package/@mochi-fish/reldate) | fish-sessionless | 中文相对日期内联注记，零依赖 |
+| [`@mochi-fish/fish-pack-zh`](https://www.npmjs.com/package/@mochi-fish/fish-pack-zh) | fish-sessionless | trillion-context 的中文养成向规则包 |
+| [`@mochi-fish/privacy-scan`](https://www.npmjs.com/package/@mochi-fish/privacy-scan) | fish-sessionless | 发布前的隐私扫描命令行：号、密钥、本机路径、私有层真值与原话指纹 |
+| [`@mochi-fish/onebot-recorder`](https://www.npmjs.com/package/@mochi-fish/onebot-recorder) | fish-sessionless | OneBot 全量录制命令行：作为又一个客户端连上，每一帧原样落盘，接口补齐的回包也原样存 |
+| [`@mochi-fish/trillion-context`](https://www.npmjs.com/package/@mochi-fish/trillion-context) | trillion-context | DSH 插件 + 本机代理：陪伴向上下文管理 |
+
+`@mochi-fish/*` 的新版本都从 GitHub Actions 可信发布（trusted publishing），带 npm provenance，对得上仓库里的提交。
 
 ## 🧭 三条不变的底线与工程取舍
 
@@ -69,11 +90,14 @@
 
 - **[`dsh-fish`](https://github.com/mochi-fish/dsh-fish)** — **Emergent Companion Plugin**: No persona menus. Starting from a blank slate (or imported memories), she browses Bilibili on her own, creates works, tracks multi-day notes, reflects before sleep, and forms tested stances over time.
 - **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** — **Sessionless Companion Architecture** ([Original Interactive Design Spec](https://baka.studio/p/sessionless-architecture/)): *"One life history, carrying only what fits the audience in front of her."* One lifelong main session and one main log across owner DMs, group chats, and guests — guarded by an out-of-band **Evidence Ledger** (pointers & salted HMAC hashes only, zero raw text), a **Fail-Closed Audience Tool Gate**, forward-only **Audience Chains**, privacy scanners, and synthetic-world memory evals.
-- **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** — **Companion Context Management Proxy** (forked from [`billion-context`](https://github.com/ranxianglei/billion-context)): Re-targets coding-task compression toward **long-term companionship** — self-written folding only (`noGhostwrite`), CJK unigram+bigram BM25 verbatim recall with `around` expansion, execution-time relative-date annotations, and multi-model switching guards, all behind default-off switches verified byte-identical (`E0-wire`) to upstream when off.
+- **[`vrc-body`](https://github.com/mochi-fish/vrc-body)** — **A body in VRChat** (AGPL-3.0-only): drives the avatar of the owner's own desktop-mode VRChat over OSC at 60 Hz and queues chatbox lines, with a watchdog that hands the body back to the game; the motion server builds on [ProjectGabriel-Remastered](https://github.com/HoppouAI/ProjectGabriel-Remastered) with a Kimodo engine and per-avatar calibrated retargeting. It runs on your own VRChat account: read the risk notes first.
+- **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** — **Companion Context Management Proxy** (forked from [`billion-context`](https://github.com/ranxianglei/billion-context)): Re-targets coding-task compression toward **long-term companionship** — self-written folding only (`noGhostwrite`), CJK unigram+bigram BM25 verbatim recall with `around` expansion, execution-time relative-date annotations, and multi-model switching guards, all behind default-off switches verified byte-identical (`E0-wire`) to upstream when off. Published as `@mochi-fish/trillion-context`; switching over from `billion-context` keeps reading the old config and uses the old data directories in place.
+
+The bridge (`@mochi-fish/fish-bridge`), the ledger, the audience gate, the identity config, the Chinese rule pack, the privacy scanner and the OneBot recorder are all on npm under [`@mochi-fish`](https://www.npmjs.com/org/mochi-fish); new versions are published from GitHub Actions via trusted publishing, with provenance. `fish-sessionless` also ships a reference Linux + Docker deployment (`deploy/linux-docker`).
 
 ## ⚖️ 许可与致谢
 
-- 本组织下各原创仓库（代码、文档与自制素材）均采用 **MIT License** 开源，详见各仓根目录 `LICENSE`。
+- 本组织下各原创仓库（代码、文档与自制素材）均采用 **MIT License** 开源，详见各仓根目录 `LICENSE`。例外是 [`vrc-body`](https://github.com/mochi-fish/vrc-body)：它是 [ProjectGabriel-Remastered](https://github.com/HoppouAI/ProjectGabriel-Remastered) 的衍生作品，用 **AGPL-3.0-only**，带上游 NOTICE 的附加条款。
 - [`trillion-context`](https://github.com/mochi-fish/trillion-context) 派生自 [`ranxianglei/billion-context`](https://github.com/ranxianglei/billion-context)（含 [`acp-kernel`](https://github.com/ranxianglei/acp-kernel)），[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless) 中的中文规则包与评测线转换辅助亦基于其开源代码构建，谨依其许可中的附加署名条款在此明确致谢并标明出处。
 - 若发现任何安全或受众边界漏洞，请通过对应仓库的 **GitHub Security Advisories（Report a vulnerability）** 私下报告，切勿开启公开 Issue。
 - 本组织及旗下仓库均为独立社区开源项目，与 DeepSeek、DSH 官方没有任何关联。

@@ -61,7 +61,7 @@
   <rect x="468" y="66" width="214" height="42" rx="10" fill="#FDEAE1"/>
   <rect x="468" y="96" width="214" height="12" fill="#FDEAE1"/>
   <text x="575" y="87" text-anchor="middle" font-family="'JetBrains Mono', Consolas, monospace" font-size="13.5" font-weight="700" fill="#0E1C24">fish-sessionless</text>
-  <text x="575" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C94E1E">桥 local-bridge + 证据账 fish-ledger</text>
+  <text x="575" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="11" fill="#C94E1E">桥 fish-bridge + 证据账 fish-ledger</text>
 
   <text x="484" y="132" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#0E1C24">• 一份生活史：终身只住主会话</text>
   <text x="484" y="156" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#3F4F59">• 主链照旧；群/来客走受众链</text>
