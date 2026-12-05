@@ -1,0 +1,50 @@
+# mochi-fish/.github 的 CI：查组织主页 profile/README.md 的相对链接、锚点和指向本仓库 main 的链接。不用任何 secret。
+#
+# 检查脚本借 mochi-fish/fish-sessionless 的 tools/link-check.mjs（只用 Node 自带的模块，不连网）。
+# 按完整的提交 sha 取那一份，不跟着它的 main 走；要用新版就改下面的 ref。
+# 两份分开检出（本仓库在 site/，脚本在 fish-sessionless/），免得链接检查扫到别人仓库里的 .md。
+#
+# 钉住的版本（抄自 fish-sessionless 的 ci.yml）：
+#   actions/checkout   v7.0.1  3d3c42e5aac5ba805825da76410c181273ba90b1
+#   actions/setup-node v7.1.0  949feb2413d6458794dcd2491c4babbbce0c15c1
+# 这个工作流还没在 GitHub 的运行器上跑过。
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: checkout（本仓库）
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: site
+          persist-credentials: false
+
+      - name: checkout（fish-sessionless 的 link-check，钉提交）
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: mochi-fish/fish-sessionless
+          ref: 53b746f96bea8b87b338c8d7fce9c30125b9a949
+          path: fish-sessionless
+          persist-credentials: false
+
+      - name: node 22
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: 文档链接检查
+        run: node fish-sessionless/tools/link-check.mjs site --repo-url https://github.com/mochi-fish/.github
