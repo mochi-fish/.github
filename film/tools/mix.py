@@ -1,0 +1,66 @@
+"""混音：python tools/mix.py out/mix.wav [t0 t1]。读 data/cues.json(音效) data/vo.json(人声) data/music.json(配乐段落，可无)
+人声：轻压缩+提亮，按 fx 字段加特殊处理；配乐被人声压低；总线限幅到 -1 dBTP，整体 -14 LUFS"""
+import json, sys, os, re, numpy as np, soundfile as sf, scipy.signal as ss, pyloudnorm as pl
+from pedalboard import Pedalboard, Compressor, HighpassFilter, HighShelfFilter, LowShelfFilter, PeakFilter, Reverb, LowpassFilter, Chorus, Bitcrush, Delay
+SR=48000; J=lambda p,d=None: json.load(open(p)) if os.path.exists(p) else d
+cues=J('data/cues.json')['cues']; END=J('data/cues.json')['end']; vo=J('data/vo.json'); bank=J('audio/sfx.json'); mus=J('data/music.json',[]); N=int((END+.5)*SR); db=lambda x:10**(x/20)
+FX={'cold':[HighpassFilter(180),PeakFilter(1900,3,1.),LowpassFilter(7200),Compressor(-26,6,2,60)],'water':[LowpassFilter(2600),Chorus(.5,.25,7,.2,.25),Reverb(.7,.5,.32,.8)],'room':[Reverb(.35,.6,.12,.9)],'big':[Reverb(.6,.4,.22,.8)],'radio':[HighpassFilter(420),LowpassFilter(3400),Bitcrush(12)],'close':[LowShelfFilter(180,3.)]}
+_c={}
+from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
+def limit(x,thr=-1.3,look=.004,rel=.09):
+    """前视限幅：按 4 倍过采样测真峰值，先取最坏再平滑，不抬音量"""
+    up=np.abs(ss.resample_poly(x,4,1,axis=0)).max(1); pk=up[:len(x)*4].reshape(-1,4).max(1); pk=np.pad(pk,(0,len(x)-len(pk))); L=int(look*SR); g=np.minimum(1,db(thr)/np.maximum(maximum_filter1d(pk,2*L+1),1e-6)); g=minimum_filter1d(g,2*L+1); R=int(rel*SR); slow=uniform_filter1d(minimum_filter1d(g,R),R); g=uniform_filter1d(np.minimum(g,slow*.5+g*.5),L); return (x*g[:,None]).astype(np.float32)
+def wav(p):
+    if p not in _c: y,sr=sf.read(p,dtype='float32',always_2d=True); y=y if sr==SR else ss.resample_poly(y,SR,sr,axis=0).astype(np.float32); _c[p]=np.repeat(y,2,1) if y.shape[1]==1 else y
+    return _c[p]
+def place(bus,y,t,g=0.,pan=0.):
+    i=int(round(t*SR)); y=y*db(g); 
+    if pan: a=(pan+1)*np.pi/4; y=y*np.array([np.cos(a),np.sin(a)],np.float32)*1.414
+    if i<0: y=y[-i:]; i=0
+    n=min(len(y),N-i); 
+    if n>0: bus[i:i+n]+=y[:n]
+fxb=np.zeros((N,2),np.float32); voc=np.zeros((N,2),np.float32); mb=np.zeros((N,2),np.float32); miss=set()
+for c in cues:
+    nm=c['name']
+    if nm not in bank and nm+'_1' in bank: ks=[k for k in bank if re.fullmatch(nm+r'_\d+',k)]; nm=ks[int(c['T']*997)%len(ks)]
+    b=bank.get(nm)
+    if not b: miss.add(c['name']); continue
+    y=wav(b['file']); r=c.get('rate',1); 
+    if r!=1: y=ss.resample(y,int(len(y)/r)).astype(np.float32)
+    d=c.get('dur')
+    if d:
+        m=int(d*SR)
+        if c.get('loop') and len(y)<m:
+            x=int(.05*SR); out=y.copy()
+            while len(out)<m: w=np.linspace(0,1,x)[:,None]; out=np.concatenate([out[:-x],out[-x:]*(1-w)+y[:x]*w,y[x:]])
+            y=out
+        y=y[:m].copy()
+    if d or c.get('fo') or c.get('fi'):
+        y=y.copy(); fo=int(c.get('fo',.12)*SR); fo=min(fo,len(y)); y[-fo:]*=np.linspace(1,0,fo)[:,None]**1.4; fi=int(c.get('fi',.0)*SR)
+        if fi: y[:fi]*=np.linspace(0,1,fi)[:,None]
+    if c.get('lp'): y=Pedalboard([LowpassFilter(c['lp'])])(y.T,SR).T
+    if c.get('wet'): y=np.concatenate([y,np.zeros((int(1.5*SR),2),np.float32)]); y=Pedalboard([Reverb(.75,.4,c['wet'],1-c['wet']*.5)])(y.T,SR).T
+    t=c['T']-(b['peak']/r if c.get('align')=='peak' else 0); place(fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
+base=Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
+for k in vo['order']:
+    l=vo['lines'][k]; y=wav(f'audio/vo/{k}.wav'); y=np.concatenate([y,np.zeros((int(1.2*SR),2),np.float32)]); y=base(y.T,SR).T
+    for f in (l.get('fx') or '').split('+'):
+        if f: y=Pedalboard(FX[f])(y.T,SR).T
+    place(voc,y,l['start'],l.get('gain',0)+1.5)
+# 配乐：[{file, at(放在全片哪一秒), from(从素材哪一秒取), dur, gain, fi, fo, duck, auto:[[t,db]…]}]
+env=np.sqrt(ss.fftconvolve(voc.mean(1)**2,np.ones(int(.05*SR))/int(.05*SR),'same').clip(0)); act=(env>db(-42)).astype(np.float32); a=np.zeros(N//480+1); q=0.
+for i in range(len(a)):
+    x=act[min(N-1,i*480)]; q+= (x-q)*(.28 if x>q else .035); a[i]=q
+duck=np.interp(np.arange(N)/480,np.arange(len(a)),a).astype(np.float32)
+for m in mus:
+    y=wav(m['file']); s=int(m.get('from',0)*SR); y=y[s:s+int(m['dur']*SR)] if m.get('dur') else y[s:]; y=y.copy(); fi,fo=int(m.get('fi',.01)*SR),int(m.get('fo',.05)*SR); y[:fi]*=np.linspace(0,1,fi)[:,None]; y[-fo:]*=np.linspace(1,0,fo)[:,None]**1.3; b=np.zeros((N,2),np.float32); place(b,y,m['at'],m.get('gain',0)); 
+    if m.get('auto'): t=[p[0] for p in m['auto']]; v=[p[1] for p in m['auto']]; b*=db(np.interp(np.arange(N)/SR,t,v)).astype(np.float32)[:,None]
+    b*=db(-duck*m.get('duck',7))[:,None]; mb+=b
+    hf=Pedalboard([HighpassFilter(1500)])(b.T,SR).T; mb-=hf*(1-db(-duck*2.5))[:,None]
+mix=fxb+voc+mb; M=pl.Meter(SR)
+for _ in range(3): L=M.integrated_loudness(mix); mix=limit(mix*db(np.clip(-14-L,-12,12)))
+def seg(b): 
+    try: return round(M.integrated_loudness(b),1)
+    except Exception: return None
+if len(sys.argv)>3: a0,b0=float(sys.argv[2]),float(sys.argv[3]); mix=mix[int(a0*SR):int(b0*SR)]
+sf.write(sys.argv[1],mix,SR,subtype='PCM_24'); up=ss.resample_poly(mix,4,1,axis=0); print('缺音效' ,sorted(miss)) if miss else None; print(f'响度 {M.integrated_loudness(mix):.1f} LUFS 真峰值 {20*np.log10(np.abs(up).max()):.1f} dB｜人声{seg(voc)} 音效{seg(fxb)} 配乐{seg(mb) if mus else "无"}')

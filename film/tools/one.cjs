@@ -1,0 +1,2 @@
+// 快速截一张：node tools/one.cjs <模块> <T> <输出.png> [scale]
+const {open}=require('./page.cjs');const fs=require('fs');(async()=>{const [,,mod,T,out,sc]=process.argv;const f=await open({mod,scale:+(sc||1)});for(const [i,t] of T.split(',').entries()){const r=await f.seek(+t);const o=T.includes(',')?out.replace(/(\.\w+)$/,`_${i}$1`):out;const a=performance.now();fs.writeFileSync(o,await f.shot());console.log(t,r.live.join(),(performance.now()-a|0)+'ms',o)}const e=await f.err();if(e)console.log('错误',e);await f.close()})().catch(e=>{console.error(e.message);process.exit(1)});

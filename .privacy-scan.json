@@ -1,5 +1,7 @@
 {
   "allowBinary": [
-    "profile/assets/banner.jpg"
+    "profile/assets/banner.jpg",
+    "film/assets/**",
+    "film/audio/**"
   ]
 }

@@ -1,0 +1,38 @@
+{
+ "id": "frank",
+ "note": "丑话说前面，和「你家那条也能搬来」",
+ "lead": 2.2,
+ "tail": 1.1,
+ "lines": [
+  {
+   "id": "f1",
+   "say": "[exasperated] 不要。",
+   "gap": 0
+  },
+  {
+   "id": "f2",
+   "say": "[honest, flat] 会坏。",
+   "gap": 0.7
+  },
+  {
+   "id": "f3",
+   "say": "[honest, flat] 得自己配。",
+   "gap": 0.45
+  },
+  {
+   "id": "f4",
+   "say": "[honest, flat] 有的开关，你自己开。",
+   "gap": 0.45
+  },
+  {
+   "id": "f5",
+   "say": "[casual, curious] 你家那条？",
+   "gap": 1.2
+  },
+  {
+   "id": "f6",
+   "say": "[tsundere, looking away] ……搬过来也行。",
+   "gap": 0.6
+  }
+ ]
+}

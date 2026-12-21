@@ -1,0 +1,23 @@
+{
+ "id": "body",
+ "note": "她的身体：这个可以",
+ "lead": 2.4,
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "b1",
+   "say": "[about to refuse] 不……",
+   "gap": 0
+  },
+  {
+   "id": "b2",
+   "say": "[embarrassed, quiet] 这个，可以。",
+   "gap": 1.0
+  },
+  {
+   "id": "b3",
+   "say": "[confused, wobbly] 腿是这么用的？",
+   "gap": 5.6
+  }
+ ]
+}

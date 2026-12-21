@@ -1,0 +1,42 @@
+/* 字体：标题昭源圆（标点取思源黑体，昭源圆的句号居中不适合简中），正文思源黑体，抒情思源宋体，手写快乐体/文楷，代码 JetBrains Mono，字标 Google Sans */
+@font-face{font-family:Round;font-weight:900;src:url(/fonts/sub/ChironGoRoundTC-900.woff2)}
+@font-face{font-family:Round;font-weight:700;src:url(/fonts/sub/ChironGoRoundTC-700.woff2)}
+@font-face{font-family:Round;font-weight:500;src:url(/fonts/sub/ChironGoRoundTC-500.woff2)}
+@font-face{font-family:RoundP;font-weight:900;src:url(/fonts/sub/NotoSansSC-900.woff2);unicode-range:U+3000-303F,U+FF00-FFEF,U+2014,U+2018-201D,U+2026,U+00B7}
+@font-face{font-family:RoundP;font-weight:700;src:url(/fonts/sub/NotoSansSC-700.woff2);unicode-range:U+3000-303F,U+FF00-FFEF,U+2014,U+2018-201D,U+2026,U+00B7}
+@font-face{font-family:RoundP;font-weight:500;src:url(/fonts/sub/NotoSansSC-500.woff2);unicode-range:U+3000-303F,U+FF00-FFEF,U+2014,U+2018-201D,U+2026,U+00B7}
+@font-face{font-family:Sans;font-weight:900;src:url(/fonts/sub/NotoSansSC-900.woff2)}
+@font-face{font-family:Sans;font-weight:700;src:url(/fonts/sub/NotoSansSC-700.woff2)}
+@font-face{font-family:Sans;font-weight:500;src:url(/fonts/sub/NotoSansSC-500.woff2)}
+@font-face{font-family:Serif;font-weight:900;src:url(/fonts/sub/NotoSerifSC-900.woff2)}
+@font-face{font-family:Serif;font-weight:600;src:url(/fonts/sub/NotoSerifSC-600.woff2)}
+@font-face{font-family:Kuai;src:url(/fonts/sub/ZCOOLKuaiLe.woff2)}
+@font-face{font-family:Marker;src:url(/fonts/sub/LXGWMarkerGothic.woff2)}
+@font-face{font-family:Mono;font-weight:500;src:url(/fonts/sub/JetBrainsMono-500.woff2)}
+@font-face{font-family:Mono;font-weight:800;src:url(/fonts/sub/JetBrainsMono-800.woff2)}
+@font-face{font-family:GSans;font-weight:700;src:url(/fonts/sub/GoogleSans-700.woff2)}
+@font-face{font-family:GSans;font-weight:500;src:url(/fonts/sub/GoogleSans-500.woff2)}
+
+:root{
+  /* 纸面世界 */
+  --paper:#E6EDF5; --paper-hi:#F4F8FC; --surface:#FCFDFD; --line:#D3DCE0; --line2:#A9B7BE; --ink:#0E1C24; --ink2:#3F4F59; --muted:#62717A;
+  /* 语义色：蓝=她和河；橙=别人/拦下；绿=账本/放行 */
+  --blue:#2A78D6; --blue-wash:#E4EEFB; --orange:#EB6834; --orange-wash:#FDEAE1; --green:#1BAF7A; --green-wash:#E0F4EC;
+  /* 角色色 */
+  --hair:#4A7FD2; --teal:#6ECFE2; --navy:#24376E; --cyan:#38C5FB; --skin:#FEE0D6; --blush:#E79AA4; --gold:#ECC345; --cream:#FFF6E2;
+  /* 深海世界 */
+  --abyss:#061423; --deep:#0B2A4A; --mid:#12508C; --glow:#7DD3FC;
+  --round:RoundP,Round,Sans,sans-serif; --sans:Sans,sans-serif; --serif:Serif,serif; --mono:Mono,Sans,monospace; --brand:GSans,Round,sans-serif; --hand:Kuai,Marker,cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+body{width:1920px;height:1080px;font-family:var(--sans);font-weight:500;color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+*,*::before,*::after{animation:none!important;transition:none!important}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.abs{position:absolute}.fill{position:absolute;inset:0}
+.round{font-family:var(--round);font-weight:900}.sans{font-family:var(--sans)}.serif{font-family:var(--serif);font-weight:900}.mono{font-family:var(--mono)}.brand{font-family:var(--brand);font-weight:700}.hand{font-family:var(--hand)}
+canvas{display:block}
+.ch{display:inline-block;white-space:pre;will-change:auto}
+.ln{display:block;white-space:nowrap}
+.mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.12em .06em;margin:-.12em -.06em}

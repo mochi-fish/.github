@@ -1,0 +1,2 @@
+// 导出音效单与镜头表：node tools/cues.cjs [模块] → data/cues.json
+const { open } = require('./page.cjs'), fs = require('fs'); (async () => { const f = await open({ mod: process.argv[2] || '/src/main.js', quiet: true }); const m = await f.meta(); fs.writeFileSync('data/cues.json', JSON.stringify(m)); console.log('音效', m.cues.length, '条，全长', m.end.toFixed(2)); await f.close(); })().catch(e => { console.error(e.message); process.exit(1); });

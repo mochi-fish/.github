@@ -1,0 +1,12 @@
+{
+ "id": "title",
+ "lead": 2.55,
+ "tail": 2.6,
+ "lines": [
+  {
+   "id": "t1",
+   "say": "[angry] 谁肥了！",
+   "gap": 0
+  }
+ ]
+}
