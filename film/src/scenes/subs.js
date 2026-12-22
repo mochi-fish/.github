@@ -1,2 +1,2 @@
-import { scene, CUT } from '../core/film.js'; import { subtitles } from '../core/props.js';
-const end = Math.max(...Object.values(CUT).map(c => c.end)); scene({ id: 'subs', start: 0, end, z: 990, build(ctx) { ctx.root.style.pointerEvents = 'none'; subtitles(ctx); } });
+import { scene, CUT } from '../core/film.js'; import { subtitles } from '../core/props.js'; import { BT } from '../core/beats.js';
+const end = Math.max(...Object.values(CUT).map(c => c.end)); scene({ id: 'subs', start: 0, end, z: 990, build(ctx) { ctx.root.style.pointerEvents = 'none'; const q = subtitles(ctx); for (const T of [BT('b05.gate') - .02, BT('b06.cut'), BT('b10.yank') + .02, BT('b10.flip')]) for (const c of q) if (c.t0 < T && c.t1 > T) c.t1 = T; /* 门砸下、她被换掉：字幕跟着画面一刀断 */ for (const c of q) if (c.t0 > BT('b12.push')) c.t1 = c.t0; /* 最后那句已经用蜡笔写满屏幕了，不再压一行小字 */ for (const c of q) if (c.p.startsWith('字这么小')) c.dy = -96; /* 她正把底边那行小字拔起来，让开 */ } });

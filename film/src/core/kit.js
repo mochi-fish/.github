@@ -30,7 +30,7 @@ export function repoCard(ctx, key, { t, out, gold: g = null, word = null, x = 23
 // ==================== 三次飞扑（b02 / b09 / b10，同一条轨迹） ====================
 /** 她从画面左外「飞扑」过来，整个人糊在 (x,y)（脚底坐标，同 Puppet）上。t0 起飞，t1 落地 */
 export function leapOn(ctx, p, { t0, t1, x, y, sfx = 'thud', shake = 16 }) {
-  const { tl } = ctx; p.pose(t0, 'leap', { pop: 0, face: 'shock' }); tl.set(p.p, { x: x - 1650, y: y - 330, rot: -26, sx: 1.22, sy: .84, op: 1 }, t0); tl.to(p.p, { x, duration: t1 - t0, ease: 'power1.in' }, t0); tl.to(p.p, { y, duration: t1 - t0, ease: 'power2.in' }, t0); tl.to(p.p, { rot: 0, duration: t1 - t0, ease: 'power2.in' }, t0); tl.to(p.p, { sx: 1, sy: 1, duration: .5, ease: 'elastic.out(1.1,.4)' }, t1); p.squash(t1, 1.7); p.swing(t1, 1.5); ctx.mb(t0, t1 + .02, 6, .7); ctx.hit(t1, { shake, zoom: .035 }); ctx.sfx('whoosh', t1, { gain: -4, align: 'peak', pan: -.3 }); if (sfx) ctx.sfx(sfx, t1, { gain: -1 }); return p;
+  const { tl } = ctx; p.pose(t0, 'leap', { pop: 0, face: 'shock' }); tl.set(p.p, { x: x - 1650, y: y - 330, rot: -26, sx: 1.22, sy: .84, op: 1 }, t0); tl.to(p.p, { x, duration: t1 - t0, ease: 'power1.in' }, t0); tl.to(p.p, { y, duration: t1 - t0, ease: 'power2.in' }, t0); tl.to(p.p, { rot: 0, duration: t1 - t0, ease: 'power2.in' }, t0); tl.to(p.p, { sx: 1, sy: 1, duration: .5, ease: 'elastic.out(1.1,.4)' }, t1); p.squash(t1, 1.7); p.swing(t1, 1.5); ctx.mb(t0, t1 + .02, 10, .7); ctx.hit(t1, { shake, zoom: .035 }); ctx.sfx('whoosh', t1, { gain: -4, align: 'peak', pan: -.3 }); if (sfx) ctx.sfx(sfx, t1, { gain: -1 }); return p;
 }
 /** 往右缘推近。beats=[a,b] 两下顿挫（b02、b10）；slow=[t,d] 一下慢推（b09）。(x,y) 是要看的那个角，z 是最终放大；镜头之前动过就传 from:{cx,cy,z} */
 export function pushRight(ctx, cam, { x, y, z = 2.1, beats = null, slow = null, from = null }) {

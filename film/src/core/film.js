@@ -30,7 +30,7 @@ export function noise1(x, seed = 0) { const i = Math.floor(x), f = x - i, u = f 
 export const POST0 = { exposure: 1, flash: 0, fade: 0, fadeColor: '#000000', bloom: 0, bloomThresh: 0.7, ca: 0, grain: 0.010, vignette: 0, shake: 0, shakeFreq: 18, dx: 0, dy: 0, rot: 0, zoom: 1, zoomBlur: 0, zoomCx: 0.5, zoomCy: 0.5, dirBlur: 0, dirAngle: 0, glitch: 0, sat: 1, contrast: 1, warm: 0, ripple: 0, rippleT: 0, rippleX: 0.5, rippleY: 0.5, scan: 0, invert: 0 };
 const ADD = new Set(['flash', 'fade', 'bloom', 'ca', 'shake', 'dx', 'dy', 'rot', 'zoomBlur', 'dirBlur', 'glitch', 'warm', 'ripple', 'scan', 'invert', 'vignette']);
 
-const stage = document.getElementById('stage');
+const stage = document.getElementById('stage'); const UI = new Set(['subs', 'marks', 'hud']); // 界面层：震动、模糊、色散都不碰它
 const scenes = [], cues = [], blurWins = [], plates = []; const SHOOT = new URLSearchParams(location.search).get('shoot'); let HAVE = new Map();
 export let CUT = {}; export const setCut = c => { CUT = c; };
 export const DPR = Math.max(1, window.devicePixelRatio || 1);
@@ -46,7 +46,7 @@ export function img(src) { if (!imgCache.has(src)) { const im = new Image(); im.
 export function scene({ id, start, end, z = 0, bg = null, build }) { scenes.push({ id, start, end, z, bg, build }); }
 
 function makeCtx(s) {
-  const root = document.createElement('section'); root.className = 'scene'; root.id = 's-' + s.id; root.style.zIndex = s.z; if (s.bg) root.style.background = s.bg; stage.appendChild(root);
+  const root = document.createElement('section'); root.className = UI.has(s.id) ? 'scene ui' : 'scene'; root.id = 's-' + s.id; root.style.zIndex = s.z; if (s.bg) root.style.background = s.bg; stage.appendChild(root);
   const tl = gsap.timeline({ paused: true }); const draws = [], pre = []; const post = { ...POST0 };
   const ctx = {
     id: s.id, root, tl, post, start: s.start, end: s.end, dur: s.end - s.start, gsap, W, H,
@@ -99,6 +99,6 @@ export async function seek(T) {
   }
   if (wait.length) await Promise.all(wait);
   let mb = null; for (const b of blurWins) if (T >= b.a - 1e-6 && T < b.b && (!mb || b.n > mb.n)) mb = b;
-  return { post: P, mb: mb ? [mb.n, mb.shutter] : null, live };
+  return { post: P, mb: mb ? [mb.n, mb.shutter] : null, live, ui: live.some(i => UI.has(i)) };
 }
-window.__film = { boot, seek, plates: () => plates.map(({ name, T, scene }) => ({ name, T, scene })), hidePlate: n => plates.filter(p => p.name === n).forEach(p => p.hide.forEach(e => { const q = e.box || e.cv || e; q.style.visibility = 'hidden'; })), showPlate: n => plates.filter(p => p.name === n).forEach(p => p.hide.forEach(e => { const q = e.box || e.cv || e; q.style.visibility = ''; })), meta: () => ({ scenes: scenes.map(({ id, start, end, z }) => ({ id, start, end, z })), end: Math.max(0, ...scenes.map(s => s.end)), cues: cues.slice().sort((a, b) => a.T - b.T), blurWins }) };
+window.__film = { boot, seek, /** all | base（不要界面层） | ui（只要界面层，底透明） */ layer: m => { document.documentElement.dataset.layer = m; }, plates: () => plates.map(({ name, T, scene }) => ({ name, T, scene })), hidePlate: n => plates.filter(p => p.name === n).forEach(p => p.hide.forEach(e => { const q = e.box || e.cv || e; q.style.visibility = 'hidden'; })), showPlate: n => plates.filter(p => p.name === n).forEach(p => p.hide.forEach(e => { const q = e.box || e.cv || e; q.style.visibility = ''; })), meta: () => ({ scenes: scenes.map(({ id, start, end, z }) => ({ id, start, end, z })), end: Math.max(0, ...scenes.map(s => s.end)), cues: cues.slice().sort((a, b) => a.T - b.T), blurWins }) };

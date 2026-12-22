@@ -1,4 +1,4 @@
-"""逐帧后期。标准输入：每帧 = u32 头长 + JSON 头 {f,T,post,n} + n × (u32 长 + PNG)。标准输出或 ffmpeg：bgr24。
+"""逐帧后期。标准输入：每帧 = u32 头长 + JSON 头 {f,T,post,n} + n × (u32 长 + PNG)，头里 ui=1 时末尾再跟一张透明底的界面层。标准输出或 ffmpeg：bgr24。
 处理顺序：子帧平均(线性光) → 几何(震动/推拉/波纹/故障) → 径向/方向模糊 → 色散 → 泛光 → 调色 → 暗角/闪白/淡出 → 颗粒。全部由帧号与参数决定，重跑结果一致。"""
 import sys, json, struct, subprocess, math, os
 import numpy as np, cv2
@@ -17,7 +17,7 @@ def grain_tile(W, H):
 def warp(x, M, W, H, flags=cv2.INTER_LINEAR): return cv2.warpAffine(x, M, (W, H), flags=flags, borderMode=cv2.BORDER_REFLECT_101)
 def scale_about(cx, cy, s): return np.float32([[s, 0, cx * (1 - s)], [0, s, cy * (1 - s)]])
 def hexbgr(h): h = h.lstrip('#'); return np.float32([int(h[4:6], 16), int(h[2:4], 16), int(h[0:2], 16)]) / 255
-def apply(subs, P, f, T):
+def apply(subs, P, f, T, ui=None):
     H, W = subs[0].shape[:2]; S = W / 1920
     if len(subs) == 1: x = cv2.LUT(subs[0], F01)
     else:
@@ -58,6 +58,8 @@ def apply(subs, P, f, T):
     ca = g('ca', 0)
     if ca > .05:
         k = ca * S / (W / 2); b, gg, r = cv2.split(x); x = cv2.merge([warp(b, scale_about(W / 2, H / 2, 1 - k), W, H), gg, warp(r, scale_about(W / 2, H / 2, 1 + k), W, H)])
+    # --- 界面层（字幕、圆环、按钮）：不跟着震、不跟着糊 ---
+    if ui is not None and ui.ndim == 3 and ui.shape[2] == 4: al = cv2.LUT(ui[:, :, 3], F01)[..., None]; x = x * (1 - al) + cv2.LUT(ui[:, :, :3], F01) * al
     # --- 泛光 ---
     bl = g('bloom', 0)
     if bl > 1e-3:
@@ -94,7 +96,9 @@ def main():
         except EOFError: break
         h = json.loads(rd(si, L)); subs = []
         for _ in range(h['n']): m = struct.unpack('<I', rd(si, 4))[0]; subs.append(cv2.imdecode(np.frombuffer(rd(si, m), np.uint8), cv2.IMREAD_COLOR))
-        y = apply(subs, h['post'], h['f'], h['T'])
+        ui = None
+        if h.get('ui'): m = struct.unpack('<I', rd(si, 4))[0]; ui = cv2.imdecode(np.frombuffer(rd(si, m), np.uint8), cv2.IMREAD_UNCHANGED)
+        y = apply(subs, h['post'], h['f'], h['T'], ui)
         if only: cv2.imwrite(out.replace('%', h.get('name') or f"{h['f']:06d}"), y, [cv2.IMWRITE_JPEG_QUALITY, 92] if out.endswith('jpg') else []); continue
         if w is None:
             H, W = y.shape[:2]; w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', fps, '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p', '-c:v', 'libx264', '-preset', preset, '-crf', crf, '-x264-params', 'threads=2:keyint=60:open-gop=0', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709', '-color_range', 'tv', out], stdin=subprocess.PIPE)

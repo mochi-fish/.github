@@ -36,6 +36,7 @@ body{width:1920px;height:1080px;font-family:var(--sans);font-weight:500;color:va
 *,*::before,*::after{animation:none!important;transition:none!important}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000}
 .scene{position:absolute;inset:0;overflow:hidden;display:none}
+html[data-layer=base] .scene.ui,html[data-layer=ui] .scene:not(.ui){opacity:0!important}html[data-layer=ui],html[data-layer=ui] body,html[data-layer=ui] #stage{background:transparent!important}
 .abs{position:absolute}.fill{position:absolute;inset:0}
 .round{font-family:var(--round);font-weight:900}.sans{font-family:var(--sans)}.serif{font-family:var(--serif);font-weight:900}.mono{font-family:var(--mono)}.brand{font-family:var(--brand);font-weight:700}.hand{font-family:var(--hand)}
 canvas{display:block}
