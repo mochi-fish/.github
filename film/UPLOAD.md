@@ -1,0 +1,46 @@
+# 投稿用的东西
+
+## 标题（三选一）
+
+- 给大肥鱼装了套插件，还拍了条角色 PV，她全程不配合
+- 【大肥鱼】角色 PV「看我干嘛」
+- 你家那条大肥鱼，几天没回了
+
+标签：`大肥鱼` `DSH` `DeepSeek Harness` `插件` `开源` `角色PV` `MG动画`
+
+## 简介
+
+> 给大肥鱼拍宣传片，她负责拆台。
+>
+> 片里出现的四样东西都开源，GitHub 搜 mochi-fish：
+> dsh-fish：没有人设面板，开局只有三句话，剩下的她自己长
+> fish-sessionless：QQ 私聊、群、桌面是同一个她；群里有别人的话时，翻旧账的工具打不开
+> trillion-context：她自己写摘要，折起来的原话还能翻回来
+> vrc-body：在你自己的 VRChat 里动一动（桌面模式，缺省关，先读风险说明）
+>
+> 只想先养一只，装 dsh-fish 一个就够。先完全退出 DSH，再敲：
+> dsh plugin --profile desktop add @ssamurias/dsh-fish
+>
+> 早期版本，边养边改。陪伴向的开关大多缺省关，要哪样开哪样。
+>
+> 角色「大肥鱼」© ZipZipPipe（space.bilibili.com/4168597），CC BY-NC-SA 4.0，有改编。本片同样以 CC BY-NC-SA 4.0 发布，不接商单、不开收益。
+> 配音、配乐、部分音效由 ElevenLabs 生成；她的各种姿势由 Gemini 照着原形象改绘，背景和小猫也是 Gemini 画的；动画是代码逐帧做的。片中对话都是演示，星图用的是示例数据。
+> trillion-context 派生自 ranxianglei 的 billion-context；vrc-body 的动作服务器派生自 HoppouAI/ProjectGabriel-Remastered，动作模型 Kimodo / ARDY 来自 NVIDIA。社区项目，和 DeepSeek、DSH、VRChat 官方没有关系。
+
+## 置顶评论
+
+> 装之前看一眼：
+> 1. Windows 桌面版要用它自己目录里的 dsh.cmd，路径在 fish-sessionless 的《怎么选插件，怎么换过来》里有。别的 profile 把 desktop 换成自己的名字。
+> 2. trillion-context 的「不代写」和中文检索都要自己打开，写在 ~/.config/trillion-context/trillion-context.json 的 compress 里：`"noGhostwrite": true`、`"search": { "engine": "cjk" }`。
+> 3. 她要用得上折叠和翻旧账，得在 dsh-fish 的工具设置里放行 compress、search_context、decompress；要在 QQ 上说话，再放行 im_send。
+> 4. 接 QQ 要 dsh-onebot-qq 和一个 OneBot v11 实现。桥要手动写进 cordis.patch.yml，桥和账本认同一份身份文件，没配好之前门不会自己关。
+> 5. 桥和账本目前支持到 DSH 0.3.0，更高的版本会被跳过，不报错。
+> 6. 搬家只能在新游戏开局之前做。带得走人设正文（2000 字以内）、称呼、工具名单；天数、疤、日记带不走。
+> 7. 群聊隔离还没做完：群里那几轮，她手边仍然有私聊的上下文，门拦的是翻旧账和日记这类工具。
+
+## 投稿时要勾的
+
+- 创作声明：选「内容由 AI 生成」（画面动画是代码画的，配音、配乐、部分美术是 AI）。
+- 不要开创作激励、充电专属、商单：角色许可是非商业。
+- 字幕文件已经压在画面里，`.srt` 可以另外传成 CC 字幕。
+- 封面 16:10，文件在成片旁边。

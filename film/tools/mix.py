@@ -4,13 +4,14 @@ import json, sys, os, re, numpy as np, soundfile as sf, scipy.signal as ss, pylo
 from pedalboard import Pedalboard, Compressor, HighpassFilter, HighShelfFilter, LowShelfFilter, PeakFilter, Reverb, LowpassFilter, Chorus, Bitcrush, Delay
 SR=48000; J=lambda p,d=None: json.load(open(p)) if os.path.exists(p) else d
 cues=J('data/cues.json')['cues']; END=J('data/cues.json')['end']; vo=J('data/vo.json'); bank=J('audio/sfx.json'); mus=J('data/music.json',[]); N=int((END+.5)*SR); db=lambda x:10**(x/20)
-FX={'cold':[HighpassFilter(180),PeakFilter(1900,3,1.),LowpassFilter(7200),Compressor(-26,6,2,60)],'water':[LowpassFilter(2600),Chorus(.5,.25,7,.2,.25),Reverb(.7,.5,.32,.8)],'room':[Reverb(.35,.6,.12,.9)],'big':[Reverb(.6,.4,.22,.8)],'radio':[HighpassFilter(420),LowpassFilter(3400),Bitcrush(12)],'close':[LowShelfFilter(180,3.)]}
+FX={'cold':[HighpassFilter(180),PeakFilter(1900,3,1.),LowpassFilter(7200),Compressor(-26,6,2,60)],'water':[LowpassFilter(3800),HighShelfFilter(1800,-4.),Chorus(.5,.22,7,.2,.2),Reverb(.7,.5,.24,.86)],'room':[Reverb(.35,.6,.12,.9)],'big':[Reverb(.6,.4,.22,.8)],'radio':[HighpassFilter(420),LowpassFilter(3400),Bitcrush(12)],'close':[LowShelfFilter(180,3.)]}
 _c={}
 from scipy.ndimage import maximum_filter1d, minimum_filter1d, uniform_filter1d
 def limit(x,thr=-1.3,look=.004,rel=.09):
     """前视限幅：按 4 倍过采样测真峰值，先取最坏再平滑，不抬音量"""
     up=np.abs(ss.resample_poly(x,4,1,axis=0)).max(1); pk=up[:len(x)*4].reshape(-1,4).max(1); pk=np.pad(pk,(0,len(x)-len(pk))); L=int(look*SR); g=np.minimum(1,db(thr)/np.maximum(maximum_filter1d(pk,2*L+1),1e-6)); g=minimum_filter1d(g,2*L+1); R=int(rel*SR); slow=uniform_filter1d(minimum_filter1d(g,R),R); g=uniform_filter1d(np.minimum(g,slow*.5+g*.5),L); return (x*g[:,None]).astype(np.float32)
 def wav(p):
+    if not os.path.exists(p) and p.endswith('.wav'): p=p[:-4]+'.ogg' # 仓库里存的是 ogg
     if p not in _c: y,sr=sf.read(p,dtype='float32',always_2d=True); y=y if sr==SR else ss.resample_poly(y,SR,sr,axis=0).astype(np.float32); _c[p]=np.repeat(y,2,1) if y.shape[1]==1 else y
     return _c[p]
 def place(bus,y,t,g=0.,pan=0.):
@@ -19,9 +20,12 @@ def place(bus,y,t,g=0.,pan=0.):
     if i<0: y=y[-i:]; i=0
     n=min(len(y),N-i); 
     if n>0: bus[i:i+n]+=y[:n]
-fxb=np.zeros((N,2),np.float32); voc=np.zeros((N,2),np.float32); mb=np.zeros((N,2),np.float32); miss=set()
+fxb=np.zeros((N,2),np.float32); keep=np.zeros((N,2),np.float32); voc=np.zeros((N,2),np.float32); mb=np.zeros((N,2),np.float32); miss=set(); MUTE=J('data/mute.json',[]); CUT=J('data/cut.json'); muted=[]
+def hushed(c):
+    u=c['T']-CUT.get(c.get('scene'),{'start':0})['start']; return any(m[0]==c.get('scene') and m[1]==c['name'] and (len(m)<4 or m[2]-.02<=u<=m[3]+.02) for m in MUTE)
 for c in cues:
     nm=c['name']
+    if hushed(c): muted.append(nm); continue
     if nm not in bank and nm+'_1' in bank: ks=[k for k in bank if re.fullmatch(nm+r'_\d+',k)]; nm=ks[int(c['T']*997)%len(ks)]
     b=bank.get(nm)
     if not b: miss.add(c['name']); continue
@@ -40,7 +44,7 @@ for c in cues:
         if fi: y[:fi]*=np.linspace(0,1,fi)[:,None]
     if c.get('lp'): y=Pedalboard([LowpassFilter(c['lp'])])(y.T,SR).T
     if c.get('wet'): y=np.concatenate([y,np.zeros((int(1.5*SR),2),np.float32)]); y=Pedalboard([Reverb(.75,.4,c['wet'],1-c['wet']*.5)])(y.T,SR).T
-    t=c['T']-(b['peak']/r if c.get('align')=='peak' else 0); place(fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
+    t=c['T']-(b['peak']/r if c.get('align')=='peak' else 0); place(keep if c.get('keep') else fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
 base=Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
 for k in vo['order']:
     l=vo['lines'][k]; y=wav(f'audio/vo/{k}.wav'); y=np.concatenate([y,np.zeros((int(1.2*SR),2),np.float32)]); y=base(y.T,SR).T
@@ -57,7 +61,10 @@ for m in mus:
     if m.get('auto'): t=[p[0] for p in m['auto']]; v=[p[1] for p in m['auto']]; b*=db(np.interp(np.arange(N)/SR,t,v)).astype(np.float32)[:,None]
     b*=db(-duck*m.get('duck',7))[:,None]; mb+=b
     hf=Pedalboard([HighpassFilter(1500)])(b.T,SR).T; mb-=hf*(1-db(-duck*2.5))[:,None]
-mix=fxb+voc+mb; M=pl.Meter(SR)
+# 她说话时，音效也让路：整体低一点，700–6000 赫兹（辅音那一段）多让一点。标了 keep 的重击不让
+def dodge(b,wide,band): m=Pedalboard([HighpassFilter(700),LowpassFilter(6000)])(b.T,SR).T; return b*db(-duck*wide)[:,None]-m*((1-db(-duck*band))*db(-duck*wide))[:,None]
+fxb=dodge(fxb,3.0,4.0)+keep; mb=dodge(mb,0.,3.0)
+mix=fxb+voc+mb if not os.environ.get('ONLY') else {'voc':voc,'fx':fxb,'mus':mb}[os.environ['ONLY']]; M=pl.Meter(SR)
 for _ in range(3): L=M.integrated_loudness(mix); mix=limit(mix*db(np.clip(-14-L,-12,12)))
 def seg(b): 
     try: return round(M.integrated_loudness(b),1)

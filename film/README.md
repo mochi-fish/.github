@@ -6,7 +6,7 @@
 
 - 大肥鱼的形象出自 [@ZipZipPipe](https://space.bilibili.com/4168597)，CC BY-NC-SA 4.0。`assets/poses/` 里的立绘是在它的基础上改编、拆件、绑骨的。
 - 所以 `assets/`、`audio/` 和最后的成片也按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 走：署名、不商用、相同方式共享。仓库根上的 MIT 不管这个目录。
-- 配音、音效、配乐用 ElevenLabs 生成，背景和小猫用 Gemini 生图。
+- 配音、配乐、大部分音效用 ElevenLabs 生成；她的各种姿势用 Gemini 照着原形象改绘，再拆件绑骨；背景和小猫也是 Gemini 生图。
 
 ## 目录
 

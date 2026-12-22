@@ -27,7 +27,7 @@ export function rng(seed = 1) { let a = (seed * 2654435761) >>> 0; return () => 
 export function noise1(x, seed = 0) { const i = Math.floor(x), f = x - i, u = f * f * (3 - 2 * f); return lerp(hash(i + seed * 57), hash(i + 1 + seed * 57), u) * 2 - 1; }
 
 // 后期参数的缺省值；同一时刻多个镜头在场时：加性参数相加，其余取偏离缺省最大的
-export const POST0 = { exposure: 1, flash: 0, fade: 0, fadeColor: '#000000', bloom: 0, bloomThresh: 0.7, ca: 0, grain: 0.018, vignette: 0, shake: 0, shakeFreq: 18, dx: 0, dy: 0, rot: 0, zoom: 1, zoomBlur: 0, zoomCx: 0.5, zoomCy: 0.5, dirBlur: 0, dirAngle: 0, glitch: 0, sat: 1, contrast: 1, warm: 0, ripple: 0, rippleT: 0, rippleX: 0.5, rippleY: 0.5, scan: 0, invert: 0 };
+export const POST0 = { exposure: 1, flash: 0, fade: 0, fadeColor: '#000000', bloom: 0, bloomThresh: 0.7, ca: 0, grain: 0.010, vignette: 0, shake: 0, shakeFreq: 18, dx: 0, dy: 0, rot: 0, zoom: 1, zoomBlur: 0, zoomCx: 0.5, zoomCy: 0.5, dirBlur: 0, dirAngle: 0, glitch: 0, sat: 1, contrast: 1, warm: 0, ripple: 0, rippleT: 0, rippleX: 0.5, rippleY: 0.5, scan: 0, invert: 0 };
 const ADD = new Set(['flash', 'fade', 'bloom', 'ca', 'shake', 'dx', 'dy', 'rot', 'zoomBlur', 'dirBlur', 'glitch', 'warm', 'ripple', 'scan', 'invert', 'vignette']);
 
 const stage = document.getElementById('stage');
