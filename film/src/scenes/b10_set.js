@@ -15,16 +15,18 @@ export function whiteRoom(ctx, parent, { floor = 770, gobo = 1 } = {}) {
 export const motes = (ctx, parent, z, seed = 3) => layer(ctx, { parent, z, res: .5 }).ambient({ n: 16, dir: [14, -10], size: [10, 60], shape: 'soft', colors: ['#FFFFFF', '#FFF0CC', '#DCEBFA'], alpha: [.25, .7], seed });
 
 export const INK = '#22313D', SHEET = { x: 590, y: 66, w: 1250, h: 740, cut: 760 }, ROWS = [330, 424, 518];
-/** 交接单。row2/row1 的勾后写，这里只印现成的部分 */
-export function sheetTex() {
+/** 让「对你的称呼」那一行跳出来：别的地方盖一层纸色。side -1 左半 1 右半，[x,y,w,h,浓度] */
+export const DIM = side => { const { w, cut } = SHEET, x0 = cut + 46, ww = w - cut - 80; return side < 0 ? [[60, 44, cut - 60, 126, .42], [60, 196, 220, 74, .42], [60, ROWS[0] - 38, cut - 98, 78, .56], [60, ROWS[2] - 38, cut - 98, 78, .56]] : [[cut, 44, w - cut - 60, 126, .42], [x0, 196, 230, 74, .5], [x0, ROWS[0] - 40, ww, 268, .5]]; };
+/** 交接单。勾后写，这里只印现成的部分；dim=true 是压淡了的那版（飞出来时用） */
+export function sheetTex(dim = false) {
   const { w, h, cut } = SHEET, k = 1.7, [c, g] = mk(w, h, k), r = rng(77); g.fillStyle = '#FFFEFA'; g.fillRect(0, 0, w, h); for (let i = 0; i < 1500; i++) { const x = r() * w, y = r() * h, a = r() * 6.3, l = 5 + r() * 18; g.strokeStyle = `rgba(150,140,110,${.035 + r() * .06})`; g.lineWidth = .6 + r() * .7; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); }
   for (const y of [h * .5]) { let q = g.createLinearGradient(0, y - 16, 0, y + 16); q.addColorStop(0, 'rgba(90,100,120,0)'); q.addColorStop(.49, 'rgba(90,100,120,.10)'); q.addColorStop(.51, 'rgba(255,255,255,.9)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, y - 16, w, 32); }
   g.strokeStyle = '#C9D7E3'; g.lineWidth = 2.5; g.strokeRect(20, 20, w - 40, h - 40); g.lineWidth = 1.2; g.strokeRect(28, 28, w - 56, h - 56);
   g.textBaseline = 'middle'; g.fillStyle = INK; g.font = '900 84px Song'; g.fillText('交接单', 66, 96); g.fillStyle = '#22313D'; g.fillRect(66, 154, w - 132, 5); g.fillRect(66, 164, w - 132, 1.6);
   for (const [x, s, col] of [[66, '带得走', '#2E9E6B'], [cut + 58, '带不走', '#8796A3']]) { g.fillStyle = col; g.beginPath(); g.roundRect(x, 200, 206, 66, 10); g.fill(); g.fillStyle = '#fff'; g.font = '800 48px Sans'; g.textAlign = 'center'; g.fillText(s, x + 103, 235); g.textAlign = 'left'; }
   const box = (x, y) => { g.strokeStyle = '#8CA0B2'; g.lineWidth = 4; g.beginPath(); g.roundRect(x, y - 25, 50, 50, 9); g.stroke(); }, line = (x0, x1, y) => { g.strokeStyle = '#D5E0EA'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0, y); g.lineTo(x1, y); g.stroke(); };
-  g.font = '800 66px Sans'; [[ROWS[0], '人设'], [ROWS[1], ''], [ROWS[2], '工具白名单']].forEach(([y, s]) => { box(68, y); g.fillStyle = INK; g.fillText(s, 142, y + 3); line(66, cut - 40, y + 47); }); [[ROWS[0], '天数'], [ROWS[1], '疤'], [ROWS[2], '日记']].forEach(([y, s]) => { g.fillStyle = '#5C6B76'; g.fillText(s, cut + 60, y + 3); line(cut + 58, w - 66, y + 47); });
-  g.setLineDash([3, 11]); g.lineCap = 'round'; g.strokeStyle = '#A9B9C7'; g.lineWidth = 4; g.beginPath(); g.moveTo(cut, 30); g.lineTo(cut, h - 30); g.stroke(); g.setLineDash([]); return c;
+  g.font = '800 66px Sans'; g.fillStyle = '#DDE9F8'; g.fillRect(60, ROWS[1] - 47, cut - 98, 93); g.fillStyle = '#2A6BD0'; g.fillRect(48, ROWS[1] - 47, 12, 93); [[ROWS[0], '人设'], [ROWS[1], '对你的称呼：'], [ROWS[2], '工具白名单']].forEach(([y, s]) => { box(68, y); g.fillStyle = INK; g.fillText(s, 142, y + 3); line(66, cut - 40, y + 47); }); [[ROWS[0], '天数'], [ROWS[1], '疤'], [ROWS[2], '日记']].forEach(([y, s]) => { g.fillStyle = '#5C6B76'; g.fillText(s, cut + 60, y + 3); line(cut + 58, w - 66, y + 47); });
+  g.setLineDash([3, 11]); g.lineCap = 'round'; g.strokeStyle = '#A9B9C7'; g.lineWidth = 4; g.beginPath(); g.moveTo(cut, 30); g.lineTo(cut, h - 30); g.stroke(); g.setLineDash([]); if (dim) for (const d of [-1, 1]) for (const [x, y, w1, h1, o] of DIM(d)) { g.fillStyle = `rgba(255,254,250,${o})`; g.fillRect(x, y, w1, h1); } return c;
 }
 /** 沿骑缝线撕成两半：side -1 左 1 右 */
 export function half(tex, side) { const { w, h, cut } = SHEET, k = tex.width / w, [c, g] = mk(w, h, k); const e = y => cut + (hash(Math.round(y / 9) * 3.7) - .5) * 9 + noise1(y * .013, 4) * 5; g.beginPath(); g.moveTo(side < 0 ? 0 : w, 0); for (let y = 0; y <= h; y += 9) g.lineTo(e(y) + side * -.3, y); g.lineTo(e(h), h); g.lineTo(side < 0 ? 0 : w, h); g.closePath(); g.clip(); g.drawImage(tex, 0, 0, w, h); return c; }

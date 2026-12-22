@@ -29,7 +29,8 @@ for c in cues:
     if nm not in bank and nm+'_1' in bank: ks=[k for k in bank if re.fullmatch(nm+r'_\d+',k)]; nm=ks[int(c['T']*997)%len(ks)]
     b=bank.get(nm)
     if not b: miss.add(c['name']); continue
-    y=wav(b['file']); r=c.get('rate',1); 
+    y=wav(b['file']); r=c.get('rate',1)
+    if c.get('from'): y=y[int(c['from']*SR):].copy(); y[:96]*=np.linspace(0,1,96)[:,None]
     if r!=1: y=ss.resample(y,int(len(y)/r)).astype(np.float32)
     d=c.get('dur')
     if d:
@@ -44,7 +45,7 @@ for c in cues:
         if fi: y[:fi]*=np.linspace(0,1,fi)[:,None]
     if c.get('lp'): y=Pedalboard([LowpassFilter(c['lp'])])(y.T,SR).T
     if c.get('wet'): y=np.concatenate([y,np.zeros((int(1.5*SR),2),np.float32)]); y=Pedalboard([Reverb(.75,.4,c['wet'],1-c['wet']*.5)])(y.T,SR).T
-    t=c['T']-(b['peak']/r if c.get('align')=='peak' else 0); place(keep if c.get('keep') else fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
+    t=c['T']-(max(0,b['peak']-c.get('from',0))/r if c.get('align')=='peak' else 0); place(keep if c.get('keep') else fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
 base=Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
 for k in vo['order']:
     l=vo['lines'][k]; y=wav(f'audio/vo/{k}.wav'); y=np.concatenate([y,np.zeros((int(1.2*SR),2),np.float32)]); y=base(y.T,SR).T
@@ -64,6 +65,7 @@ for m in mus:
 # 她说话时，音效也让路：整体低一点，700–6000 赫兹（辅音那一段）多让一点。标了 keep 的重击不让
 def dodge(b,wide,band): m=Pedalboard([HighpassFilter(700),LowpassFilter(6000)])(b.T,SR).T; return b*db(-duck*wide)[:,None]-m*((1-db(-duck*band))*db(-duck*wide))[:,None]
 fxb=dodge(fxb,3.0,4.0)+keep; mb=dodge(mb,0.,3.0)
+if os.environ.get('STEMS'): [sf.write(os.environ['STEMS']+n+'.wav',b,SR,subtype='FLOAT') for n,b in (('voc',voc),('bed',fxb+mb),('mus',mb))] # 分轨，给 snr.py 用
 mix=fxb+voc+mb if not os.environ.get('ONLY') else {'voc':voc,'fx':fxb,'mus':mb}[os.environ['ONLY']]; M=pl.Meter(SR)
 for _ in range(3): L=M.integrated_loudness(mix); mix=limit(mix*db(np.clip(-14-L,-12,12)))
 def seg(b): 

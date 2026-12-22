@@ -33,7 +33,8 @@
    "id": "b10f",
    "at": 11.9,
    "say": "[smug, slightly breathless] 怎么叫你，带得走。",
-   "fast": 1.1
+   "fast": 1.1,
+   "gain": 2
   },
   {
    "id": "b10g",
@@ -55,7 +56,7 @@
   {
    "id": "b10j",
    "at": 19.35,
-   "say": "[talking very fast] 有的开关自己开。"
+   "say": "[talking very fast] 有的开关得自己开。"
   },
   {
    "id": "b10k",

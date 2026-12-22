@@ -67,6 +67,8 @@ export function paintGate(g, cast = false) {
   for (const ry of [147, 372, 416]) for (const a of [x + 29, x + w - 29]) riv(a, ry, 11); for (const b of bars) { riv(b, 147, 8); } for (const ry of [220, 290, 500, 590, 680]) for (const a of [x + 29, x + w - 29]) riv(a, ry, 7); for (let i = 0; i < 8; i++) { riv(x + 14 + i * (w - 28) / 7, by + 12, 6.5); riv(x + 14 + i * (w - 28) / 7, bot - 20, 5); }
   // 中梁上的出票口
   g.fillStyle = '#2A1410'; rr(g, x + 72, 372, w - 144, 46, 8); g.fill(); g.fillStyle = lg(g, 0, 372, 0, 418, [[0, '#0D0709'], [1, '#4A2A22']]); rr(g, x + 78, 382, w - 156, 28, 6); g.fill(); g.fillStyle = 'rgba(255,190,140,.55)'; g.fillRect(x + 76, 415, w - 152, 2.5);
+  // 出票口上方钉一块白底铭牌：这道门是哪个插件的
+  { const pw = 460, ph = 58, px = x + (w - pw) / 2, py = 308; g.fillStyle = 'rgba(50,12,2,.55)'; rr(g, px + 5, py + 7, pw, ph, 8); g.fill(); g.fillStyle = lg(g, 0, py, 0, py + ph, [[0, '#FFFFFF'], [.6, '#F4F7FA'], [1, '#D5DEE8']]); rr(g, px, py, pw, ph, 8); g.fill(); g.strokeStyle = '#8C9BB0'; g.lineWidth = 2.5; rr(g, px + 1.2, py + 1.2, pw - 2.4, ph - 2.4, 7); g.stroke(); g.fillStyle = '#10233F'; g.font = '800 40px Mono'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('fish-sessionless', px + pw / 2, py + ph / 2 + 2); for (const a of [px + 17, px + pw - 17]) riv(a, py + ph / 2, 6.5); }
   for (let i = 0; i < 26; i++) { g.strokeStyle = `rgba(255,214,180,${.2 + hash(i) * .35})`; g.lineWidth = 1.4; const a = x + hash(i * 3.7) * w, b = 120 + hash(i * 6.1) * 700; if (!(a < x + 56 || a > x + w - 56 || (b > 350 && b < 370))) continue; g.beginPath(); g.moveTo(a, b); g.lineTo(a + 8 + hash(i * 2) * 14, b - 20 + hash(i * 4) * 30); g.stroke(); }
 }
 /** 门楣、导轨（一直在画面里，先埋下） */
@@ -88,3 +90,11 @@ export function swollenHand(g, x, y, rot, s, k, flip = 1) {
 /** 白饭的热气：几条往上扭的软带子 */
 let SOFT = null; export function steam(g, x, y, t, { h = 190, w = 60, n = 3, a = .5 } = {}) { if (!SOFT) { SOFT = document.createElement('canvas'); SOFT.width = SOFT.height = 64; const q = SOFT.getContext('2d'); q.fillStyle = rg(q, 32, 32, 32, [[0, 'rgba(255,255,255,1)'], [.4, 'rgba(255,255,255,.5)'], [1, 'rgba(255,255,255,0)']]); q.fillRect(0, 0, 64, 64); } if (a < .01) return; g.save(); for (let j = 0; j < n; j++) for (let i = 0; i < 26; i++) { const u = (i + (t * 9 + j * 3.3) % 1) / 26, s = Math.sin(u * 5.2 - t * 3.1 + j * 2.1) * w * (.12 + u * .55), r = h * (.05 + .09 * u + .04 * Math.sin(u * 7 - t * 2 + j)); g.globalAlpha = a * .42 * Math.sin(Math.PI * Math.min(1, u * 1.05)) ** 1.1 * (.6 + .4 * Math.sin(t * 1.7 + j * 2 - u * 4)); g.drawImage(SOFT, x + (j - (n - 1) / 2) * w * .62 + s - r, y - u * h - r, r * 2, r * 2); } g.restore(); }
 export const RICE = () => img('/assets/set/rice.webp');
+/** 她怀里那本日记（照 diary 姿势里的书描的：同样的长宽、颜色、书脊），飞在半空时用。原点=书的正中，k=缩放 */
+export const BOOK = { qx: (780 + 924 / 3) / 2048, qy: (960 + 763 / 3) / 2048, k: 740 / 6144 };
+export function drawBook(g, x, y, rot, k = BOOK.k, a = 1) {
+  g.save(); g.globalAlpha *= a; g.translate(x, y); g.rotate(rot); g.scale(k, k); g.translate(-924, -763); g.lineJoin = 'round'; const poly = (c, ps) => { g.fillStyle = g.strokeStyle = c; g.lineWidth = 16; g.beginPath(); ps.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](...q)); g.closePath(); g.fill(); g.stroke(); };
+  poly('#6DAAB6', [[512, 250], [1266, 158], [1270, 330], [600, 400]]); poly('#F5E9D3', [[556, 276], [1250, 194], [1316, 244], [622, 320]]); g.strokeStyle = '#DDC2A2'; g.lineWidth = 7; g.beginPath(); g.moveTo(620, 280); g.lineTo(970, 238); g.moveTo(920, 268); g.lineTo(1270, 226); g.stroke();
+  g.fillStyle = '#74AEBA'; g.beginPath(); g.moveTo(498, 252); g.quadraticCurveTo(520, 330, 612, 350); g.lineTo(584, 1380); g.quadraticCurveTo(500, 1350, 468, 1288); g.closePath(); g.fill();
+  poly('#94C8D5', [[620, 336], [1370, 248], [1334, 1270], [592, 1370]]); g.strokeStyle = '#69A3B0'; g.lineCap = 'round'; g.lineWidth = 16; g.beginPath(); g.moveTo(646, 356); g.lineTo(618, 1350); g.stroke(); g.restore();
+}

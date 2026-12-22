@@ -15,7 +15,7 @@
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
-"duck": 4
+"duck": 7
 },
 {
 "file": "audio/music/b03_scroll.wav",
@@ -82,8 +82,8 @@
 },
 {
 "file": "audio/music/b05_sneak2.wav",
-"at": 54.3833,
-"dur": 2.135,
+"at": 54.4233,
+"dur": 2.095,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -123,7 +123,7 @@
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
-"duck": 5
+"duck": 11
 },
 {
 "file": "audio/music/b07_write.wav",
@@ -141,7 +141,21 @@
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
-"duck": 5
+"duck": 7,
+"auto": [
+[
+92.00330000000001,
+-10
+],
+[
+92.42330000000001,
+-10
+],
+[
+92.6033,
+0
+]
+]
 },
 {
 "file": "audio/music/b08_chip1.wav",
@@ -258,11 +272,11 @@
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
-"duck": 3
+"duck": 7
 },
 {
 "file": "audio/music/b11_guitar.wav",
-"at": 160.9,
+"at": 161.05,
 "dur": 5.73,
 "gain": 0,
 "fi": 0.002,
@@ -271,7 +285,7 @@
 },
 {
 "file": "audio/music/b11_four.wav",
-"at": 165.4,
+"at": 165.55,
 "dur": 1.2,
 "gain": 0,
 "fi": 0.002,
@@ -280,8 +294,8 @@
 },
 {
 "file": "audio/music/b12_hit.wav",
-"at": 174.87,
-"dur": 0.857,
+"at": 175.02,
+"dur": 1.157,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,

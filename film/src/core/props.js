@@ -66,10 +66,10 @@ export class Page {
 
 // ==================== 字幕（从 vo.json 来，整片一层） ====================
 /** 把一句话按标点断成短条；她的台词走这里。放在最上层的一个全片镜头里调用一次 */
-export function subtitles(ctx, { y = 968, size = 58, speakers = ['her'], fill = '#FFFFFF', stroke = '#16264F', w = 11 } = {}) {
+export function subtitles(ctx, { y = 954, size = 58, speakers = ['her'], fill = '#FFFFFF', stroke = '#16264F', w = 11 } = {}) {
   const box = ctx.el('div.abs.round', { left: 0, top: y, width: W, textAlign: 'center', fontSize: size, lineHeight: '76px', color: fill, WebkitTextStroke: `${w}px ${stroke}`, paintOrder: 'stroke fill', zIndex: 999, whiteSpace: 'nowrap', letterSpacing: '.02em' }); const cues = [];
   for (const id of VO.order) { const L = VO.lines[id]; if (!speakers.includes(L.speaker) || L.sub === '') continue; const s = L.sub ?? L.text; const parts = s.split('|'); const all = L.words.map(q => q.c).join(''); let k = 0; const seg = parts.map(p => { const n = [...p].filter(c => /[\u4e00-\u9fffA-Za-z0-9]/.test(c)).length; const a = L.words[Math.min(k, L.words.length - 1)], b = L.words[Math.min(k + n - 1, L.words.length - 1)]; k += n; return { a: a ? a.start : L.start, b: b ? b.end : L.end, p: p.trim() }; }); seg.forEach((q, i) => cues.push({ t0: q.a - .06, t1: i + 1 < seg.length ? seg[i + 1].a - .06 : Math.max(q.b + .45, L.end + .1), p: q.p })); void all; }
-  cues.sort((a, b) => a.t0 - b.t0); for (let i = 0; i + 1 < cues.length; i++) cues[i].t1 = Math.min(cues[i].t1, cues[i + 1].t0); let cur = null; ctx.draw((t, T) => { const c = cues.find(q => T >= q.t0 && T < q.t1); if (c !== cur) { cur = c; box.textContent = c ? c.p : ''; } if (c) { const u = clamp((T - c.t0) / .1); box.style.transform = `translateY(${(1 - eo(u)) * 14 + (c.dy || 0)}px)`; box.style.opacity = u; } }); return cues;
+  cues.sort((a, b) => a.t0 - b.t0); for (let i = 0; i + 1 < cues.length; i++) cues[i].t1 = Math.min(cues[i].t1, cues[i + 1].t0); let cur = null; ctx.draw((t, T) => { const c = cues.find(q => T >= q.t0 && T < q.t1); if (c !== cur) { cur = c; box.innerHTML = c ? c.p.replace(/——/g, `<i style="display:inline-block;width:1.75em;height:.125em;border-radius:.07em;background:${fill};box-shadow:0 0 0 ${w / 2}px ${stroke};vertical-align:.31em;margin:0 .14em"></i>`) : ''; } if (c) { const u = clamp((T - c.t0) / .1); box.style.transform = `translate(${c.dx || 0}px,${(1 - eo(u)) * 14 + (c.dy || 0)}px)`; box.style.opacity = u; } }); return cues;
 }
 
 // ==================== 折纸方块（真三维：纸带 → 方块） ====================

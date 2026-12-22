@@ -57,7 +57,7 @@ def box(notes,step,vel=96,low=True):  # notes：半音号或 None
 a=T('b02.sea'); b=T('b02.land'); g=(b-a)/10; y=join(cut('theme_2',.0,1.0+.012),cut('theme_2',4.0,8.0+.9)); y=ts(y,.5/g)
 y=stop(y,b-a+.10,.34); put('b02_theme',fade(y,.002,.02),a-.012,-18.5,8)
 # ========== b03 被线吊着：八音盒，线一松就泄了气 ==========
-a=T('b03.hoist'); b=T('b03.slack'); st=.236; y=box([81,86,88,90,86,83,81,78,79,83,86,81],st); y=stop(y,b-a-.02,.38,1.3); put('b03_box',fade(y,.002,.05),a,-25,4)
+a=T('b03.hoist'); b=T('b03.slack'); st=.236; y=box([81,86,88,90,86,83,81,78,79,83,86,81],st); y=stop(y,b-a-.02,.38,1.3); put('b03_box',fade(y,.002,.05),a,-25,7)
 # b03 三千字人设卡：管风琴低八度慢慢压上来，她拍下「跳过」之后像快进一样往上飞，变灰那一刻掐掉
 a=T('b03.wide',-.1); k=T('b03.skip')-a; e=T('b03.grey')-a; o=src('organ_1')[int(.12*SR):]; n=int(e*SR); u=np.arange(n)/SR; sp=np.where(u<k,.5,.5*2**(np.clip((u-k)/(e-k),0,1)**1.4*3.2)); y=vari(o,np.cumsum(sp)); y*=np.interp(u,[0,k,e],[.12,.75,1.])[:,None].astype(np.float32); put('b03_scroll',fade(y,.25,.004),a,-24,6)
 # b03 她的调子：拨弦踮脚；每次「不要。」音乐都停下来让她说
@@ -78,11 +78,11 @@ a=T('b06.cut'); b=T('b06.enter'); n=int((b-a+.06)*SR); t=np.arange(n)/SR; w0=T('
 # ========== b07 倒带：同一段等候音乐倒着放，先快后慢停住 ==========
 a=T('b07.start'); b=T('b07.conf'); d=b-a; n=int(d*SR); u=np.arange(n)/n; sp=3.6*(1-u)**1.15+.12; r=fx(h[:int(9.*SR)][::-1],HighpassFilter(250),LowpassFilter(6000),Distortion(8)); y=vari(r,np.cumsum(sp)); put('b07_rew',fade(y,.01,.06),a,-22,3)
 # b07 肯配合的那一次：战斗曲，用它自己的急停停进小书桌
-c=T('b07.hush'); a=T('b07.grab',.12); y=cut('battle_2',7.02-(c-a),7.02+.02); put('b07_battle',fade(y,.35,.012),a,-17.5,5)
+c=T('b07.hush'); a=T('b07.grab',.12); y=cut('battle_2',7.02-(c-a),7.02+.02); put('b07_battle',fade(y,.35,.012),a,-17.5,11)
 # b07 她自己写：一把很轻的吉他，笔芯一断它也停
 a=T('b07.top',.05); e=T('b07.snap'); y=src('guitar_1'); y=fx(y[int(.55*SR):int((.55+e-a)*SR)],LowpassFilter(2600)); put('b07_write',fade(y,.002,.012),a,-31,2)
 # b07 翻回第 0 秒那格：八音盒 + 很薄的垫音，猫一瘫就停
-a=T('b07.fly'); b=T('b07.flop'); y=box([81,86,88,90,None,86,None,83,81,None],(b-a)/9.4,100); s=src('star_1')[int(7.6*SR):int((7.6+b-a+.6)*SR)]; m=min(len(y),len(s)); z=y[:m]*1.+s[:m]*(10**((rms(y)-9-rms(s))/20)); z=stop(z,b-a-.02,.3); put('b07_box',fade(z,.01,.03),a,-23,5)
+a=T('b07.fly'); b=T('b07.flop'); y=box([81,86,88,90,None,86,None,83,81,None],(b-a)/9.4,100); s=src('star_1')[int(7.6*SR):int((7.6+b-a+.6)*SR)]; m=min(len(y),len(s)); z=y[:m]*1.+s[:m]*(10**((rms(y)-9-rms(s))/20)); z=stop(z,b-a-.02,.3); put('b07_box',fade(z,.01,.03),a,-23,7,auto=[[a,-10],[a+.42,-10],[a+.6,0]])  # 前半秒压着，把「还问我」让出来
 # ========== b08 展厅试玩机：芯片音乐；她说「不要。」就停，身体断流时整台停机 ==========
 p=60/126; a=T('b08.title'); b=T('b08.no'); y=fit(cut('chip_2',.0,3*p),b-a-.03); put('b08_chip1',fade(y,.002,.02),a,-23,7)
 a=T('b08.term'); b=T('b08.burst'); y=fit(cut('chip_2',4*p,7*p),b-a); y=fx(y,LowpassFilter(1500)); put('b08_chip2',fade(y,.05,.01),a,-28,5)
@@ -98,10 +98,10 @@ a=T('b09.wide'); s=src('star_2'); d1=T('b09.send')-a; y1=s[int((22.47-.02)*SR):i
 a=T('b10.slam'); b=T('b10.whip'); y=cut('carnival_2',.475,.475+b-a+1.4); y=stop(y,b-a+.02,.46,.9); put('b10_carnival',fade(y,.001,.02),a,-17.5,8)
 a=T('b10.box'); b=T('b10.land'); y=fit(cut('sneak_2',12.85,12.85+4*.53571),b-a); put('b10_sneak1',fade(y,.002,.012),a,-23,6)
 # 地上剩三样：八音盒四个音，第五个没有
-a=T('b10.left',.1); y=box([81,None,86,None,88,None,90],.3,88,False); put('b10_box',fade(tail(y,.3,.8,1.)[:int((T('b10.sheetOut')+.5-a)*SR)],.002,.7),a,-28,3)
+a=T('b10.left',.1); y=box([81,None,86,None,88,None,90],.3,88,False); put('b10_box',fade(tail(y,.3,.8,1.)[:int((T('b10.sheetOut')+.5-a)*SR)],.002,.7),a,-28,7)
 # ========== b11 安装卡：一把吉他；末尾四个音，第五个被撕页打断 ==========
 a=T('b11.lock'); e=T('b11.end'); y=src('guitar_2'); y=y[int(.52*SR):int((.52+e-a+.03)*SR)]; q=int(1.35*SR); g=np.ones(len(y)); g[-q:]=np.linspace(1,.12,q); put('b11_guitar',fade(y*g[:,None].astype(np.float32),.002,.04),a,-24,2)
 y=midi([(24,[(i*.29,n,1.2,92) for i,n in enumerate((69,74,76,78))],64,120)],.1); put('b11_four',fade(y[:int(1.2*SR)],.002,.03),e-1.2,-23,2)
 # ========== b12 欠着的第五个音：「大」字上，主题的大落点回来，黑场一刀切掉 ==========
-w=T('b12.start')+BE['b12']['w'][3]; e=T('b12.black'); y=cut('theme_2',7.985,7.985+e-w+.05); put('b12_hit',fade(y,.001,.02),w-.01,-16,3)
+w=T('b12.start')+BE['b12']['w'][3]; e=T('b12.black'); y=cut('theme_2',7.985,7.985+e-w+.05); put('b12_hit',fade(y,.001,.02),w-.01,-20,3)
 json.dump(L,open(F+'data/music.json','w'),ensure_ascii=False,indent=0); print(len(L),'段')

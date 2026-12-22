@@ -1,0 +1,17 @@
+// b12 私有：片尾落款。黑场静完，硬切到字标；麻薯啪地瘫在「mochi」上把字压扁，只有一声呼噜
+import { gsap } from '../core/film.js'; import { Puppet } from '../core/puppet.js';
+export function endCard(ctx, t0) {
+  const { tl, el, dur, sfx } = ctx, E = el('div.fill', { zIndex: 110, overflow: 'hidden', background: 'radial-gradient(1300px 820px at 50% 40%, #12284C 0%, #0A1730 52%, #050B18 100%)' }); gsap.set(E, { autoAlpha: 0 }); tl.set(E, { autoAlpha: 1 }, t0); tl.set(ctx.post, { fade: 0, grain: .01 }, t0);
+  // 字标：十个字母各自能压扁，脚底（基线）不动
+  const F = 196, ADV = F * .55, X0 = 960 - ADV * 5, BASE = 506, LAND = t0 + .25, CX = X0 + ADV * 2.5, L = [...'mochi-fish'].map((c, i) => el('div.abs.mono', { left: X0 + i * ADV - F * .025, top: BASE - F * 1.02, width: F * .6, height: F * 1.32, lineHeight: F * 1.32 + 'px', fontSize: F, fontWeight: 800, color: '#F2F7FF', textAlign: 'center', zIndex: 6, transformOrigin: `50% ${1.02 / 1.32 * 100}%` }, E, c));
+  // 猫：从画面上头掉下来 → 摊成一张饼 → 弹两下 → 只剩肚子一起一伏
+  const H = 620, Y = BASE - 78 + (.925 - .8515) * H, cat = new Puppet(ctx, { pose: 'catflop', x: CX - 6, y: Y, h: H, parent: E, z: 5, seed: 5, talk: false }); Object.assign(cat.fx, { rr: .78, rg: .88, rb: 1, ra: .35, rx: .006, ry: .010 });
+  const IR = { immediateRender: false }; cat.p.op = 0; tl.set(cat.p, { op: 1 }, LAND - .17); tl.fromTo(cat.p, { y: Y - 760, rot: -16, sx: .88, sy: 1.14 }, { y: Y + 8, rot: 0, sx: .92, sy: 1.1, duration: .17, ease: 'power2.in', ...IR }, LAND - .17); tl.fromTo(cat.p, { sx: 1.3, sy: .54 }, { sx: 1, sy: 1, duration: .8, ease: 'elastic.out(1.15,.34)', ...IR }, LAND); tl.to(cat.p, { y: Y, duration: .12, ease: 'sine.out' }, LAND); cat.swing(LAND, 1.2);
+  L.forEach((e, i) => { if (i < 5) { const d = Math.abs(i - 2) * .008; tl.fromTo(e, { scaleY: 1, scaleX: 1 }, { keyframes: [{ scaleY: .5, scaleX: 1.09, duration: .035, ease: 'power2.out' }, { scaleY: .8, scaleX: 1.02, duration: .75, ease: 'elastic.out(1.1,.36)' }], ...IR }, LAND - .008 + d); } else { const k = 1 - (i - 5) * .16; tl.fromTo(e, { y: 0, rotation: 0 }, { keyframes: [{ y: -30 * k, rotation: 5 * k, duration: .09, ease: 'power2.out' }, { y: 0, rotation: 0, duration: .13, ease: 'power2.in' }, { y: -6 * k, duration: .06, ease: 'power1.out' }, { y: 0, duration: .07, ease: 'power1.in' }], ...IR }, LAND + .012 + (i - 5) * .018); } });
+  tl.to(cat.p, { sy: 1.035, sx: .99, duration: .5, ease: 'sine.inOut', yoyo: true, repeat: 3 }, LAND + .85); sfx('purr', LAND, { gain: -6, dur: dur - LAND, fi: .02, fo: .4 }); ctx.mb(LAND - .1, LAND + .005, 6, .6);
+  // 小一号的地址，再下面四行署名
+  el('div.abs.mono', { left: 0, top: 566, width: 1920, textAlign: 'center', fontSize: 46, lineHeight: '64px', fontWeight: 700, color: '#8FC4FF', letterSpacing: '-.01em', whiteSpace: 'pre' }, E, 'GitHub · mochi-fish');
+  el('div.abs', { left: 900, top: 672, width: 120, height: 2, background: 'rgba(143,196,255,.4)' }, E);
+  ['角色「大肥鱼」© ZipZipPipe · CC BY-NC-SA 4.0 · 有改编，本片同协议', 'trillion-context 派生自 billion-context；vrc-body 动作服务器派生自 ProjectGabriel-Remastered', '动作模型 NVIDIA Kimodo / ARDY', '配音、配乐、部分音效和美术由 AI 生成 · 社区项目，非官方'].forEach((s, i) => el('div.abs.sans', { left: 0, top: 712 + i * 52, width: 1920, textAlign: 'center', fontSize: 31, lineHeight: '48px', fontWeight: 500, color: 'rgba(236,244,255,.86)', whiteSpace: 'nowrap' }, E, s));
+  const out = el('div.fill', { zIndex: 20, background: '#000', opacity: 0 }, E); tl.fromTo(out, { opacity: 0 }, { opacity: 1, duration: .33, ease: 'sine.in', ...IR }, dur - .35);
+}

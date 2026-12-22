@@ -2,7 +2,7 @@
 import { scene, W, H, gsap, clamp, lerp, smooth, CUT } from '../core/film.js';
 import { Puppet } from '../core/puppet.js'; import { camera } from '../core/fx.js'; import { WHALE } from '../core/hud.js'; import { footShadow } from '../core/kit.js'; import { write, paper } from './b11_ink.js';
 let room = null; try { ({ whiteRoom: room } = await import('./b10_set.js')); } catch { room = null; } // 翻面那几帧背后还是 b10 的白房间
-const INK = '#10233F', GREY = '#8396A8', BLUE = '#2A78D6', L = 88, R = 1832;
+const INK = '#10233F', GREY = '#566677', BLUE = '#2A78D6', L = 88, R = 1832;
 const CMD = [['@ssamurias/dsh-fish', 154], ['@mochi-fish/trillion-context', 262], ['@mochi-fish/fish-ledger', 364], ['@mochi-fish/fish-bridge', 466]];
 scene({ id: 'b11', ...CUT.b11, bg: '#F4F8FB', build(ctx) {
   const { tl, el, dur, sfx } = ctx, B = ctx.b, LK = B('lock');
@@ -20,7 +20,7 @@ scene({ id: 'b11', ...CUT.b11, bg: '#F4F8FB', build(ctx) {
     g.strokeStyle = 'rgba(42,120,214,.34)'; for (const [a, b] of [[L, 640], [1280, R]]) { g.beginPath(); g.moveTo(a, 966); g.lineTo(b, 966); g.stroke(); } }
   // ———— 命令
   const mono = (html, x, y, s, st = {}, p = card) => el('div.abs.mono', { left: x, top: y - s * .7, fontSize: s, lineHeight: s * 1.4 + 'px', whiteSpace: 'pre', fontVariantLigatures: 'none', fontWeight: 500, color: GREY, letterSpacing: '-.04em', ...st }, p, html);
-  for (const [i, [n, y]] of CMD.entries()) mono(`dsh plugin --profile &lt;名字&gt; add <span style="font-weight:800;color:${i ? INK : '#0B3F86'}">${n}</span>`, L, y, 36.5);
+  for (const [i, [n, y]] of CMD.entries()) mono(`dsh plugin --profile <span style="color:#2A6BD0;font-weight:700">&lt;名字&gt;</span> add <span style="font-weight:800;color:${i ? INK : '#0B3F86'}">${n}</span>`, L, y, 36.5);
   mono(`<span style="font-weight:800;color:${INK}">vrc-body</span>　<span class="sans" style="font-weight:700;color:#5F7185;letter-spacing:.02em">见仓库</span>`, L, 572, 36.5);
   // ———— 蜡笔批注（全都一次写好）
   const ink = ctx.canvas(1120, 90, 800, 440, card), ik = (s, x, y, size, o = {}) => write(ink, s, { x: x - 1120, y: y - 90, size, grit: .55, ...o }); ink.g.scale(ink.k, ink.k);
@@ -32,6 +32,8 @@ scene({ id: 'b11', ...CUT.b11, bg: '#F4F8FB', build(ctx) {
   const ink2 = ctx.canvas(440, 520, 960, 150, card), i2 = (s, x, y, size, o) => write(ink2, s, { x: x - 440, y: y - 520, size, grit: .55, ...o }); ink2.g.scale(ink2.k, ink2.k); i2('她的身体', 500, 538, 62, { seed: 13 }); i2('先读风险说明', 772, 548, 46, { seed: 14, weight: 1.1 }); i2('要 Windows + WSL + N 卡 + 装好骨架的 Avatar', 502, 606, 40, { seed: 15, weight: 1.12 });
   // ———— GitHub：组织名 + 橘猫
   ctx.svg(WHALE(132), { left: L - 4 + 'px', top: '748px' }, card); mono('GitHub:', 238, 716, 42, { fontWeight: 800, color: BLUE, letterSpacing: '0' }); mono('mochi-fish', 232, 806, 124, { fontWeight: 800, color: INK, letterSpacing: '-.055em' }); el('div.abs.sans', { left: 226, top: 880, fontSize: 48, lineHeight: '64px', fontWeight: 700, color: '#44586C', whiteSpace: 'nowrap' }, card, '（麻薯鱼）');
+  // 两行装前须知：跟在「GitHub:」右边那块空白里，左边一道细蓝杠隔开
+  { el('div.abs', { left: 538, top: 673, width: 5, height: 70, borderRadius: 3, background: 'rgba(42,120,214,.55)' }, card); const nb = s => `<span style="color:#2A6BD0;font-weight:800">${s}</span>`, k = s => `<span style="color:#1F3A57;font-weight:800">${s}</span>`; for (const [i, h] of [`Windows 找不到 ${k('dsh')}，用 README 里带完整路径的那行`, `${nb('&lt;名字&gt;')} 桌面版填 ${k('desktop')}；装完${k('重启 DSH')} → 设置 → 大肥鱼`].entries()) el('div.abs.sans', { left: 560, top: 667 + i * 40, fontSize: 30, lineHeight: '40px', fontWeight: 700, color: '#44586C', whiteSpace: 'nowrap', letterSpacing: '-.01em' }, card, h); }
   const still = p => { Object.assign(p.p, { life: 0, tailAmp: 0, hairAmp: 0, ahoAmp: 0 }); p.stare(-1, dur + 1); return p; };
   footShadow(ctx, 1096, 916, 330, { parent: card, z: 2, op: .26, color: '40,74,120' }); const cat = still(new Puppet(ctx, { pose: 'catflop', x: 1090, y: 950, h: 400, parent: card, z: 3, talk: false, seed: 4 })); Object.assign(cat.fx, { rr: 1, rg: 1, rb: 1, ra: .3, rx: -.006, ry: .008 });
   // ———— 她：抱着抱枕坐在右下，眼睛瞟着命令

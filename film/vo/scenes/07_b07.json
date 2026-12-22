@@ -6,13 +6,15 @@
   {
    "id": "b07a",
    "at": 4.2,
-   "say": "[low, serious] 笔给我。"
+   "say": "[low, serious] 笔给我。",
+   "gain": 2
   },
   {
    "id": "b07b",
    "at": 5.2,
    "say": "[firm, slow, word by word] 我自己写。",
-   "fast": 1.1
+   "fast": 1.1,
+   "gain": 2
   },
   {
    "id": "b07c",

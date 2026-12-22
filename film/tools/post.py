@@ -81,7 +81,7 @@ def apply(subs, P, f, T, ui=None):
     if fl > 1e-3: x = x + (1 - x) * min(1, fl)
     fd = g('fade', 0)
     if fd > 1e-3: fd = min(1, fd); x = x * (1 - fd) + hexbgr(g('fadeColor', '#000000')) * fd
-    gr = g('grain', .008)
+    gr = g('grain', .008) * float(os.environ.get('GRAIN_K', 1))
     if gr > 1e-4 and fd < .999:
         t = grain_tile(W, H); oy, ox = int(hsh(f * 1.31) * 255), int(hsh(f * 2.77) * 255); n = t[oy:oy + H, ox:ox + W, None]; l = x.mean(2, keepdims=True); x = x + n * gr * (.35 + .65 * np.clip(4 * l * (1 - l), 0, 1))
     return np.clip(x * 255 + .5, 0, 255).astype(np.uint8)

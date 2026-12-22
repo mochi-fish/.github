@@ -6,12 +6,13 @@ from PIL import Image
 GEN=os.path.join(os.path.dirname(__file__),'../../art/gen'); OUT=os.path.join(os.path.dirname(__file__),'../assets/poses'); S=2048; G=64
 # 名字: (源文件, 覆盖项)。yaw 是脸朝向(-1 左…1 右)，只影响五官透视
 POSES={
- 'idle':('idle_blank',{}),'refuse':('refuse_blank',{}),'back':('back_sit',{'noface':1}),
+ 'idle':('idle_blank',{}),'refuse':('refuse_blank',{}),'back':('back_sit',{'noface':1,'belly':[[.585,.855,.76,.91]]}),
  'walk':('walk_lantern',{'yaw':.18}),'write':('write',{'yaw':.12,'pitch':.12}),'fold':('fold',{'pitch':.1,'excl':[[.5,.8,.75,1],[.44,.57,.6,.7]]}),'leap':('leap',{'yaw':.25}),
  'swimdown':('swim_down',{'pitch':.1}),'swim':('swim_side',{'yaw':-.2}),'dance':('dance',{}),'crossed':('arms_crossed',{}),'point':('point',{'yaw':-.08}),
  'sign':('sign',{}),'reach':('reach_up',{'yaw':.3,'pitch':-.15}),'sleep':('sleep',{'yaw':0}),'tailswing':('tail_swing',{'yaw':-.12}),
  'mochi':('hug_mochi',{'excl':[[.7,.5,.9,.78]]}),'tv':('sit_tv',{'yaw':.1,'excl':[[.76,.6,1,.9]]}),'crouch':('crouch',{'yaw':.45,'pitch':.1,'troot':[.24,.66]}),
  'hold':('cat/hold',{}),
+ 'shout':('shout',{'pitch':.06}),'diary':('diary_lt',{'yaw':-.06,'excl':[[.44,.485,.62,.71]]}),'scrawl':('scrawl',{'yaw':-.10,'excl':[[.15,.33,.30,.505]]}),'tug':('tug',{'yaw':-.10}),
 }
 def near(rgb,c,d): return (np.abs(rgb.astype(int)-np.array(c)).max(-1)<=d)
 def comps(m,mn=40):
@@ -20,7 +21,7 @@ def rig(name):
     src,ov=POSES[name]; im=np.array(Image.open(f'{GEN}/{src}.png').convert('RGBA'))
     m=(im[...,3]>24); cs,l=comps(m,3000); keep=np.isin(l,[c[0] for c in cs]); keep=cv2.dilate(keep.astype('uint8'),np.ones((5,5)))>0; im[~keep]=0
     p=im.astype('float32')/255; p[...,:3]*=p[...,3:]; p=cv2.resize(p,(S,S),interpolation=cv2.INTER_AREA); a=p[...,3]; rgb=np.where(a[...,None]>1e-3,p[...,:3]/np.maximum(a[...,None],1e-3),0); 
-    Image.fromarray((np.dstack([rgb,a]).clip(0,1)*255+.5).astype('uint8')).save(f'{OUT}/{name}.webp',quality=93,method=5,exact=True)
+    if '--json' not in sys.argv: Image.fromarray((np.dstack([rgb,a]).clip(0,1)*255+.5).astype('uint8')).save(f'{OUT}/{name}.webp',quality=93,method=5,exact=True)
     # 低分辨率上做分割
     q=512; k=q/S; pr=cv2.resize(p,(q,q),interpolation=cv2.INTER_AREA); al=pr[...,3]; c=(np.where(al[...,None]>.02,pr[...,:3]/np.maximum(al[...,None],.02),0)*255).clip(0,255).astype('uint8'); op=al>.5
     hsv=cv2.cvtColor(c,cv2.COLOR_RGB2HSV).astype(int); Hh,Ss,Vv=hsv[...,0],hsv[...,1],hsv[...,2]
@@ -71,9 +72,25 @@ def rig(name):
     def grid(w,member,sig=5):
         w=w.astype('float32'); mem=op.astype('float32'); num=cv2.GaussianBlur(w,(0,0),sig); den=cv2.GaussianBlur(mem,(0,0),sig); f=num/np.maximum(den,1e-3)
         far=cv2.GaussianBlur(w,(0,0),22)/np.maximum(cv2.GaussianBlur(mem,(0,0),22),1e-3); f=np.where(den>.03,f,far); g=np.linspace(0,q-1,G+1).round().astype(int); return f[np.ix_(g,g)]
-    gs={'head':grid(wh,op),'hair':grid(wr,hair,4),'tail':grid(tail,tail>0,4),'aho':grid(aho,aho>0,3),'earL':grid(eL,earm,3),'earR':grid(eR,earm,3)}
+    def own(mask,root,c=3.,far=70.):
+        """整片按到根部的距离给权重；离这块近=跟着走，离身体别的地方近=不动"""
+        if root is None or not mask.any(): return np.zeros((G+1,G+1))
+        m=cv2.dilate(mask.astype('uint8'),np.ones((7,7)))>0; m=mask|(m&op); body=op&~m; dT=cv2.distanceTransform((~m).astype('uint8'),cv2.DIST_L2,5); dB=cv2.distanceTransform((~body).astype('uint8'),cv2.DIST_L2,5)
+        d=np.hypot(*(P-root).transpose(2,0,1)); w=(d/d[mask].max()).clip(0,1)*np.clip((dB-dT+c)/(2*c),0,1)*(1-np.clip((dT-far)/30,0,1)); w=cv2.GaussianBlur(w.astype('float32'),(0,0),1.6); g=np.linspace(0,q-1,G+1).round().astype(int); return w[np.ix_(g,g)]
+    gs={'head':grid(wh,op),'hair':grid(wr,hair,4),'tail':grid(tail,tail>0,4),'aho':own(aho>0,root),'earL':grid(eL,earm,3),'earR':grid(eR,earm,3)}
+    # 尾巴单独一层：画的时候先画尾巴再画身子，大角度也不会扯到头发和裙边；尾巴绕到身前的姿势不拆
+    # 归谁图 1024：红=这块是尾巴  绿=尾巴往裙子底下多伸的一截（平时看不见，甩开时补缝）  蓝=那一截是鱼肚的浅色
+    tailmx=None
+    if troot is not None and name not in ('crouch','fold','sleep','tv'):
+        Q=1024; p2=cv2.resize(p,(Q,Q),interpolation=cv2.INTER_AREA); a2=p2[...,3]; c2=np.where(a2[...,None]>.02,p2[...,:3]/np.maximum(a2[...,None],.02),0)*255; op2=a2>.35
+        PAL=np.array([[48,73,129],[150,173,210],[32,54,102],[241,241,250],[189,197,225],[72,121,199],[108,204,226],[255,226,214],[25,37,78],[244,180,170]],'float32'); cl=np.stack([((c2-z)**2).sum(-1) for z in PAL]).argmin(0); K=lambda n:np.ones((n,n)); mo=lambda m,op_,n:cv2.morphologyEx(m.astype('uint8'),op_,K(n))>0; dl=lambda m,n:cv2.dilate(m.astype('uint8'),K(n))>0
+        seed=cv2.resize((tail>0).astype('uint8'),(Q,Q),interpolation=cv2.INTER_NEAREST)>0; nav=mo(op2&(cl==0),cv2.MORPH_OPEN,5); cs,l=comps(nav,60); nav=np.isin(l,[z[0] for z in cs if (seed&(l==z[0])).sum()>.3*z[1][4]])
+        bel=op2&(cl==1); [bel.__setitem__((slice(int(b[1]*Q),int(b[3]*Q)),slice(int(b[0]*Q),int(b[2]*Q))),(op2&(np.isin(cl,(1,4))))[int(b[1]*Q):int(b[3]*Q),int(b[0]*Q):int(b[2]*Q)]) for b in ov.get('belly',[])]; bel=mo(bel,cv2.MORPH_OPEN,3); cs,l=comps(bel,40); near=dl(nav,9); bel=np.isin(l,[z[0] for z in cs if (near&(l==z[0])).any()]); ts=mo(nav|bel,cv2.MORPH_CLOSE,7)&op2; bd=mo(op2&~ts,cv2.MORPH_OPEN,5)
+        DT=lambda m:cv2.distanceTransform((~m).astype('uint8'),cv2.DIST_L2,5); dT,dB=DT(ts),DT(bd); M=np.clip((dB-dT)/3.+.5,0,1)
+        yy2,xx2=np.mgrid[0:Q,0:Q]; P2=np.stack([(xx2+.5)/Q,(yy2+.5)/Q],-1); dr=np.hypot(*(P2-troot).transpose(2,0,1)); tailmx=float(dr[ts].max()); inn=cv2.distanceTransform(op2.astype('uint8'),cv2.DIST_L2,5); skirt=bd&np.isin(cl,(2,3,4,8)); ext=skirt&(dT<42)&(inn>12)&(dr<tailmx*.42); cs,l=comps(ext,30); touch=dl(ts,9)&(dr<tailmx*.5); ext=np.isin(l,[z[0] for z in cs if (touch&(l==z[0])).sum()>12]); ext|=ts&dl(skirt,7)&(inn>3); ext=np.clip(cv2.GaussianBlur(ext.astype('float32'),(0,0),1.),0,1)
+        ispale=DT(bel)<DT(nav); Image.fromarray((np.dstack([M,ext,ispale])*255+.5).astype('uint8')).save(f'{OUT}/{name}.tail.webp',lossless=True)
     ys,xs=np.nonzero(op); bbox=[float(xs.min()/q),float(ys.min()/q),float((xs.max()+1)/q),float((ys.max()+1)/q)]
-    J=dict(name=name,face=face,dn=dn.tolist(),neck=neck.tolist(),hc=hc.tolist(),headD=D,aho=None if root is None else root.tolist(),tail=None if troot is None else troot.tolist(),bbox=bbox,G=G,**{'w_'+k:[round(float(v),3) for v in g.ravel()] for k,g in gs.items()})
+    J=dict(name=name,face=face,dn=dn.tolist(),neck=neck.tolist(),hc=hc.tolist(),headD=D,aho=None if root is None else root.tolist(),tail=None if troot is None else troot.tolist(),bbox=bbox,G=G,tailmx=tailmx,**{'w_'+k:[round(float(v),3) for v in g.ravel()] for k,g in gs.items()})
     json.dump(J,open(f'{OUT}/{name}.json','w'),separators=(',',':'))
     # 检查图
     v=(pr[...,:3]*255+(1-al[...,None])*np.array([226,234,243])).clip(0,255).astype('uint8').copy()
@@ -91,7 +108,7 @@ def hi(name):
 if __name__=='__main__' and '--hi' in sys.argv:
     [hi(n) for n in sys.argv[2:]]; sys.exit()
 if __name__=='__main__':
-    names=sys.argv[1:] or list(POSES); os.makedirs(OUT,exist_ok=True); tiles=[]
+    names=[a for a in sys.argv[1:] if a[0]!='-'] or list(POSES); os.makedirs(OUT,exist_ok=True); tiles=[]
     with cf.ProcessPoolExecutor(4) as ex:
         fs=[ex.submit(rig,n) for n in names]
         for n,f in zip(names,fs):
