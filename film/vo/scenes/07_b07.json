@@ -30,7 +30,10 @@
   {
    "id": "b07e",
    "at": 12.6,
-   "say": "[through gritted teeth, bitter] 白饭没拿到。"
+   "say": "[annoyed, enunciating clearly] 白饭没拿到。",
+   "take": 1,
+   "takes": 4,
+   "fast": 1.24
   },
   {
    "id": "b07f",

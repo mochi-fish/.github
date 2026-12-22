@@ -42,6 +42,7 @@ def main(p,only):
         for l in sc.get('lines',[]):
             c=sorted(by[l['id']],key=lambda r:-r['score']); r=next((q for q in c if q['k']==l['take']),c[0]) if 'take' in l else c[0]; sp=l.get('speed',v.get('speed',1)); (not only or sc['id'] in only) and print(f"{sc['id']:7s}{l['id']:5s} 选{r['k']} 准{r['match']:.2f} {r['dur']/sp/l.get('fast',1):.2f}s {r['rate']*sp*l.get('fast',1):.1f}字/秒 音高{r['pitch']:.0f} 起伏{r['span']:.1f}  {l['say']}"+('' if r['match']>.99 else '   ← 听成：'+r['heard']))
             one_={'id':l['id'],'text':re.sub(r'\[[^\]]*\]\s*','',l['say']),'sub':l.get('sub',re.sub(r'\[[^\]]*\]\s*','',l['say'])),'file':os.path.abspath(r['file']),'speed':sp,'fast':l.get('fast',1),'lufs':l.get('lufs',-18),'speaker':l.get('speaker','her'),'fx':l.get('fx',sc.get('fx','')),'gain':l.get('gain',0)}
+            if 'first' in l: one_['first']=l['first']
             if 'at' in l:
                 w=a+l['at']; y=x+l.get('gap',.1)+.1 if not first else w; x=max(w,y) if not l.get('over') else w
                 if x>w+.02: print(f"  → {l['id']} 往后让了 {x-w:.2f} 秒")

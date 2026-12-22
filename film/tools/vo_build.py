@@ -88,6 +88,7 @@ def build(spec):
         lu = meter.integrated_loudness(np.pad(y, (0, max(0, SR // 2 - len(y) + 1)))) if len(y) > SR * .45 else -20; g = 10 ** ((l.get('lufs', -18) - (lu if np.isfinite(lu) else -20)) / 20); y = y * min(g, .94 / (np.abs(y).max() + 1e-6)); fi = int(.008 * SR); y[:fi] *= np.linspace(0, 1, fi); fo = int(.04 * SR); y[-fo:] *= np.linspace(1, 0, fo)
         os.makedirs(os.path.join(film, 'audio/vo'), exist_ok=True); sf.write(os.path.join(film, f"audio/vo/{l['id']}.wav"), y, SR, subtype='PCM_24')
         words, vis = [], []; wav = os.path.join(film, f"audio/vo/{l['id']}.wav"); R = real_words(wav, l['text'], y) or [(c, (s - a) / sp, (e - a) / sp) for c, s, e in cs if re.match(r'[\u4e00-\u9fffA-Za-z0-9]', c)]
+        if 'first' in l: R[0] = (R[0][0], l['first'], R[0][2])  # 开口先笑再说字的句子，听写只认得字，嘴得从笑声那会儿就动
         for i, (c, s, e) in enumerate(R):
             words.append({'c': c, 'start': round(max(0, s), 3), 'end': round(max(0, e), 3)})
             for r0, v, k in shapes(c): vis.append([round(max(0, s + (e - s) * r0), 3), v, k])

@@ -72,7 +72,7 @@ a=T('b04.snap'); b=T('b04.push'); y=cut('water_2',.0,b-a+.5); y=stop(y,b-a+.03,.
 b=T('b05.gate'); a=T('b05.start',.22); y=fit(cut('sneak_2',4.28,4.28+8*.53571),b-a); put('b05_sneak1',fade(y,.002,.012),a,-22,6)
 a=T('b05.flip'); b=T('b05.no'); y=fit(cut('sneak_1',9.12,9.12+4*.53571),b-a); put('b05_sneak2',fade(y,.002,.03),a,-24,6)
 # ========== b06 必杀技就绪：管风琴压上来，金箔一掀就卡住 ==========
-f=T('b06.full'); p=T('b06.peel'); o=src('organ_2'); up=fade(o[int(.12*SR):int((.12+.62)*SR)][::-1],.35,.01); y=np.concatenate([up,o[int(.10*SR):int((.10+p-f+.6)*SR)]]); y=stop(y,.62+p-f+.02,.42,1.2); put('b06_organ',fade(y,.02,.02),f-.62,-16.5,5)
+f=T('b06.full'); p=T('b06.peel'); o=src('organ_2'); up=fade(o[int(.12*SR):int((.12+.62)*SR)][::-1],.35,.01); y=np.concatenate([up,o[int(.10*SR):int((.10+p-f+.6)*SR)]]); y=stop(y,.62+p-f+.02,.42,1.2); put('b06_organ',fade(y,.02,.02),f-.62,-18.5,5)
 # b06 定妆照：电话等候音乐。镜头越推越近，音高越来越沉
 a=T('b06.cut'); b=T('b06.enter'); n=int((b-a+.06)*SR); t=np.arange(n)/SR; w0=T('b06.push')-a; sp=1-.13*np.clip((t-w0)/(b-a-w0),0,1)**1.5+.006*np.sin(t*5.1)*np.clip((t-w0)/2,0,1); h=src('hold_1'); y=vari(h,np.cumsum(sp)+.005*SR); y=fx(y,HighpassFilter(330),LowpassFilter(3300),PeakFilter(1300,4,.8),Distortion(6)); put('b06_hold',fade(y,.002,.02),a,-27,3)
 # ========== b07 倒带：同一段等候音乐倒着放，先快后慢停住 ==========
@@ -80,7 +80,7 @@ a=T('b07.start'); b=T('b07.conf'); d=b-a; n=int(d*SR); u=np.arange(n)/n; sp=3.6*
 # b07 肯配合的那一次：战斗曲，用它自己的急停停进小书桌
 c=T('b07.hush'); a=T('b07.grab',.12); y=cut('battle_2',7.02-(c-a),7.02+.02); put('b07_battle',fade(y,.35,.012),a,-17.5,11)
 # b07 她自己写：一把很轻的吉他，笔芯一断它也停
-a=T('b07.top',.05); e=T('b07.snap'); y=src('guitar_1'); y=fx(y[int(.55*SR):int((.55+e-a)*SR)],LowpassFilter(2600)); put('b07_write',fade(y,.002,.012),a,-31,2)
+a=T('b07.top',.05); e=T('b07.snap'); y=src('guitar_1'); y=fx(y[int(.55*SR):int((.55+e-a)*SR)],LowpassFilter(2600)); put('b07_write',fade(y,.002,.012),a,-31,5)
 # b07 翻回第 0 秒那格：八音盒 + 很薄的垫音，猫一瘫就停
 a=T('b07.fly'); b=T('b07.flop'); y=box([81,86,88,90,None,86,None,83,81,None],(b-a)/9.4,100); s=src('star_1')[int(7.6*SR):int((7.6+b-a+.6)*SR)]; m=min(len(y),len(s)); z=y[:m]*1.+s[:m]*(10**((rms(y)-9-rms(s))/20)); z=stop(z,b-a-.02,.3); put('b07_box',fade(z,.01,.03),a,-23,7,auto=[[a,-10],[a+.42,-10],[a+.6,0]])  # 前半秒压着，把「还问我」让出来
 # ========== b08 展厅试玩机：芯片音乐；她说「不要。」就停，身体断流时整台停机 ==========
@@ -91,7 +91,7 @@ a=T('b08.burst'); b=T('b08.flat'); y=join(fit(cut('chip_2',12*p,16*p),b-a),cut('
 n0=T('b09.name'); a=T('b09.map'); e=T('b09.neu'); y=src('star_2'); s=7.17-(n0-a); y=y[int(s*SR):int((s+e-a)*SR)]; put('b09_pad',fade(y,.6,.5),a-.0,-27,2)
 # 「不 说 去 哪」一字一个音：A D E F#。第五个音不来，一直欠到片尾
 for i,(k,nn) in enumerate(zip(('c1','c2','c3','c4'),(69,74,76,78))):
-    y=midi([(0,[(0,nn,2.6,70),(0,nn-12,2.6,46)],64,116)],1.6); y=fx(y,LowpassFilter(2300),Reverb(.86,.35,.42,.8)); put(f'b09_n{i+1}',fade(y,.002,.9),T('b09.'+k),-25+i*.8,1)
+    y=midi([(0,[(0,nn,2.6,70),(0,nn-12,2.6,46)],64,116)],1.6); y=fx(y,LowpassFilter(2300),Reverb(.86,.35,.42,.8)); put(f'b09_n{i+1}',fade(y,.002,.9),T('b09.'+k),-28+i*.8,1)
 # 大远景：暖回来一点，两三个音
 a=T('b09.wide'); s=src('star_2'); d1=T('b09.send')-a; y1=s[int((22.47-.02)*SR):int((22.47-.02+d1+.3)*SR)]; y2=s[int((26.38-.02)*SR):int((26.38-.02+T('b09.end')-T('b09.send'))*SR)]; put('b09_warm1',fade(y1,.002,.6),a,-28,2); put('b09_warm2',fade(y2,.002,.25),T('b09.send'),-27,2)
 # ========== b10 抽卡大戏：吹吹打打，幕布一抽，连带音乐一起被拖走 ==========

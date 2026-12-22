@@ -11,9 +11,11 @@
   {
    "id": "b02b",
    "at": 4.0,
-   "say": "[ticklish, bursting into laughter] 哈、别戳——",
-   "takes": 6,
-   "fast": 1.12
+   "say": "[laughing, annoyed, clear] 哈、别戳——",
+   "takes": 4,
+   "fast": 1.187,
+   "take": 3,
+   "first": 0.04
   },
   {
    "id": "b02c",
@@ -24,7 +26,10 @@
   {
    "id": "b02d",
    "at": 7.4,
-   "say": "[tiny voice, guilty] ……那是水。"
+   "say": "[embarrassed, defensive, clear] ……那是水。",
+   "take": 3,
+   "fast": 1.12,
+   "takes": 4
   },
   {
    "id": "b02e",

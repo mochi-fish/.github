@@ -1,0 +1,20 @@
+from nb3 import call; from concurrent.futures import ThreadPoolExecutor
+import sys
+S="Flat vector illustration, flat colour fills, crisp clean edges, no outlines, soft simple cel shading, limited harmonious palette, high-end motion-graphics art. "
+T=" Fully transparent background, nothing else in the image, no text, no letters, no people, no animals, no shadow on the ground."
+J={
+'sea_far':(S+"A grand underwater world seen from the sea floor looking slightly up, wide 16:9 hero background. Bright cyan-white sunlit water surface at the top centre with broad soft light shafts fanning down; water fades from bright aqua at the top through rich ultramarine to deep navy at the bottom corners. Very distant, low-contrast silhouettes of giant sunken arches and spires on both sides, veiled by blue haze. The centre column is open, luminous and empty. Majestic, clean, spacious. No fish, no people, no text.",'16:9','4K',None),
+'sea_mid':(S+"Sunken ancient palace ruins framing both the left and the right side of a wide 16:9 image: broken white-blue marble columns, one ornate round arch fragment with thin gold inlay lines on each side, hanging sea vines, small coral clusters and a few glowing cyan sea lanterns. Everything stands on the bottom edge and leaves the central 60 percent of the image completely empty. Colours: slate blue, pale ice blue, touches of gold and teal."+T,'16:9','4K','transparent'),
+'sea_fore':(S+"Dark foreground framing plants for a wide 16:9 underwater shot: big deep-navy and indigo coral branches, broad kelp leaves and rounded rocks growing only from the bottom left corner and the bottom right corner, reaching about one third of the image height at the edges and falling to nothing before the centre. Almost silhouettes, with a thin cyan rim light on their inner edges. The whole middle and the whole top of the image are completely empty."+T,'16:9','4K','transparent'),
+'curtain':(S+"A closed heavy crimson velvet theatre curtain filling the entire 16:9 frame edge to edge, seen straight from the front, even vertical folds with rich dark-red to bright-red cel shading, an ornate gold embroidered border band with fringe and small tassels along the whole bottom edge, and a gold scalloped pelmet along the whole top edge. Symmetrical, luxurious game gacha banner feeling. The centre of the curtain is plain folds only. No text, no emblem, no people.",'16:9','4K',None),
+'case_closed':(S+"A small old-fashioned travel suitcase standing upright, closed, straight front view: deep blue leather, rounded corners with tan leather corner caps, two tan straps with brass buckles, a tan handle on top, one blank cream luggage tag hanging from the handle. Cute chibi proportions."+T,'1:1','2K','transparent'),
+'case_open':(S+"The same small old-fashioned travel suitcase, now lying open, straight front view slightly from above: the lid stands up behind at the back, the empty box part lies in front, cream striped lining inside, deep blue leather outside, tan leather corner caps, brass buckles, tan handle at the front edge. It is completely empty. Cute chibi proportions."+T,'1:1','2K','transparent'),
+'rice':(S+"A round white-and-blue Japanese rice bowl heaped very high with glossy fluffy white rice like a small mountain, straight front view, simple blue wave pattern on the bowl. No chopsticks, no steam."+T,'1:1','2K','transparent'),
+'diary':(S+"A thick small personal diary book, closed, front view, slightly rotated to the left by five degrees: soft sky-blue cover with rounded corners, a cream page block visible at the right and bottom edges, a teal ribbon bookmark sticking out of the bottom, and a small golden heart-shaped padlock on a strap at the right edge. The cover is plain, without any letters or pictures."+T,'1:1','2K','transparent'),
+}
+ks=sys.argv[1:] or list(J)
+def go(k):
+    p,a,s,b=J[k]
+    try: return k,call(p,[],f'gen/set/{k}',aspect=a,size=s,background=b)['saved']
+    except BaseException as e: return k,'失败 '+str(e)[:300]
+with ThreadPoolExecutor(4) as e: [print(x,flush=True) for x in e.map(go,ks)]

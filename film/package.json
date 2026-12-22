@@ -1,27 +1,11 @@
 {
-  "name": "film",
+  "name": "mochi-fish-film",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "private": true,
+  "description": "《看我干嘛》：mochi-fish 介绍片的源工程",
+  "license": "SEE LICENSE IN README.md",
   "dependencies": {
-    "@fontsource-variable/outfit": "^5.3.1",
-    "@fontsource/cinzel": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
-    "@fontsource/lexend": "^5.3.1",
-    "@fontsource/lxgw-wenkai": "^5.3.1",
-    "@fontsource/noto-sans-sc": "^5.3.2",
-    "@fontsource/noto-serif-sc": "^5.3.2",
-    "@fontsource/smiley-sans": "^5.2.2",
-    "esbuild": "^0.28.2",
     "gsap": "^3.15.1",
-    "hanzi-writer-data": "^2.0.1",
-    "pixi.js": "^8.24.0",
-    "three": "^0.188.0"
+    "hanzi-writer-data": "^2.0.1"
   }
 }

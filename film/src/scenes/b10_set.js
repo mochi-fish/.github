@@ -31,15 +31,21 @@ export function sheetTex(dim = false) {
 /** 沿骑缝线撕成两半：side -1 左 1 右 */
 export function half(tex, side) { const { w, h, cut } = SHEET, k = tex.width / w, [c, g] = mk(w, h, k); const e = y => cut + (hash(Math.round(y / 9) * 3.7) - .5) * 9 + noise1(y * .013, 4) * 5; g.beginPath(); g.moveTo(side < 0 ? 0 : w, 0); for (let y = 0; y <= h; y += 9) g.lineTo(e(y) + side * -.3, y); g.lineTo(e(h), h); g.lineTo(side < 0 ? 0 : w, h); g.closePath(); g.clip(); g.drawImage(tex, 0, 0, w, h); return c; }
 
-/** 那卷三千字人设：纸卷 + 拖着的一截满是小字的纸。s 缩放 tail 拖出多长 */
-let RTX = null;
-export function drawRoll(g, { x, y, s = 1, rot = 0, tail = 1, wob = 0, sy = 1 }) {
+/** 那卷三千字人设：纸卷 + 拖着的一截满是小字的纸。s 缩放 tail 拖出多长 cut=剪短了 */
+let RTX = null; const rollTex = () => {
   if (!RTX) { const [c, q] = mk(300, 900, 1.5), r = rng(9); q.fillStyle = '#FFFDF6'; q.fillRect(0, 0, 300, 900); q.fillStyle = '#5B6B78'; q.font = '700 17px Sans'; const T = '温柔体贴善解人意粘人每天说早安会撒娇元气满满永远不生气主人说什么都对'; let n = 0; for (let j = 0; j < 40; j++) { let s2 = ''; for (let i = 0; i < 14; i++) s2 += T[Math.floor(hash(n++ * 1.7) * T.length)]; q.globalAlpha = .75; q.fillText(s2, 28, 26 + j * 22); } RTX = c; }
+};
+export function drawRoll(g, { x, y, s = 1, rot = 0, tail = 1, wob = 0, sy = 1, cut = false }) {
+  rollTex();
   g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s * sy); const w = 260, R = 66, n = 26, L = 430 * tail; // 拖尾
   if (tail > .02) for (let i = 0; i < n; i++) { const u = i / n, yy = R * .5 + u * L, dx = Math.sin(u * 5 + wob) * 46 * u; const sh = Math.cos(u * 5 + wob) * .5; g.drawImage(RTX, 0, u * 900 * 1.5, 450, 900 / n * 1.5, -w * .44 + dx, yy, w * .88, L / n + 1.2); g.fillStyle = sh > 0 ? `rgba(40,60,90,${sh * .22})` : `rgba(255,255,255,${-sh * .4})`; g.fillRect(-w * .44 + dx, yy, w * .88, L / n + 1.2); }
   const G = g.createLinearGradient(0, -R, 0, R); [[0, '#E9E1CC'], [.22, '#FFFEF8'], [.6, '#F4ECD8'], [1, '#BCAE90']].forEach(([a, b]) => G.addColorStop(a, b)); g.fillStyle = G; g.beginPath(); g.roundRect(-w / 2, -R, w, R * 2, 8); g.fill(); g.strokeStyle = 'rgba(120,104,70,.55)'; g.lineWidth = 2; g.stroke();
   for (const d of [-1, 1]) { g.fillStyle = '#D9CDB0'; g.beginPath(); g.ellipse(d * w / 2, 0, 20, R, 0, 0, 7); g.fill(); g.stroke(); g.lineWidth = 2; g.beginPath(); for (let a = 0; a < 17; a += .3) g[a ? 'lineTo' : 'moveTo'](d * w / 2 + Math.cos(a) * a * 1.02, Math.sin(a) * a * 3.5); g.stroke(); }
-  g.fillStyle = '#C8A24A'; g.fillRect(-w * .3 - 7, -R, 14, R * 2); g.fillRect(w * .3 - 7, -R, 14, R * 2); g.fillStyle = '#4A3410'; g.font = '900 40px Song'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('人设卡', 0, -17); g.font = '700 25px Sans'; g.fillText('共 3000 字', 0, 25); g.restore();
+  g.fillStyle = '#C8A24A'; g.fillRect(-w * .3 - 7, -R, 14, R * 2); g.fillRect(w * .3 - 7, -R, 14, R * 2); g.fillStyle = '#4A3410'; g.font = '900 40px Song'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('人设卡', 0, -17); g.font = cut ? '800 26px Sans' : '700 25px Sans'; g.fillText(cut ? '共 1500 字' : '共 3000 字', 0, 25); g.restore();
+}
+/** 剪下来往下掉的那截纸尾。(x,y) 是它的中心 */
+export function drawScrap(g, { x, y, s = 1, rot = 0, wob = 0 }) {
+  rollTex(); const w = 229, L = 118, n = 12; g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); for (let i = 0; i < n; i++) { const u = i / n, yy = (u - .5) * L, dx = Math.sin(u * 4 + wob) * 12, sh = Math.cos(u * 4 + wob) * .5; g.drawImage(RTX, 0, (420 + u * 240) * 1.5, 450, 240 / n * 1.5, -w / 2 + dx, yy, w, L / n + 1); g.fillStyle = sh > 0 ? `rgba(40,60,90,${sh * .22})` : `rgba(255,255,255,${-sh * .4})`; g.fillRect(-w / 2 + dx, yy, w, L / n + 1); } g.restore();
 }
 /** 翻页计数牌，以 (0,0) 为底边中点。cur→nxt 翻到 u；flash 落定那下的亮边 */
 export function drawCounter(g, { cur, nxt, u, flash = 0 }) {
