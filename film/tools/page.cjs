@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');const {serve}=require('./serve.cjs');const {take}=require('./gate.cjs');
 exports.open=async({mod='/src/main.js',scale=1,scenes='',quiet=false,extra='',init=null}={})=>{
-  const free=await take();const srv=await serve();const b=await chromium.launch({args:[...(process.env.GLARGS?process.env.GLARGS.split(' '):['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']),'--force-color-profile=srgb','--disable-lcd-text','--font-render-hinting=none']});
+  const free=await take();const srv=await serve();const b=await chromium.launch({args:[...(process.env.GLARGS?process.env.GLARGS.split(' '):['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist',/* 页面合成不走图形进程：画面一样，ARM 机器上走它会崩 */'--disable-gpu-compositing']),'--force-color-profile=srgb','--disable-lcd-text','--font-render-hinting=none']});
   const p=await b.newPage({viewport:{width:1920,height:1080},deviceScaleFactor:scale});if(init)await p.addInitScript(init);
   // 图形进程崩了会自己重开，截图照样出得来，可 WebGL 画的东西（她的身子、水光）已经没了。所以把用到的 WebGL 都记下来，丢了就报错
   await p.addInitScript(()=>{const L=window.__gls=[],G=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){const c=G.call(this,k,...a);if(/webgl/.test(k)){if(!c)window.__glBad='开不了 WebGL';else if(!L.includes(c))L.push(c)}return c}});
