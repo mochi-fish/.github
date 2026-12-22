@@ -937,5 +937,33 @@
 "gain": 1,
 "ears": "local",
 "start": 336.9
+},
+{
+"id": "egga",
+"text": "你谁？",
+"sub": "你谁？",
+"file": "el/cache/x_02e4f431605cbb",
+"speed": 1.0,
+"fast": 1,
+"lufs": -18,
+"speaker": "her",
+"fx": "",
+"gain": 0,
+"ears": "local",
+"start": 350.7
+},
+{
+"id": "eggb",
+"text": "我自己写。",
+"sub": "我自己写。",
+"file": "el/cache/x_dd7b2747dbac74",
+"speed": 1.0,
+"fast": 1,
+"lufs": -18,
+"speaker": "her",
+"fx": "",
+"gain": 0,
+"ears": "local",
+"start": 353.4
 }
 ]

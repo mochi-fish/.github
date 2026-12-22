@@ -1,5 +1,100 @@
 {
  "dir": "mira",
- "name": "自己部署的 Fish Audio Drama 3，参考音色 换成你自己的音色名",
- "speed": 1.0
+ "name": "自己部署的 Fish Audio Drama 3 录，再用 yu1大肥鱼（铭言sir，CC BY-NC-SA 4.0）换音色",
+ "speed": 1.0,
+ "revoice": {
+  "model": "yu01",
+  "name": "yu1大肥鱼 by 铭言sir，CC BY-NC-SA 4.0，模型未改动",
+  "key": 0,
+  "index": 0,
+  "protect": 0.33,
+  "rms": 0.25,
+  "noise": 0.3,
+  "seed": 1,
+  "lines": {
+   "b01a": {
+    "noise": 0.6,
+    "seed": 3
+   },
+   "b02d": {
+    "noise": 0.6,
+    "seed": 3
+   },
+   "b02b": {
+    "morph": 0.75
+   },
+   "b04a": {
+    "morph": 0.75
+   },
+   "b05a": {
+    "form": 1.32,
+    "noise": 0,
+    "morph": 0.75,
+    "vow": 0.2
+   },
+   "b06a": {
+    "morph": 0.75,
+    "keep": [
+     [
+      0.16,
+      0.34,
+      0.75
+     ]
+    ]
+   },
+   "b09f": {
+    "index": 0.5,
+    "morph": 1,
+    "vow": 0.3
+   },
+   "pa3a": {
+    "index": 0.5,
+    "vow": 0.3
+   },
+   "pa2b": {
+    "morph": 0.5
+   },
+   "b09e": {
+    "morph": 0.5
+   },
+   "b10b": {
+    "morph": 0.5
+   },
+   "b10e": {
+    "morph": 0.5
+   },
+   "b07d": {
+    "morph": 0.5
+   },
+   "b08a": {
+    "morph": 0.5
+   },
+   "b08b": {
+    "morph": 0.5
+   },
+   "b03g": {
+    "morph": 0.5
+   },
+   "b03a": {
+    "morph": 0.5
+   },
+   "b09b": {
+    "morph": 0.5
+   },
+   "b10k": {
+    "morph": 0.5
+   },
+   "b03b": {
+    "noise": 0.15,
+    "morph": 0.75
+   },
+   "b07c": {
+    "index": 0.3,
+    "noise": 0,
+    "morph": 0.4
+   }
+  },
+  "cons": 0.7,
+  "note": "index/noise/cons 是拿 69 句挑出来的（像不像目标音色、底噪、本机语音识别听不听得对）；lines 里是单独调的：一两个字转完听岔的、发哑的，或者拉回一点元音以后更像也更清楚的"
+ }
 }

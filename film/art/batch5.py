@@ -1,0 +1,29 @@
+"""片尾彩蛋：橙头发那位，画成和大肥鱼同一套画风的小人。脸留空，眼睛嘴巴由代码画"""
+import sys,concurrent.futures as cf
+from nb3 import call
+STYLE="Draw in EXACTLY the same art style as IMAGE 1 (the blue-haired chibi maid): flat vector illustration, flat colour fills, crisp clean edges, no outlines, no gradients, no texture, no drop shadow, no ground shadow. Same chibi proportions as IMAGE 1: the head (with hair) is almost half of her whole height, tiny body, tiny simple mitten-like hands, short legs. Same level of simplification as IMAGE 1: only big simple shapes, no fine linework."
+CHAR="The character is the orange-haired lady of IMAGE 2, turned into that chibi style. Keep what makes her recognisable, simplified: very long straight vivid orange hair (#D97757 to #E0703A family) falling past her waist, parted fringe with long side locks; an orange sunburst flower ornament with a black ribbon bow on one side of her head (on the right side of the picture); very pale skin; white ruffled high collar; a short cream-white cape over the shoulders with thin orange trim and one small orange sunburst emblem; a black cravat with an orange sunburst brooch at the neck; a black high-waist corset belt with a thin gold chain; a long cream-white bell-shaped dress with one orange panel and a black panel, simple orange leaf embroidery near the hem, and a cream ruffled hem; cream-white ankle boots. She has human ears hidden by hair, NO animal ears, NO tail, NO maid headband, nothing blue."
+BOOK="Her book: a dark chocolate-brown hardcover with a thin gold border and one big orange sunburst emblem on the front cover."
+BLANK="IMPORTANT: leave her face BLANK. Draw no eyes, no eyebrows, no nose, no mouth and no blush: only clean flat pale skin. The face will be animated separately later."
+OUT="Single full-body figure, centred, whole figure inside the picture with comfortable margin on all sides, no text, no letters, fully transparent background."
+def P(pose,extra=''): return ' '.join([STYLE,CHAR,BOOK,'POSE: '+pose,BLANK,extra,OUT])
+NOAHO="Her hair has NO ahoge: no stray hair loop or curl sticking up on top of her head, the top of the head is a smooth round shape. Her hair is EXTREMELY long and straight-ish, reaching down to her knees, spreading out a little behind the dress, tips curling slightly outward."
+LONG="Her dress is long: the ruffled hem reaches her ankles, so only the cream boots show below it."
+EDIT="Redraw the girl of IMAGE 1 in a new pose. Same character, same colours, same framing, same scale, and EXACTLY the same flat vector style as IMAGE 1 and IMAGE 2: flat colour fills only, crisp edges, NO gradients, NO outlines, NO lighting, NO shading beyond the few flat darker shapes already in IMAGE 1. No stray hair curl on top of her head. Her face stays completely blank: no eyes, no eyebrows, no nose, no mouth, no blush. Full figure from head to boots, nothing cropped, no text, fully transparent background. "
+S=['ref/style_idle.png','ref/orange_ref.jpg']
+J={
+ 'cl_stand_a':(S,P('standing still and upright, facing the viewer straight on, feet together, hugging the closed book flat against her chest with both arms, front cover facing the viewer.')),
+ 'cl_stand_b':(S,P('standing calm and upright, facing the viewer straight on, feet together, holding the closed book against her chest with one arm, the other arm hanging relaxed at her side.')),
+ 'cl_hug':(S,P('standing still and upright, facing the viewer straight on, feet together, hugging the closed book flat against her chest with both arms, front cover facing the viewer.',NOAHO+' '+LONG)),
+ 'cl_hug2':(['gen/cl_stand_a_ref.png','ref/orange_ref.jpg'],'Edit IMAGE 1. Keep the art style, the head, the face area, the flower ornament with its black ribbon, the book, the arms, the hands, the colours and the framing exactly as they are. Changes: (1) remove the single curved stray hair loop (ahoge) sticking up on top of her head, leaving a smooth round head top; (2) make her hair much longer, like in IMAGE 2, falling down behind the dress to her knees with softly curling tips; (3) make the dress longer so that its ruffled hem reaches her ankles and only the cream boots show. Her face stays completely blank: no eyes, no mouth, no eyebrows. Fully transparent background.'),
+ 'cl_write':(['gen/cl_ref.png','ref/style_idle.png'],EDIT+'NEW POSE: she is busy writing in her book. She holds the same dark-brown book OPEN in front of her chest with one hand (the hand on the left side of the picture supports it from below; we see mostly the two dark-brown outer covers with the orange sunburst emblem on them and the thin edge of the cream pages), and in her other hand (right side of the picture) she holds a black fountain pen with a gold nib, its tip touching the page. Her head stays upright, facing the viewer straight on, exactly the same size, shape and position as in IMAGE 1.'),
+ 'cl_hide':(['gen/cl_ref.png','ref/style_idle.png'],EDIT+'NEW POSE: she has raised the same closed book up with both hands to hide behind it. The book is upright, front cover facing the viewer, held in front of her face so that it covers the lower half of the face: the top edge of the book is exactly at the middle of the blank face area, the upper half of the blank face stays visible above the book. One hand on each side edge of the book, elbows bent, sleeves raised accordingly. The dress front with the black corset belt is now visible where the book used to be. Her head stays exactly the same size, shape and position as in IMAGE 1.'),
+}
+if __name__=='__main__':
+    want=sys.argv[1:] or list(J)
+    def go(k):
+        refs,p=J[k]; m=call(p,refs,f'gen/{k}',aspect='1:1',size='4K',background='TRANSPARENT'); return k,m['saved'],m['finish'],m['sec'],m['text'][:200]
+    with cf.ThreadPoolExecutor(2) as ex:
+        for f in cf.as_completed([ex.submit(go,k) for k in want]):
+            try: print(*f.result(),flush=True)
+            except BaseException as e: print('ERR',str(e)[:400],flush=True)

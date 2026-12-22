@@ -48,7 +48,8 @@ for c in cues:
     t=c['T']-(max(0,b['peak']-c.get('from',0))/r if c.get('align')=='peak' else 0); place(keep if c.get('keep') else fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
 VOICE=J('vo/voice.json',{}); lost=[]
 # 每副嗓子一套均衡。mira（Drama 3 克隆的）天生闷一点：600 赫兹附近鼓、5 千赫以上少，12 千赫以上没有，补到和片子别的声音差不多亮
-base=Pedalboard([HighpassFilter(95),PeakFilter(250,1.5,.9),PeakFilter(640,-3.6,1.),PeakFilter(3400,1.4,.9),PeakFilter(6400,5.,.9),HighShelfFilter(9000,2.5),Compressor(-22,3,4,90)]) if VOICE.get('dir')=='mira' else Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
+# 换过音色（revoice）的另配一套：240 赫兹鼓、1 千赫有点鼻、3 千赫以上缺，补回同样的亮度
+base=Pedalboard([HighpassFilter(100),PeakFilter(240,-4,1.1),PeakFilter(1050,-2.5,1.3),PeakFilter(3100,3,.9),PeakFilter(6600,4.2,.8),HighShelfFilter(9000,1.5),Compressor(-22,3,4,90)]) if VOICE.get('revoice') else Pedalboard([HighpassFilter(95),PeakFilter(250,1.5,.9),PeakFilter(640,-3.6,1.),PeakFilter(3400,1.4,.9),PeakFilter(6400,5.,.9),HighShelfFilter(9000,2.5),Compressor(-22,3,4,90)]) if VOICE.get('dir')=='mira' else Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
 for k in vo['order']:
     l=vo['lines'][k]; f0=f'audio/vo/{k}.wav'
     if not any(os.path.exists(f0[:-4]+e) for e in ('.wav','.ogg')): lost.append(k); continue

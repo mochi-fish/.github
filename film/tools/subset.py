@@ -5,7 +5,7 @@ for a in range(0xA1,0xF8):
     for b in range(0xA1,0xFF):
         try: chars.add(bytes([a,b]).decode('gb2312'))
         except UnicodeDecodeError: pass
-chars|=set('·•…—–‘’“”「」『』《》〈〉【】（）、。，！？：；～￥＝←→↑↓↔✓✗×÷≈≠≤≥∞★☆♪♡♥°№①②③④⑤⑥⑦⑧⑨⑩┃│─━█▌▍▎▏░▒▓■□▲△▶▷▼▽◀◁●○◆◇◎☁☂☀☾鲸鲲鳍呆萌嗯哼咦欸诶喵嘛呐哒啪咔叮咚嗖唰嘭砰哗噗嘿呃哎哟')
+chars|=set('©·•…—–‘’“”「」『』《》〈〉【】（）、。，！？：；～￥＝←→↑↓↔✓✗×÷≈≠≤≥∞★☆♪♡♥°№①②③④⑤⑥⑦⑧⑨⑩┃│─━█▌▍▎▏░▒▓■□▲△▶▷▼▽◀◁●○◆◇◎☁☂☀☾鲸鲲鳍呆萌嗯哼咦欸诶喵嘛呐哒啪咔叮咚嗖唰嘭砰哗噗嘿呃哎哟')
 open('fonts/sub/chars.txt','w').write(''.join(sorted(chars)))
 F=[f for f in os.listdir('fonts') if f.endswith('.ttf')]
 def go(f):

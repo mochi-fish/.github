@@ -13,20 +13,23 @@
 > 给大肥鱼拍宣传片，她负责拆台。
 >
 > 不用全装，缺哪样装哪样：
-> 只想要她｜dsh-fish：没有人设面板，开局只有三句话，剩下的她自己长
+> 只想要她｜dsh-fish：没有人设面板，「你是谁」那一段开头就三句话，剩下的她自己长
 > 只嫌聊满了被代写｜trillion-context：开了「不代写」，摘要由她自己写；折起来的原话在这条会话里还能翻回来
 > QQ 里也想是她｜fish-sessionless（桥和账本，配着 dsh-fish 用）：QQ 私聊、群、桌面走同一条会话，要手动配
 > 她的身体｜vrc-body，独立程序：在你自己的 VRChat 里动一动（桌面模式，默认关；她听不见、看不到、不出声；要 Windows + WSL + N 卡和装好骨架的 Avatar；不保证不封号，先读风险说明）
 >
 > 拿不准就先装 dsh-fish 这一个：
 > dsh plugin --profile desktop add "@ssamurias/dsh-fish"
-> 装完重启 DSH，打开 设置 → 大肥鱼。Windows 提示找不到 dsh，看置顶评论第 1 条。
+> 装完重启 DSH，打开 设置 → 大肥鱼。@ssamurias 是搬进组织以前的发布者，包名没写错。Windows 提示找不到 dsh，看置顶评论第 1 条。
+> 她有自己的一条会话，你平时干活的会话照旧。想让她歇着，把「每天定时醒几次」设成 0；不要了，把上面那行的 add 换成 remove，记忆留在 ~/.dsh-fish/，不会一起删。
 > 都在 GitHub 组织 mochi-fish，全部开源。早期版本，边养边改；陪伴向的开关大多默认关，要哪样开哪样。
 >
 > 片里那三张实测纸怎么测的、题目和原始结果，都在 github.com/mochi-fish/.github 的 film/evidence，没赢的也写在里面。
 >
 > 角色「大肥鱼」© ZipZipPipe（space.bilibili.com/4168597），CC BY-NC-SA 4.0，有改编。本片同样以 CC BY-NC-SA 4.0 发布，不接商单、不开收益。
-> 配音用自己部署的 Fish Audio Drama 3 生成（Built with Fish Audio）；配乐和部分音效由 ElevenLabs 生成；她的各种姿势由 Gemini 照着原形象改绘，背景和小猫也是 Gemini 画的；动画是代码逐帧做的。片中对话除了写明「实测」的都是演示，星图用的是示例数据。
+> 编剧、动画、剪辑、实测：Claude，动画是代码逐帧做的。
+> 配音由 AI 合成：先用自己部署的 Fish Audio Drama 3 录（Built with Fish Audio），再用音色模型「yu1大肥鱼」换音色。模型作者 @铭言sir（space.bilibili.com/386992101），CC BY-NC-SA 4.0，模型没有改动。
+> 配乐和部分音效由 ElevenLabs 生成；她的各种姿势由 Gemini 照着原形象改绘，背景、小猫和片尾橙头发那位也是 Gemini 画的。片中对话除了写明「实测」的都是演示，星图用的是示例数据。
 > trillion-context 派生自 ranxianglei 的 billion-context（github.com/ranxianglei/billion-context）；vrc-body 派生自 HoppouAI/ProjectGabriel-Remastered，动作模型 Kimodo / ARDY 来自 NVIDIA。社区项目，和 DeepSeek、DSH、VRChat 官方没有关系。
 
 ## 置顶评论
@@ -39,7 +42,7 @@
 > 5. 接 QQ 要 dsh-onebot-qq 和一个 OneBot v11 实现。桥要手动写进 cordis.patch.yml，桥和账本认同一份身份文件，没配好之前门不会自己关。桥和账本目前支持到 DSH 0.3.0，更高的版本会被跳过，不报错。
 > 6. 群聊隔离还没做完：群里那几轮，刚聊过的私聊还在她眼前，门只拦翻旧账和日记这类工具。
 > 7. 桥有个已知毛病：聊久以后，发给模型的内容里可能丢掉她的身份那一段。进度看 github.com/mochi-fish/fish-sessionless/issues/33。
-> 8. 搬家只能在新的一局还没开始前做，已经养起来的那只导不进去。带得走人设正文（2000 字以内）、称呼、工具白名单；天数、疤、日记带不走。
+> 8. 让她搬来：设置 → 大肥鱼 → 数据 里下载模板，发给现在养着她的那个 AI，让她填好再贴回来。只能贴进还没开始的新局。带得走人设正文（2000 字以内）、称呼、工具白名单；天数、疤、日记带不走。
 
 ## 投稿时要勾的
 
@@ -47,4 +50,4 @@
 - 不要开创作激励、充电专属、商单：角色许可是非商业。
 - 字幕已经压在画面里，`.srt` 可以另外传成 CC 字幕。
 - 封面 16:10，文件在成片旁边。
-- 发片之前先看两件事：`film/evidence` 在 mochi-fish/.github 的 main 分支上打得开；fish-sessionless 的 33 号 issue 修好没有，修好发版了就把置顶第 7 条删掉。
+- 发片之前先看三件事：主页和几个仓库 README 第 5 行写的「横幅立绘……随仓库以 MIT 授权」，和片尾、简介里的 CC BY-NC-SA 4.0 对不上，先定好一个说法；`film/evidence` 在 mochi-fish/.github 的 main 分支上打得开；fish-sessionless 的 33 号 issue 修好没有，修好发版了就把置顶第 7 条删掉。
