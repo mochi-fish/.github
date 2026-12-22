@@ -1,6 +1,6 @@
 """把每句的音色换成 vo/voice.json 里 "revoice" 点名的 RVC 模型。只换音色：台词、语气、长短、字的时间都不动，所以画面和字幕不用重来。
 cons>0 时，没有音高的地方（擦音、塞音、气声）按这个比例留原来的录音：音色由有音高的部分决定，辅音留着，字咬得更清楚；vow>0 时元音底下垫一点原声；下面几样只给个别一两个字、转完听岔了的句子：form≠1 先把原声的共振峰挪一点再转；morph>0 转完把共振峰往原声拉回一截（嗓子的谐波还是新音色的）；keep=[[起,止,比例]…] 这一小截换回原来的录音。
-用法（tools/cast 每次重排录音以后跑一遍）：../ear/v/bin/python tools/revoice.py [线程数] [只转这些句…]
+用法（booth/cast.py 每次重排录音以后跑一遍）：../ear/v/bin/python tools/revoice.py [线程数] [只转这些句…]
 原声留在 audio/vo_src/；转好的按「原声内容 + 参数」缓存在 vo/rvc/，没变的不重转；转完按原来的响度找齐，首尾淡入淡出照旧，写回 audio/vo/。全程本机，不外传。"""
 import sys, os, json, hashlib, glob, shutil, numpy as np, soundfile as sf
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R); sys.path[:0] = [R + '/../vc', R + '/../vc/lib']; J = lambda p, d=None: json.load(open(p)) if os.path.exists(p) else d; sha = lambda p: hashlib.sha1(open(p, 'rb').read()).hexdigest()

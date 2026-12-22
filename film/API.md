@@ -1,7 +1,7 @@
 # 片子引擎速查（写镜头前必读）
 
 工作目录 `film`。画面 1920×1080 坐标、60 帧。**一切只由时间决定**：禁止 Date.now / Math.random / requestAnimationFrame / setTimeout / CSS 动画；GSAP 的 onUpdate/onStart/call 不会触发，要逐帧算就用 `ctx.draw((t,T)=>…)`；随机一律 `hash(n)`、`rng(seed)`、`noise1(x,seed)`。
-分镜在 `../script/FINAL.md`（总规矩 + 交接表 + 你那场）。质量标杆是 `src/scenes/b01.js`、`src/scenes/b02.js`，先看它们怎么写。
+分镜在 `script/FINAL.md`（总规矩 + 交接表 + 你那场）。质量标杆是 `src/scenes/b01.js`、`src/scenes/b02.js`，先看它们怎么写。
 
 ## 一场 = 一个文件 `src/scenes/<id>.js`
 ```js

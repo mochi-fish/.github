@@ -83,7 +83,8 @@ a=T('b04.glass'); b=T('b04.palm'); y=run('mirror_1',.02,b-a+.5); y=stop(y,b-a+.0
 a=T('b04.snap'); b=T('b04.end'); y=run('water_2',.0,b-a+.5); y=stop(y,b-a+.0,.3); put('b04_water',fade(y,.001,.02),a-.012,-20,8)
 # ========== 实测纸：模板先奏自己的，纸一拍就掐；然后一直数格子 ==========
 def tpl(k,t0,t1,lv=-19): y=cut('theme_2',.0,min(4.,t1-t0)+.6); y=stop(y,t1-t0-.02,.26,1.1); put(k,fade(y,.002,.02),t0,lv,8)
-def count(k,t0,t1,off,lv=-26,n='count_4',soft=.4): y=run(n,off,t1-t0+.02); put(k,ease_out(fade(y,.01,.05),soft),t0,lv,5)
+def mid(y): r=np.sqrt((y**2).mean(0)); return y*np.sqrt(r[::-1]/r) # 左右一样响：数数那条素材自己偏左 3 dB
+def count(k,t0,t1,off,lv=-26,n='count_4',soft=.4): y=mid(run(n,off,t1-t0+.02)); put(k,ease_out(fade(y,.01,.05),soft),t0,lv,5)
 tpl('pa1_tpl',T('pa1.board',.06),T('pa1.slap')); count('pa1_count',T('pa1.slap',.6),T('pa1.push',.1),.0)
 # ========== b05 踮脚去开抽屉 → 门砸下来 ==========
 if 'fact' in BE['b05']: count('b05_fact',T('b05.fact',.05),T('b05.fact',.05+5.357),4.27,-27,'count_4',.5) # 14 对 0 那张：实测的小调子回来两小节半，不然这里近十秒没音乐也没人说话
