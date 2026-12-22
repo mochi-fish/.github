@@ -1,0 +1,3023 @@
+{
+ "rule": "RULES.txt",
+ "seeds": {
+  "101": {
+   "lines": 2041,
+   "questions": 125,
+   "arms": {
+    "billion": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 98,
+      "loose5": 99,
+      "day5": 106,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 14,
+       "top5": 19,
+       "loose5": 20,
+       "day5": 22,
+       "none": 0,
+       "firstIsSummary": 6
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 35.5,
+     "charsMedian": 727
+    },
+    "billion-planaware": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 98,
+      "loose5": 99,
+      "day5": 106,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 14,
+       "top5": 19,
+       "loose5": 20,
+       "day5": 22,
+       "none": 0,
+       "firstIsSummary": 6
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 28.74,
+     "charsMedian": 727
+    },
+    "trillion": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 98,
+      "loose5": 99,
+      "day5": 106,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 14,
+       "top5": 19,
+       "loose5": 20,
+       "day5": 22,
+       "none": 0,
+       "firstIsSummary": 6
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 10.08,
+     "charsMedian": 727
+    },
+    "trillion-cjk": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 94,
+      "top5": 98,
+      "loose5": 100,
+      "day5": 103,
+      "none": 16,
+      "firstIsSummary": 3
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 12,
+       "top5": 12,
+       "loose5": 13,
+       "day5": 13,
+       "none": 6,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 21,
+       "top5": 23,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 2,
+       "none": 9,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 9.92,
+     "charsMedian": 281
+    },
+    "trillion-recommended": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 95,
+      "top5": 99,
+      "loose5": 100,
+      "day5": 103,
+      "none": 16,
+      "firstIsSummary": 3
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 13,
+       "top5": 13,
+       "loose5": 13,
+       "day5": 13,
+       "none": 6,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 21,
+       "top5": 23,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 2,
+       "none": 9,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 15.69,
+     "charsMedian": 341
+    },
+    "host": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 8,
+      "top5": 8,
+      "loose5": 8,
+      "day5": 8,
+      "none": 112,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 2,
+       "top5": 2,
+       "loose5": 2,
+       "day5": 2,
+       "none": 18,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 17,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 6,
+       "top5": 6,
+       "loose5": 6,
+       "day5": 6,
+       "none": 12,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 17.35,
+     "charsMedian": 69
+    },
+    "ltm": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 106,
+      "top5": 106,
+      "loose5": 106,
+      "day5": 118,
+      "none": 0,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 18,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 18,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 11,
+       "none": 0,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 79.6,
+     "charsMedian": 165
+    },
+    "macro": {
+     "held": 2008,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 100,
+      "top5": 107,
+      "loose5": 108,
+      "day5": 116,
+      "none": 2,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 19,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 19,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 22,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 9,
+       "none": 2,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 28.1,
+     "charsMedian": 964
+    }
+   }
+  },
+  "202": {
+   "lines": 2037,
+   "questions": 125,
+   "arms": {
+    "billion": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 96,
+      "loose5": 97,
+      "day5": 104,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 4
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 5
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 10,
+       "top5": 17,
+       "loose5": 18,
+       "day5": 21,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 50.68,
+     "charsMedian": 727
+    },
+    "billion-planaware": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 96,
+      "loose5": 97,
+      "day5": 104,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 4
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 5
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 10,
+       "top5": 17,
+       "loose5": 18,
+       "day5": 21,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 43.97,
+     "charsMedian": 727
+    },
+    "trillion": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 96,
+      "loose5": 97,
+      "day5": 104,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 4
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 5
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 10,
+       "top5": 17,
+       "loose5": 18,
+       "day5": 21,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 10.51,
+     "charsMedian": 727
+    },
+    "trillion-cjk": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 88,
+      "top5": 94,
+      "loose5": 95,
+      "day5": 97,
+      "none": 23,
+      "firstIsSummary": 4
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 19,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 16,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 17,
+       "none": 2,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 11,
+       "top5": 11,
+       "loose5": 11,
+       "day5": 11,
+       "none": 7,
+       "firstIsSummary": 2
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 19,
+       "top5": 23,
+       "loose5": 23,
+       "day5": 23,
+       "none": 2,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 2,
+       "none": 11,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 14.53,
+     "charsMedian": 268
+    },
+    "trillion-recommended": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 88,
+      "top5": 94,
+      "loose5": 95,
+      "day5": 97,
+      "none": 23,
+      "firstIsSummary": 4
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 19,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 16,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 17,
+       "none": 2,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 11,
+       "top5": 11,
+       "loose5": 11,
+       "day5": 11,
+       "none": 7,
+       "firstIsSummary": 2
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 19,
+       "top5": 23,
+       "loose5": 23,
+       "day5": 23,
+       "none": 2,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 2,
+       "none": 11,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 18.42,
+     "charsMedian": 327
+    },
+    "host": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 5,
+      "top5": 5,
+      "loose5": 5,
+      "day5": 9,
+      "none": 114,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 1,
+       "none": 24,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 2,
+       "top5": 2,
+       "loose5": 2,
+       "day5": 2,
+       "none": 18,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 4,
+       "none": 15,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 2,
+       "top5": 2,
+       "loose5": 2,
+       "day5": 2,
+       "none": 17,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 26.47,
+     "charsMedian": 69
+    },
+    "ltm": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 105,
+      "top5": 109,
+      "loose5": 109,
+      "day5": 120,
+      "none": 0,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 2,
+       "top5": 3,
+       "loose5": 3,
+       "day5": 13,
+       "none": 0,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 275.5,
+     "charsMedian": 162
+    },
+    "macro": {
+     "held": 2002,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 96,
+      "top5": 102,
+      "loose5": 102,
+      "day5": 109,
+      "none": 5,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 16,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 18,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 20,
+       "top5": 23,
+       "loose5": 23,
+       "day5": 23,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 5,
+       "none": 5,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 25.9,
+     "charsMedian": 906
+    }
+   }
+  },
+  "303": {
+   "lines": 2059,
+   "questions": 125,
+   "arms": {
+    "billion": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 75,
+      "top5": 96,
+      "loose5": 96,
+      "day5": 109,
+      "none": 15,
+      "firstIsSummary": 21
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 12,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 7,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 24,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 28.92,
+     "charsMedian": 728
+    },
+    "billion-planaware": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 75,
+      "top5": 96,
+      "loose5": 96,
+      "day5": 109,
+      "none": 15,
+      "firstIsSummary": 21
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 12,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 7,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 24,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 32.34,
+     "charsMedian": 728
+    },
+    "trillion": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 75,
+      "top5": 96,
+      "loose5": 96,
+      "day5": 109,
+      "none": 15,
+      "firstIsSummary": 21
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 12,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 7,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 24,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 10.14,
+     "charsMedian": 728
+    },
+    "trillion-cjk": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 87,
+      "top5": 95,
+      "loose5": 97,
+      "day5": 102,
+      "none": 15,
+      "firstIsSummary": 8
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 23,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 14,
+       "top5": 15,
+       "loose5": 15,
+       "day5": 17,
+       "none": 1,
+       "firstIsSummary": 4
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 9,
+       "top5": 12,
+       "loose5": 13,
+       "day5": 13,
+       "none": 4,
+       "firstIsSummary": 3
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 1
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 3,
+       "none": 9,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 8.68,
+     "charsMedian": 272
+    },
+    "trillion-recommended": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 87,
+      "top5": 95,
+      "loose5": 97,
+      "day5": 102,
+      "none": 15,
+      "firstIsSummary": 8
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 23,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 14,
+       "top5": 15,
+       "loose5": 15,
+       "day5": 17,
+       "none": 1,
+       "firstIsSummary": 4
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 9,
+       "top5": 12,
+       "loose5": 13,
+       "day5": 13,
+       "none": 4,
+       "firstIsSummary": 3
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 1
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 3,
+       "none": 9,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 15.4,
+     "charsMedian": 330
+    },
+    "host": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 7,
+      "top5": 7,
+      "loose5": 7,
+      "day5": 11,
+      "none": 111,
+      "firstIsSummary": 1
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 24,
+       "firstIsSummary": 1
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 1,
+       "none": 19,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 3,
+       "none": 15,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 6,
+       "top5": 6,
+       "loose5": 6,
+       "day5": 6,
+       "none": 14,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 1,
+       "none": 24,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 25.31,
+     "charsMedian": 69
+    },
+    "ltm": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 104,
+      "top5": 105,
+      "loose5": 105,
+      "day5": 119,
+      "none": 0,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 15,
+       "top5": 15,
+       "loose5": 15,
+       "day5": 18,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 19,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 11,
+       "none": 0,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 73.9,
+     "charsMedian": 163
+    },
+    "macro": {
+     "held": 2024,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 102,
+      "top5": 107,
+      "loose5": 107,
+      "day5": 117,
+      "none": 3,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 8,
+       "none": 3,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 41,
+     "charsMedian": 951
+    }
+   }
+  },
+  "101-nostamp": {
+   "lines": 2041,
+   "questions": 125,
+   "arms": {
+    "billion": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 100,
+      "loose5": 101,
+      "day5": 108,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 14,
+       "top5": 20,
+       "loose5": 21,
+       "day5": 23,
+       "none": 0,
+       "firstIsSummary": 6
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 28.27,
+     "charsMedian": 727
+    },
+    "trillion": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 100,
+      "loose5": 101,
+      "day5": 108,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 22,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 18,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 19,
+       "loose5": 19,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 14,
+       "top5": 20,
+       "loose5": 21,
+       "day5": 23,
+       "none": 0,
+       "firstIsSummary": 6
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 9.04,
+     "charsMedian": 727
+    },
+    "trillion-cjk": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 99,
+      "top5": 102,
+      "loose5": 103,
+      "day5": 107,
+      "none": 11,
+      "firstIsSummary": 3
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 15,
+       "top5": 16,
+       "loose5": 17,
+       "day5": 18,
+       "none": 1,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 23,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 2,
+       "none": 8,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 9.53,
+     "charsMedian": 223
+    },
+    "trillion-recommended": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 99,
+      "top5": 102,
+      "loose5": 103,
+      "day5": 107,
+      "none": 11,
+      "firstIsSummary": 3
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 15,
+       "top5": 16,
+       "loose5": 17,
+       "day5": 18,
+       "none": 1,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 23,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 2,
+       "none": 8,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 16.83,
+     "charsMedian": 281
+    },
+    "host": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 8,
+      "top5": 8,
+      "loose5": 8,
+      "day5": 0,
+      "none": 114,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 2,
+       "top5": 2,
+       "loose5": 2,
+       "day5": 0,
+       "none": 18,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 17,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 6,
+       "top5": 6,
+       "loose5": 6,
+       "day5": 0,
+       "none": 14,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 17.55,
+     "charsMedian": 69
+    },
+    "ltm": {
+     "held": 2041,
+     "lines": 2041,
+     "all": {
+      "of": 125,
+      "top1": 107,
+      "top5": 108,
+      "loose5": 108,
+      "day5": 0,
+      "none": 0,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 18,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 19,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 75,
+     "charsMedian": 78
+    }
+   }
+  },
+  "202-nostamp": {
+   "lines": 2037,
+   "questions": 125,
+   "arms": {
+    "billion": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 96,
+      "loose5": 98,
+      "day5": 107,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 4
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 5
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 10,
+       "top5": 17,
+       "loose5": 19,
+       "day5": 23,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 48.77,
+     "charsMedian": 727
+    },
+    "trillion": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 81,
+      "top5": 96,
+      "loose5": 98,
+      "day5": 107,
+      "none": 15,
+      "firstIsSummary": 18
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 4
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 13,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 5
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 19,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 10,
+       "top5": 17,
+       "loose5": 19,
+       "day5": 23,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 13.57,
+     "charsMedian": 727
+    },
+    "trillion-cjk": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 91,
+      "top5": 99,
+      "loose5": 100,
+      "day5": 102,
+      "none": 17,
+      "firstIsSummary": 3
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 16,
+       "top5": 18,
+       "loose5": 19,
+       "day5": 19,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 15,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 17,
+       "none": 2,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 16,
+       "none": 3,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 19,
+       "top5": 22,
+       "loose5": 22,
+       "day5": 22,
+       "none": 3,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 3,
+       "top5": 3,
+       "loose5": 3,
+       "day5": 4,
+       "none": 7,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 21.47,
+     "charsMedian": 227
+    },
+    "trillion-recommended": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 91,
+      "top5": 99,
+      "loose5": 100,
+      "day5": 102,
+      "none": 17,
+      "firstIsSummary": 3
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 24,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 16,
+       "top5": 18,
+       "loose5": 19,
+       "day5": 19,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 15,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 17,
+       "none": 2,
+       "firstIsSummary": 2
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 14,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 16,
+       "none": 3,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 19,
+       "top5": 22,
+       "loose5": 22,
+       "day5": 22,
+       "none": 3,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 3,
+       "top5": 3,
+       "loose5": 3,
+       "day5": 4,
+       "none": 7,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 30.82,
+     "charsMedian": 284
+    },
+    "host": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 5,
+      "top5": 5,
+      "loose5": 5,
+      "day5": 0,
+      "none": 115,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 0,
+       "none": 24,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 2,
+       "top5": 2,
+       "loose5": 2,
+       "day5": 0,
+       "none": 18,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 2,
+       "top5": 2,
+       "loose5": 2,
+       "day5": 0,
+       "none": 18,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 21.97,
+     "charsMedian": 69
+    },
+    "ltm": {
+     "held": 2037,
+     "lines": 2037,
+     "all": {
+      "of": 125,
+      "top1": 105,
+      "top5": 109,
+      "loose5": 109,
+      "day5": 0,
+      "none": 0,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 16,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 19,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 3,
+       "loose5": 3,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 287.4,
+     "charsMedian": 73
+    }
+   }
+  },
+  "303-nostamp": {
+   "lines": 2059,
+   "questions": 125,
+   "arms": {
+    "billion": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 75,
+      "top5": 96,
+      "loose5": 96,
+      "day5": 109,
+      "none": 15,
+      "firstIsSummary": 21
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 12,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 7,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 24,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 32.95,
+     "charsMedian": 727
+    },
+    "trillion": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 75,
+      "top5": 96,
+      "loose5": 96,
+      "day5": 109,
+      "none": 15,
+      "firstIsSummary": 21
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 25,
+       "none": 0,
+       "firstIsSummary": 2
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 17,
+       "top5": 18,
+       "loose5": 18,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 3
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 12,
+       "top5": 16,
+       "loose5": 16,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 7
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 7,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 24,
+       "none": 0,
+       "firstIsSummary": 9
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 9.79,
+     "charsMedian": 727
+    },
+    "trillion-cjk": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 95,
+      "top5": 100,
+      "loose5": 101,
+      "day5": 104,
+      "none": 15,
+      "firstIsSummary": 5
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 23,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 14,
+       "top5": 15,
+       "loose5": 15,
+       "day5": 17,
+       "none": 1,
+       "firstIsSummary": 4
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 17,
+       "none": 2,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 2,
+       "none": 10,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 8.39,
+     "charsMedian": 223
+    },
+    "trillion-recommended": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 95,
+      "top5": 100,
+      "loose5": 101,
+      "day5": 104,
+      "none": 15,
+      "firstIsSummary": 5
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 23,
+       "top5": 23,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 20,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 14,
+       "top5": 15,
+       "loose5": 15,
+       "day5": 17,
+       "none": 1,
+       "firstIsSummary": 4
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 16,
+       "top5": 17,
+       "loose5": 17,
+       "day5": 17,
+       "none": 2,
+       "firstIsSummary": 1
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 21,
+       "top5": 24,
+       "loose5": 24,
+       "day5": 24,
+       "none": 1,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 2,
+       "none": 10,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 16.6,
+     "charsMedian": 281
+    },
+    "host": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 7,
+      "top5": 7,
+      "loose5": 7,
+      "day5": 0,
+      "none": 112,
+      "firstIsSummary": 1
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 24,
+       "firstIsSummary": 1
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 0,
+       "none": 19,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 6,
+       "top5": 6,
+       "loose5": 6,
+       "day5": 0,
+       "none": 14,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 25,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 0,
+       "top5": 0,
+       "loose5": 0,
+       "day5": 0,
+       "none": 15,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 24.8,
+     "charsMedian": 69
+    },
+    "ltm": {
+     "held": 2059,
+     "lines": 2059,
+     "all": {
+      "of": 125,
+      "top1": 105,
+      "top5": 106,
+      "loose5": 106,
+      "day5": 0,
+      "none": 0,
+      "firstIsSummary": 0
+     },
+     "byClass": {
+      "两字词": {
+       "of": 25,
+       "top1": 25,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "三四字词": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "名字店名": {
+       "of": 20,
+       "top1": 15,
+       "top5": 15,
+       "loose5": 15,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "数字日期": {
+       "of": 20,
+       "top1": 20,
+       "top5": 20,
+       "loose5": 20,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "两个词一起搜": {
+       "of": 25,
+       "top1": 24,
+       "top5": 25,
+       "loose5": 25,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      },
+      "换个说法": {
+       "of": 15,
+       "top1": 1,
+       "top5": 1,
+       "loose5": 1,
+       "day5": 0,
+       "none": 0,
+       "firstIsSummary": 0
+      }
+     },
+     "msMedian": 76.7,
+     "charsMedian": 78
+    }
+   }
+  }
+ }
+}

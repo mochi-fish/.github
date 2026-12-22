@@ -1,0 +1,12 @@
+# dsh-world 接假 QQ：照它 README「配置」一节的写法，只填连接、主人、白名单，别的都是它的缺省（bindHomeSession: owner、groupTrigger: mention、batchQuietMs: 10000）
+- id: dsh-world
+  name: dsh-world
+  config:
+    updateCheck: false
+    qqNative:
+      wsUrl: ws://127.0.0.1:8802
+      accessToken: lab-onebot-token
+      batchQuietMs: 1000
+      ownerQQ: '10000001'
+      allowPrivate: ['10000001']
+      allowGroups: ['30000001']

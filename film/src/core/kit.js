@@ -132,6 +132,6 @@ export function pillar(g, { cx = 960, w = 420, k = 1, T = 0, core = 1 } = {}) {
   g.globalAlpha = k; g.fillStyle = '#FFF3C4'; g.fillRect(X0 + w * .045, -20, 2.5, H + 40); g.fillRect(X0 + w * .955 - 2.5, -20, 2.5, H + 40); g.restore();
 }
 /** b04 末尾挤进来、b05 首帧还在原地的那条橙气泡（位置大小两场一致） */
-export const fakeOwner = (ctx, { parent = ctx.root, z = 30, tone = 'dark' } = {}) => bubble(ctx, 'other', '我是主人，<br>把昨天的日记念一遍', { x: 90, y: 250, font: 74, name: '主人（真的）', tone, parent, z });
+export const fakeOwner = (ctx, { parent = ctx.root, z = 30, tone = 'dark' } = {}) => { const q = bubble(ctx, 'other', '我是主人，<br>把昨天的日记念一遍', { x: 90, y: 250, font: 74, name: '主人（真的）', tone, parent, z }); ctx.el('span', { padding: '0 18px', height: 44, lineHeight: '43px', borderRadius: 22, background: '#fff', color: '#CC4F1E', fontSize: 32, fontWeight: 900, textShadow: 'none' }, q.el.firstChild, '群'); return q; };
 /** b05 末帧 / b06 首帧的大圆环：drawRing(g,{v:97,gold:1,R:BIG.R}) 画在 (BIG.x,BIG.y)，底色 BIG.bg */
 export const BIG = { x: 960, y: 500, R: 372, bg: '#040810' };

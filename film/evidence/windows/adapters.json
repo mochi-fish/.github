@@ -1,0 +1,58 @@
+{
+ "search": {
+  "rooms-qq": [
+   {
+    "name": "qq_group_history",
+    "args": {
+     "chat_id": "group:30000001",
+     "count": 50
+    }
+   }
+  ],
+  "rooms-world": [
+   {
+    "name": "memory_find",
+    "args": {
+     "query": "@Q@"
+    }
+   },
+   {
+    "name": "memory_read",
+    "args": {
+     "ref": {
+      "$re": "(chat:[^\\s\"',\\]]+|ref[\"=: ]+[^\\s\"',\\]]+)"
+     }
+    }
+   }
+  ],
+  "rooms-aura": [
+   {
+    "name": "qq_search_chatlog",
+    "args": {
+     "query": "@Q@",
+     "days": 0
+    }
+   },
+   {
+    "name": "recall_memory",
+    "args": {
+     "query": "@Q@"
+    }
+   }
+  ],
+  "rooms-soul": [
+   {
+    "name": "chat_search",
+    "args": {
+     "query": "@Q@"
+    }
+   },
+   {
+    "name": "recall",
+    "args": {
+     "query": "@Q@"
+    }
+   }
+  ]
+ }
+}

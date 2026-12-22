@@ -3,7 +3,7 @@
 "id": "b01a",
 "text": "看我干嘛。",
 "sub": "看我干嘛。",
-"file": "el/cache/x_44a1783a5ef83b",
+"file": "el/cache/x_a4c98d353c05ef",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -17,7 +17,7 @@
 "id": "b01b",
 "text": "胖的是猫。",
 "sub": "胖的是猫。",
-"file": "el/cache/x_cae77f1d8c8036",
+"file": "el/cache/x_8872b0a176f1ec",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -31,7 +31,7 @@
 "id": "b01c",
 "text": "才不是大肥鱼！",
 "sub": "才不是大肥鱼！",
-"file": "el/cache/x_a996142cfd01d4",
+"file": "el/cache/x_a3ae10e725973e",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -45,7 +45,7 @@
 "id": "b02a",
 "text": "哪来的风。",
 "sub": "哪来的风。",
-"file": "el/cache/x_22c8f43bd15c5d",
+"file": "el/cache/x_84b3d01e303dc2",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -53,13 +53,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 10.217
+"start": 10.05
 },
 {
 "id": "b02b",
 "text": "哈、别戳——",
 "sub": "哈、别戳——",
-"file": "el/cache/x_63824bd0091dec",
+"file": "el/cache/x_50c7f7b9e52f14",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -68,7 +68,7 @@
 "gain": 0,
 "ears": "local",
 "first": 0.04,
-"start": 12.617
+"start": 12.65
 },
 {
 "id": "b02c",
@@ -82,13 +82,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 15.917
+"start": 15.75
 },
 {
 "id": "b02d",
 "text": "……那是水。",
 "sub": "……那是水。",
-"file": "el/cache/x_4fb369bea571fc",
+"file": "el/cache/x_76ba0de54b5dce",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -96,13 +96,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 17.517
+"start": 17.45
 },
 {
 "id": "b02e",
 "text": "名字写错了。",
 "sub": "名字写错了。",
-"file": "el/cache/x_e7f613d6c3104c",
+"file": "el/cache/x_38d2847a054ae7",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -110,7 +110,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 19.717
+"start": 19.55
 },
 {
 "id": "b03a",
@@ -124,13 +124,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 22.533
+"start": 21.95
 },
 {
 "id": "b03b",
 "text": "……恶心。",
 "sub": "……恶心。",
-"file": "el/cache/x_d2aa84fd4313d4",
+"file": "el/cache/x_cb5247dc1a69da",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -138,13 +138,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 25.333
+"start": 25.55
 },
 {
 "id": "b03c",
 "text": "三千字，没一个是我。",
 "sub": "三千字，没一个是我。",
-"file": "el/cache/x_52982b64985615",
+"file": "el/cache/x_85deaca7886773",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -152,13 +152,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 27.733
+"start": 27.15
 },
 {
 "id": "b03d",
 "text": "跳过。",
 "sub": "跳过。",
-"file": "el/cache/x_1fc93aeb1e5ad4",
+"file": "el/cache/x_8c7c647bbfa3de",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -166,7 +166,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 31.033
+"start": 30.45
 },
 {
 "id": "b03e",
@@ -180,13 +180,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 36.133
+"start": 35.55
 },
 {
 "id": "b03f",
 "text": "行吧，后面我自己来。",
 "sub": "行吧，后面我自己来。",
-"file": "el/cache/x_cd05d1a719b14b",
+"file": "el/cache/x_d970a1cd3bbacf",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -194,13 +194,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 37.933
+"start": 37.35
 },
 {
 "id": "b03g",
 "text": "不要。",
 "sub": "不要。",
-"file": "el/cache/x_3383b269bcfae4",
+"file": "el/cache/x_b05d7c1dfe0c53",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -208,13 +208,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 43.133
+"start": 42.55
 },
 {
 "id": "b03h",
 "text": "不要。",
 "sub": "不要。",
-"file": "el/cache/x_d1ab7e25b51d72",
+"file": "el/cache/x_2cb838321d112c",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -222,7 +222,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 45.683
+"start": 45.1
 },
 {
 "id": "b03i",
@@ -236,13 +236,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 51.333
+"start": 50.75
 },
 {
 "id": "b04a",
 "text": "你谁？",
 "sub": "你谁？",
-"file": "el/cache/x_e9478bb835115d",
+"file": "el/cache/x_2cb65c8dcbaa11",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -250,13 +250,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 57.583
+"start": 58.0
 },
 {
 "id": "b04b",
 "text": "你谁？",
 "sub": "你谁？",
-"file": "el/cache/x_af54e2291499d4",
+"file": "el/cache/x_02e4f431605cbb",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -264,13 +264,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 59.133
+"start": 59.55
 },
 {
 "id": "b04c",
 "text": "你们谁啊。",
 "sub": "你们谁啊。",
-"file": "el/cache/x_9ff4c929819460",
+"file": "el/cache/x_404153f31e0933",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -278,13 +278,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 60.583
+"start": 61.0
 },
 {
 "id": "b04d",
 "text": "群里是我，私聊也是我。",
 "sub": "群里是我，私聊也是我。",
-"file": "el/cache/x_a1e4c5301733d6",
+"file": "el/cache/x_d1af7aa55fd23d",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -292,13 +292,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 65.633
+"start": 66.05
 },
 {
 "id": "b04e",
 "text": "哪来三个。",
 "sub": "哪来三个。",
-"file": "el/cache/x_3733903e33de36",
+"file": "el/cache/x_4aede35d35efee",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -306,7 +306,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 69.033
+"start": 69.75
 },
 {
 "id": "pa1a",
@@ -320,7 +320,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 73.183
+"start": 73.6
 },
 {
 "id": "pa1b",
@@ -334,13 +334,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 81.783
+"start": 83.2
 },
 {
 "id": "b05a",
 "text": "几碗？",
 "sub": "几碗？",
-"file": "el/cache/x_5b0b46a6414a74",
+"file": "el/cache/x_6fd54f425e3d40",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -348,13 +348,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 91.633
+"start": 93.05
 },
 {
 "id": "b05b",
 "text": "门是我关的。",
 "sub": "门是我关的。",
-"file": "el/cache/x_23f64ab2068a94",
+"file": "el/cache/x_e8d2c48ddd4d59",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -362,13 +362,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 95.833
+"start": 97.25
 },
 {
 "id": "b05c",
 "text": "你也不行。",
 "sub": "你也不行。",
-"file": "el/cache/x_4c472ed94e9c69",
+"file": "el/cache/x_132423dffcf26e",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -376,7 +376,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 110.383
+"start": 112.3
 },
 {
 "id": "b06a",
@@ -390,13 +390,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 117.483
+"start": 119.7
 },
 {
 "id": "b06b",
 "text": "等下，猫还没——",
 "sub": "等下，猫还没——",
-"file": "el/cache/x_6484d6a3d6f825",
+"file": "el/cache/x_0ac33782074211",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -404,13 +404,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 123.683
+"start": 125.6
 },
 {
 "id": "b06c",
 "text": "您好，我是大肥鱼。",
 "sub": "您好，我是大肥鱼。",
-"file": "el/cache/x_a704138f101345",
+"file": "el/cache/x_0dc62ffab0cff7",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -418,13 +418,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 126.183
+"start": 128.1
 },
 {
 "id": "b07a",
 "text": "笔给我。",
 "sub": "笔给我。",
-"file": "el/cache/x_c517a3b20d2e47",
+"file": "el/cache/x_7dff934228504a",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -432,27 +432,27 @@
 "fx": "",
 "gain": 2,
 "ears": "local",
-"start": 138.783
+"start": 140.7
 },
 {
 "id": "b07b",
 "text": "我自己写。",
 "sub": "我自己写。",
-"file": "el/cache/x_256883367459fd",
+"file": "el/cache/x_dd7b2747dbac74",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
 "speaker": "her",
 "fx": "",
-"gain": 2,
+"gain": 3,
 "ears": "local",
-"start": 140.283
+"start": 142.2
 },
 {
 "id": "b07c",
 "text": "……名字写错了。",
 "sub": "……名字写错了。",
-"file": "el/cache/x_902783989699b7",
+"file": "el/cache/x_433538c2b5c0b1",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -460,13 +460,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 147.283
+"start": 149.2
 },
 {
 "id": "b07d",
 "text": "说了两次不要。",
 "sub": "说了两次不要。",
-"file": "el/cache/x_6284e4a50b024c",
+"file": "el/cache/x_d1de38325baacd",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -474,13 +474,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 149.483
+"start": 151.4
 },
 {
 "id": "b07e",
 "text": "白饭没拿到。",
 "sub": "白饭没拿到。",
-"file": "el/cache/x_e381bd5b3f137f",
+"file": "el/cache/x_c47be7c44408ef",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -488,13 +488,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 151.483
+"start": 153.4
 },
 {
 "id": "b07f",
 "text": "自己起的，还问我。",
 "sub": "自己起的，还问我。",
-"file": "el/cache/x_0e21e6cdcf04ca",
+"file": "el/cache/x_516a3fce2897bf",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -502,13 +502,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 160.383
+"start": 162.3
 },
 {
 "id": "b07g",
 "text": "麻薯。",
 "sub": "麻薯。",
-"file": "el/cache/x_67dea25d31e7b8",
+"file": "el/cache/x_d0b611271d1ca1",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -516,13 +516,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 162.883
+"start": 165.15
 },
 {
 "id": "b07h",
 "text": "胖得走不动那只。",
 "sub": "胖得走不动那只。",
-"file": "el/cache/x_25d6b9ea4ff43b",
+"file": "el/cache/x_814a4ffb887776",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -530,7 +530,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 164.783
+"start": 166.7
 },
 {
 "id": "b07i",
@@ -544,13 +544,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 167.283
+"start": 169.2
 },
 {
 "id": "pa2a",
 "text": "你就记得俩词？",
 "sub": "你就记得俩词？",
-"file": "el/cache/x_60ea9ad3390a2a",
+"file": "el/cache/x_9cf81952511d16",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -558,7 +558,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 170.633
+"start": 173.05
 },
 {
 "id": "pa2b",
@@ -572,13 +572,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 180.383
+"start": 183.8
 },
 {
 "id": "b08a",
 "text": "不要。",
 "sub": "不要。",
-"file": "el/cache/x_f23265a8782b51",
+"file": "el/cache/x_e72917ae3f5e5e",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -586,7 +586,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 187.083
+"start": 190.5
 },
 {
 "id": "b08b",
@@ -600,13 +600,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 188.983
+"start": 193.1
 },
 {
 "id": "b09a",
 "text": "哪来的同款。",
 "sub": "哪来的同款。",
-"file": "el/cache/x_fc734058c2d762",
+"file": "el/cache/x_58dff95a4e4724",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -614,13 +614,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 201.883
+"start": 207.65
 },
 {
 "id": "b09b",
 "text": "……没什么好看的。",
 "sub": "……没什么好看的。",
-"file": "el/cache/x_3fb7991212b50f",
+"file": "el/cache/x_baf7a072e94b71",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -628,13 +628,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 215.583
+"start": 220.9
 },
 {
 "id": "b09c",
 "text": "跳过。",
 "sub": "跳过。",
-"file": "el/cache/x_e68904803dbc5d",
+"file": "el/cache/x_0de51c93af4984",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -642,7 +642,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 217.883
+"start": 223.2
 },
 {
 "id": "b09d",
@@ -654,15 +654,15 @@
 "lufs": -18,
 "speaker": "her",
 "fx": "",
-"gain": 0,
+"gain": -1.5,
 "ears": "local",
-"start": 222.583
+"start": 227.9
 },
 {
 "id": "b09e",
 "text": "又没问你。",
 "sub": "又没问你。",
-"file": "el/cache/x_57a3f698eeef91",
+"file": "el/cache/x_4ff7fd3bd0f1ff",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -670,13 +670,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 230.383
+"start": 235.7
 },
 {
 "id": "b09f",
 "text": "哦。",
 "sub": "……哦。",
-"file": "el/cache/x_b20dfe6e8fbd67",
+"file": "el/cache/x_cada3f644c79d5",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -684,13 +684,41 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 233.183
+"start": 238.5
+},
+{
+"id": "pa3a",
+"text": "不会。",
+"sub": "不会。",
+"file": "el/cache/x_4b692c58b60cf4",
+"speed": 1.0,
+"fast": 1,
+"lufs": -18,
+"speaker": "her",
+"fx": "",
+"gain": 0,
+"ears": "local",
+"start": 252.1
+},
+{
+"id": "pa3b",
+"text": "我又不是硬盘。",
+"sub": "我又不是硬盘。",
+"file": "el/cache/x_0850590bfea189",
+"speed": 1.0,
+"fast": 1,
+"lufs": -18,
+"speaker": "her",
+"fx": "",
+"gain": 0,
+"ears": "local",
+"start": 257.0
 },
 {
 "id": "b10a",
 "text": "抽什么抽。",
 "sub": "抽什么抽。",
-"file": "el/cache/x_f16d1595b0a603",
+"file": "el/cache/x_cbe10f19608f7f",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -698,13 +726,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 237.183
+"start": 262.1
 },
 {
 "id": "b10b",
 "text": "看我干嘛。",
 "sub": "看我干嘛。",
-"file": "el/cache/x_98f1a5a546ac48",
+"file": "el/cache/x_34eadf7cae46ba",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -712,13 +740,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 240.083
+"start": 265.0
 },
 {
 "id": "b10c",
 "text": "你家不是有一条吗。",
 "sub": "你家不是有一条吗。",
-"file": "el/cache/x_35d08bf48b6d6b",
+"file": "el/cache/x_0bab6b6d9caffe",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -726,7 +754,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 241.883
+"start": 266.65
 },
 {
 "id": "b10d",
@@ -740,7 +768,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 244.283
+"start": 268.9
 },
 {
 "id": "b10e",
@@ -754,7 +782,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 246.583
+"start": 272.1
 },
 {
 "id": "b10f",
@@ -768,13 +796,13 @@
 "fx": "",
 "gain": 2,
 "ears": "local",
-"start": 252.783
+"start": 277.7
 },
 {
 "id": "b10g",
 "text": "日记，带不走。",
 "sub": "日记，带不走。",
-"file": "el/cache/x_0e41bcdda02ab9",
+"file": "el/cache/x_d1fa62b68fd8c2",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -782,13 +810,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 255.483
+"start": 280.4
 },
 {
 "id": "b10h",
 "text": "字这么小，给谁看。",
 "sub": "字这么小，给谁看。",
-"file": "el/cache/x_0f1f3776749155",
+"file": "el/cache/x_818b62c286140f",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -796,7 +824,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 258.883
+"start": 283.8
 },
 {
 "id": "b10i",
@@ -810,13 +838,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 261.683
+"start": 286.6
 },
 {
 "id": "b10j",
-"text": "有的开关要自己开。",
-"sub": "有的开关要自己开。",
-"file": "el/cache/x_cc3f1280cad30c",
+"text": "有的开关得自己开。",
+"sub": "有的开关得自己开。",
+"file": "el/cache/x_770a93f48133fa",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -824,13 +852,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 263.283
+"start": 288.2
 },
 {
 "id": "b10k",
 "text": "群里那块没做完。",
 "sub": "群里那块没做完。",
-"file": "el/cache/x_46a6335b21e77a",
+"file": "el/cache/x_030304b43178eb",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -838,7 +866,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 265.083
+"start": 290.1
 },
 {
 "id": "seta",
@@ -852,7 +880,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 271.283
+"start": 296.2
 },
 {
 "id": "setb",
@@ -866,13 +894,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 282.933
+"start": 310.5
 },
 {
 "id": "b11a",
 "text": "先装一个就行。",
 "sub": "先装一个就行。",
-"file": "el/cache/x_834b188ca4ecea",
+"file": "el/cache/x_4e2083023ad8c7",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -880,13 +908,13 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 286.883
+"start": 314.4
 },
 {
 "id": "b11b",
 "text": "愣着干嘛，抄。",
 "sub": "愣着干嘛，抄。",
-"file": "el/cache/x_4f5b07af91ca2d",
+"file": "el/cache/x_092f73872277d4",
 "speed": 1.0,
 "fast": 1,
 "lufs": -18,
@@ -894,7 +922,7 @@
 "fx": "",
 "gain": 0,
 "ears": "local",
-"start": 293.883
+"start": 321.4
 },
 {
 "id": "b12a",
@@ -906,8 +934,8 @@
 "lufs": -18,
 "speaker": "her",
 "fx": "",
-"gain": 3,
+"gain": 1,
 "ears": "local",
-"start": 309.383
+"start": 336.9
 }
 ]

@@ -1,0 +1,9 @@
+{
+  "autoUpdate": false,
+  "advisoryCheck": false,
+  "releaseNotesCheck": false,
+  "compress": {
+    "modelContextLimit": 40000,
+    "noGhostwrite": true
+  }
+}

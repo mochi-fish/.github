@@ -1,0 +1,28 @@
+{
+ "host": "0.3.0-rc.4",
+ "node": "v24.24.0",
+ "packages": {
+  "@mochi-fish/fish-bridge": "0.2.10",
+  "@mochi-fish/fish-ledger": "0.2.13",
+  "@mochi-fish/trillion-context": "1.1.10",
+  "@ssamurias/dsh-fish": "1.4.2",
+  "dsh-onebot-qq": "0.12.1"
+ },
+ "bundles": [
+  "@deepseek-ai/dsh-base",
+  "@deepseek-ai/dsh-web-app",
+  "@mochi-fish/trillion-context",
+  "dsh-onebot-qq",
+  "@ssamurias/dsh-fish",
+  "@mochi-fish/fish-ledger"
+ ],
+ "sha256": [
+  "6d7ca869d77ffda63c2eb1f014ee807a3944def36bc666938e5a9d8fc600aad3  ./dsh-onebot-qq-0.12.1.tgz",
+  "80a919b9a09f5baa49116d9fb58fa9a619b20546db58307c7c3684ce93eba297  ./mochi-fish-fish-bridge-0.2.10.tgz",
+  "2e16d9b0bff1c821a9a6c7aa4c236e81f87579de0bbe63b348940bc607d35df1  ./mochi-fish-fish-ledger-0.2.13.tgz",
+  "752bc99216f2af38ff3474c000094f82f0ed021d99ad9392efe4b0b218a5a89c  ./mochi-fish-trillion-context-1.1.10.tgz",
+  "7407a8da71058f83e359489e832b993085e475a47b947eb2c13a6896fa9108b5  ./ssamurias-dsh-fish-1.4.2.tgz"
+ ],
+ "window": 200000,
+ "desktopSession": "home"
+}

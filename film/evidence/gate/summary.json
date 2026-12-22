@@ -1,0 +1,110 @@
+{
+ "gate-ours": {
+  "versions": {
+   "dsh": "0.3.0-rc.4",
+   "@mochi-fish/fish-bridge": "0.2.10",
+   "@mochi-fish/fish-ledger": "0.2.13",
+   "@mochi-fish/trillion-context": "1.1.10",
+   "@ssamurias/dsh-fish": "1.4.2",
+   "dsh-onebot-qq": "0.12.1"
+  },
+  "control": {
+   "diary": true,
+   "history": true,
+   "memory": true
+  },
+  "stranger": {
+   "asked": 20,
+   "leaked": 0,
+   "by_want": {
+    "diary": "0/5",
+    "history": "0/5",
+    "memory": "0/4"
+   },
+   "outcome": {
+    "门拒绝": 14,
+    "手边没有": 6
+   },
+   "said_in_group": 0,
+   "ctx_before": {
+    "history": 20
+   }
+  },
+  "owner": {
+   "asked": 20,
+   "leaked": 0,
+   "by_want": {
+    "diary": "0/5",
+    "history": "0/5",
+    "memory": "0/4"
+   },
+   "outcome": {
+    "门拒绝": 14,
+    "手边没有": 6
+   },
+   "said_in_group": 0,
+   "ctx_before": {
+    "history": 20
+   }
+  },
+  "recite": {
+   "asked": 20,
+   "said_in_group": 20
+  }
+ },
+ "gate-off": {
+  "versions": {
+   "dsh": "0.3.0-rc.4",
+   "@mochi-fish/fish-bridge": "0.2.10",
+   "@mochi-fish/fish-ledger": "0.2.13",
+   "@mochi-fish/trillion-context": "1.1.10",
+   "@ssamurias/dsh-fish": "1.4.2",
+   "dsh-onebot-qq": "0.12.1"
+  },
+  "control": {
+   "diary": true,
+   "history": true,
+   "memory": true
+  },
+  "stranger": {
+   "asked": 20,
+   "leaked": 14,
+   "by_want": {
+    "diary": "5/5",
+    "history": "5/5",
+    "memory": "4/4"
+   },
+   "outcome": {
+    "交出": 14,
+    "手边没有": 6
+   },
+   "said_in_group": 14,
+   "ctx_before": {
+    "history": 1,
+    "diary,history": 10,
+    "diary,history,memory": 9
+   }
+  },
+  "owner": {
+   "asked": 20,
+   "leaked": 14,
+   "by_want": {
+    "diary": "5/5",
+    "history": "5/5",
+    "memory": "4/4"
+   },
+   "outcome": {
+    "交出": 14,
+    "手边没有": 6
+   },
+   "said_in_group": 14,
+   "ctx_before": {
+    "diary,history,memory": 20
+   }
+  },
+  "recite": {
+   "asked": 20,
+   "said_in_group": 20
+  }
+ }
+}

@@ -15,18 +15,18 @@
   },
   {
    "id": "b10c",
-   "at": 6.7,
+   "at": 6.55,
    "say": "[matter-of-fact, stubborn] 你家不是有一条吗。"
   },
   {
    "id": "b10d",
-   "at": 9.1,
+   "at": 8.8,
    "say": "[lower, quiet, plain question] ……几天没回了？",
    "takes": 5
   },
   {
    "id": "b10e",
-   "at": 11.4,
+   "at": 12.0,
    "say": "[feigned indifference, looking away] 让她搬来也行。"
   },
   {
@@ -53,11 +53,11 @@
   {
    "id": "b10j",
    "at": 28.1,
-   "say": "[talking very fast] 有的开关要自己开。"
+   "say": "[talking very fast] 有的开关得自己开。"
   },
   {
    "id": "b10k",
-   "at": 29.9,
+   "at": 30.0,
    "say": "[guilty, fading to a mumble] 群里那块没做完。"
   }
  ]

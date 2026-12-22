@@ -93,7 +93,7 @@ export async function seek(T) {
   for (const s of scenes) {
     if (!active(s, T)) { if (s.root && s.vis !== false) { s.root.style.display = 'none'; s.vis = false; } continue; }
     if (s.vis !== true) { s.root.style.display = 'block'; s.vis = true; }
-    const t = T - s.start; s.tl.time(Math.min(t, s.tl.duration()), true);
+    const t = T - s.start + 1e-6; s.tl.time(Math.min(t, s.tl.duration()), true);
     for (const d of s.draws) d(t, T); for (const q of s.pre) wait.push(q(t, T)); live.push(s.id);
     for (const k in POST0) { const v = s.post[k]; if (ADD.has(k)) P[k] += v - (k in P ? POST0[k] : 0); else if (typeof v === 'number' ? Math.abs(v - POST0[k]) > Math.abs(P[k] - POST0[k]) : v !== POST0[k]) P[k] = v; }
   }

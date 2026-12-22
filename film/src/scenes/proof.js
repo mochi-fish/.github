@@ -37,7 +37,7 @@ let TOOTH = null; const tooth = () => { if (TOOTH) return TOOTH; const n = 256, 
  *  got 数或每块一个数的数组；t–te 涂格子的起止，te 之后落笔写数；note 数完才出的那行；stub=占位数，纸上会盖着「还没测完」
  * 走法：P.push(t) 被从左边顶飞；P.pull(t) 被抽走；都不叫就留在原地等下一场盖住
  */
-export function proof(ctx, { q, sub = '', heads = null, groups = null, rows, note = null, src = '怎么测的：仓库 film/evidence', enter = { t: 0, style: 'slap' }, her: ho = {}, stub = false, z = 10, gridDy = 0, noteY = 838, noteDy = 58, srcY = 902, cx: CX = CX0, cw = CW0, gap = 0 }) {
+export function proof(ctx, { q, sub = '', heads = null, groups = null, rows, note = null, src = '怎么测的：mochi-fish/.github 的 film/evidence', enter = { t: 0, style: 'slap' }, her: ho = {}, stub = false, z = 10, gridDy = 0, noteY = 838, noteDy = 58, srcY = 902, cx: CX = CX0, cw = CW0, gap = 0 }) {
   const { tl, el, dur } = ctx, IR = { immediateRender: false }, T0 = enter.t, slap = enter.style !== 'lay', LAND = T0 + (slap ? .12 : .95), R0 = ruler(rows, groups, { cw, gap }), R = { ...R0, y: i => R0.y(i) + gridDy }, { p, cells } = R, ROT = -.55;
   const box = el('div.fill', { zIndex: z }), sh = el('div.abs', { left: SX, top: SY, width: SW, height: SH, boxShadow: '0 0 34px 10px rgba(4,14,34,.55)', background: 'rgba(4,14,34,.3)' }, box), P = el('div.fill', { transformOrigin: '50% 50%' }, box), D = el('div.fill', {}, P); paintSheet(ctx, D, p, CX); gsap.set(box, { autoAlpha: 0 }); tl.set(box, { autoAlpha: 1 }, T0);
   const tight = R0.y(rows.length - 1) + R.r * p / 2 + 62 > 690; // 最后一行太靠下：她站小一点、靠边一点，别挡住数
@@ -75,3 +75,4 @@ export function proof(ctx, { q, sub = '', heads = null, groups = null, rows, not
     pull(t) { tl.to(her.p, { x: X - 26, rot: -4, duration: .08, ease: 'power2.out' }, t); tl.to(her.p, { x: X + 620, rot: 9, duration: .18, ease: 'power2.in' }, t + .08); tl.set(her.p, { op: 0 }, t + .27); tl.set(fs, { autoAlpha: 0 }, t + .06); tl.to(P, { x: -14, rotation: -1.4, duration: .08, ease: 'power2.out' }, t); tl.to(P, { x: 2200, y: 90, rotation: 7, duration: .24, ease: 'power2.in' }, t + .08); tl.to(sh, { x: 2200, y: 90, rotation: 7, duration: .24, ease: 'power2.in' }, t + .08); tl.set(box, { autoAlpha: 0 }, t + .33); her.swing(t + .08, 1.3); ctx.sfx('swish_2', t + .24, { align: 'peak', gain: -6, pan: .4 }); ctx.sfx('page_2', t + .16, { gain: -8, pan: .3 }); ctx.mb(t + .1, t + .33, 6, .6); } };
   return o;
 }
+/* pa3 是两栏的，proof() 排不下，它自己排；纸、格子、纸纹、行名左缘都从这里拿 */ export { SX, SY, SW, SH, LX, TOP, paintSheet, paintCell, tooth };

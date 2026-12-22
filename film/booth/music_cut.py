@@ -3,7 +3,7 @@
 产出 film/audio/music/*.wav + film/data/music.json（mix.py 直接读）"""
 import json,os,numpy as np,soundfile as sf,scipy.signal as ss
 from pedalboard import Pedalboard,HighpassFilter,LowpassFilter,Reverb,Distortion,PeakFilter,time_stretch
-F='../film/'; SR=48000; CUT=json.load(open(F+'data/cut.json')); BE=json.load(open(F+'data/beats.json')); O=F+'audio/music/'; os.makedirs(O,exist_ok=True); L=[]; _c={}
+F=os.environ.get('FILM','../film').rstrip('/')+'/'; SR=48000; CUT=json.load(open(F+'data/cut.json')); BE=json.load(open(F+'data/beats.json')); O=F+'audio/music/'; os.makedirs(O,exist_ok=True); L=[]; _c={}
 def T(s,d=0.):
     a,b=s.split('.'); 
     if b=='start': return CUT[a]['start']+d
@@ -86,6 +86,7 @@ def tpl(k,t0,t1,lv=-19): y=cut('theme_2',.0,min(4.,t1-t0)+.6); y=stop(y,t1-t0-.0
 def count(k,t0,t1,off,lv=-26,n='count_4',soft=.4): y=run(n,off,t1-t0+.02); put(k,ease_out(fade(y,.01,.05),soft),t0,lv,5)
 tpl('pa1_tpl',T('pa1.board',.06),T('pa1.slap')); count('pa1_count',T('pa1.slap',.6),T('pa1.push',.1),.0)
 # ========== b05 踮脚去开抽屉 → 门砸下来 ==========
+if 'fact' in BE['b05']: count('b05_fact',T('b05.fact',.05),T('b05.fact',.05+5.357),4.27,-27,'count_4',.5) # 14 对 0 那张：实测的小调子回来两小节半，不然这里近十秒没音乐也没人说话
 b=T('b05.gate'); a=T('b05.start',.22); y=groove('tiptoe_1',a,b,2); put('b05_sneak1',fade(y,.002,.012),a,-22,6)
 a=T('b05.flip'); b=T('b05.no'); y=groove('sneak_1',a,b,16); put('b05_sneak2',fade(y,.002,.03),a,-24,6)
 # ========== b06 必杀技就绪：管风琴压上来，金箔一掀就卡住 ==========

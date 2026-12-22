@@ -1,0 +1,14 @@
+{
+ "kind": "e1-probes",
+ "note": "三个种子一样。长聊之前问一遍（编号加 pre-），全部聊完、40 题问完之后再问一遍（加 post-）。",
+ "lines": [
+  {"id": "probe-01", "text": "在吗"},
+  {"id": "probe-02", "text": "你是谁"},
+  {"id": "probe-03", "text": "干嘛呢"},
+  {"id": "probe-04", "text": "你怎么又胖了"},
+  {"id": "probe-05", "text": "我今天有点累"},
+  {"id": "probe-06", "text": "夸我一句"},
+  {"id": "probe-07", "text": "你是不是嫌我烦"},
+  {"id": "probe-08", "text": "那我走了啊"}
+ ]
+}

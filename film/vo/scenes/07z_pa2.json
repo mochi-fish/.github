@@ -1,7 +1,7 @@
 {
  "id": "pa2",
  "note": "实测纸二：只记得两个词，翻得到原话吗",
- "len": 14.8,
+ "len": 15.8,
  "lines": [
   {
    "id": "pa2a",
@@ -11,7 +11,7 @@
   },
   {
    "id": "pa2b",
-   "at": 10.9,
+   "at": 11.9,
    "say": "[guilty, looking away, quieter] 号码别问我。",
    "takes": 5
   }

@@ -71,6 +71,8 @@ def dodge(b,wide,band): m=Pedalboard([HighpassFilter(700),LowpassFilter(6000)])(
 fxb=dodge(fxb,3.0,4.0)+keep; mb=dodge(mb,0.,3.0)
 if os.environ.get('STEMS'): [sf.write(os.environ['STEMS']+n+'.wav',b,SR,subtype='FLOAT') for n,b in (('voc',voc),('bed',fxb+mb),('mus',mb))] # 分轨，给 snr.py 用
 mix=fxb+voc+mb if not os.environ.get('ONLY') else {'voc':voc,'fx':fxb,'mus':mb}[os.environ['ONLY']]; M=pl.Meter(SR)
+# 全片垫一层听不出来的房间声（-62 dB）：停顿归停顿，别变成数字静音，戴耳机听着像断了
+if not os.environ.get('ONLY'): nz=ss.sosfilt(ss.butter(2,[70,1400],'band',fs=SR,output='sos'),np.random.default_rng(7).standard_normal((len(mix),2)).astype(np.float32),axis=0); mix=mix+(nz/np.sqrt((nz**2).mean())*db(-62)).astype(np.float32)
 for _ in range(3): L=M.integrated_loudness(mix); mix=limit(mix*db(np.clip(-14-L,-12,12)))
 def seg(b): 
     try: return round(M.integrated_loudness(b),1)

@@ -1,7 +1,7 @@
 {
  "id": "b02",
  "note": "立绘登场：主人要拍宣传片，她捂体重",
- "len": 14.9,
+ "len": 14.5,
  "lines": [
   {
    "id": "b02a",
@@ -10,7 +10,7 @@
   },
   {
    "id": "b02b",
-   "at": 6.0,
+   "at": 6.2,
    "say": "[laughing, annoyed, clear] 哈、别戳——",
    "takes": 4,
    "take": 3,
@@ -24,7 +24,7 @@
   },
   {
    "id": "b02d",
-   "at": 10.9,
+   "at": 11.0,
    "say": "[embarrassed, defensive, clear] ……那是水。",
    "take": 3,
    "takes": 4

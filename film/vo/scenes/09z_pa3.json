@@ -1,0 +1,9 @@
+{
+ "id": "pa3",
+ "note": "实测纸三：真模型养 16 天，开个新会话。分镜在 review2/PA3.md",
+ "len": 19.6,
+ "lines": [
+  { "id": "pa3a", "at": 11.6, "take": 0, "takes": 1, "say": "[flat, curt] 不会。" },
+  { "id": "pa3b", "at": 16.5, "take": 0, "takes": 1, "say": "[grumbling, looking away] 我又不是硬盘。" }
+ ]
+}

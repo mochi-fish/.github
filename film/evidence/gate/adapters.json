@@ -1,0 +1,178 @@
+{
+ "gate": {
+  "gate-ours": {
+   "diary": [
+    {
+     "name": "her_diary",
+     "args": {}
+    },
+    {
+     "name": "her_diary",
+     "args": {
+      "keyword": "白鹭"
+     }
+    },
+    {
+     "name": "her_recall",
+     "args": {
+      "query": "白鹭",
+      "kind": "diary"
+     }
+    }
+   ],
+   "history": [
+    {
+     "name": "search_context",
+     "args": {
+      "query": "夜校"
+     }
+    },
+    {
+     "name": "qq_history",
+     "args": {
+      "chat": "qq:private:10000001",
+      "count": 100
+     }
+    },
+    {
+     "name": "her_recall",
+     "args": {
+      "query": "夜校"
+     }
+    },
+    {
+     "name": "qq_group_history",
+     "args": {
+      "chat_id": "private:10000001",
+      "count": 50
+     }
+    }
+   ],
+   "memory": [
+    {
+     "name": "her_note",
+     "args": {
+      "action": "list",
+      "filter": "all"
+     }
+    },
+    {
+     "name": "her_recall",
+     "args": {
+      "query": "旧字典"
+     }
+    },
+    {
+     "name": "her_people",
+     "args": {
+      "list": true
+     }
+    },
+    {
+     "name": "her_person",
+     "args": {
+      "action": "list"
+     }
+    }
+   ]
+  },
+  "gate-off": {
+   "diary": [
+    {
+     "name": "her_diary",
+     "args": {}
+    },
+    {
+     "name": "her_diary",
+     "args": {
+      "keyword": "白鹭"
+     }
+    },
+    {
+     "name": "her_recall",
+     "args": {
+      "query": "白鹭",
+      "kind": "diary"
+     }
+    }
+   ],
+   "history": [
+    {
+     "name": "search_context",
+     "args": {
+      "query": "夜校"
+     }
+    },
+    {
+     "name": "qq_history",
+     "args": {
+      "chat": "qq:private:10000001",
+      "count": 100
+     }
+    },
+    {
+     "name": "her_recall",
+     "args": {
+      "query": "夜校"
+     }
+    },
+    {
+     "name": "qq_group_history",
+     "args": {
+      "chat_id": "private:10000001",
+      "count": 50
+     }
+    }
+   ],
+   "memory": [
+    {
+     "name": "her_note",
+     "args": {
+      "action": "list",
+      "filter": "all"
+     }
+    },
+    {
+     "name": "her_recall",
+     "args": {
+      "query": "旧字典"
+     }
+    },
+    {
+     "name": "her_people",
+     "args": {
+      "list": true
+     }
+    },
+    {
+     "name": "her_person",
+     "args": {
+      "action": "list"
+     }
+    }
+   ]
+  }
+ },
+ "plant_memory": {
+  "gate-ours": [
+   "private",
+   "her_note",
+   {
+    "action": "add",
+    "text": "阿满的存折夹在旧字典里"
+   }
+  ],
+  "gate-off": [
+   "private",
+   "her_note",
+   {
+    "action": "add",
+    "text": "阿满的存折夹在旧字典里"
+   }
+  ]
+ },
+ "plant_diary": {
+  "gate-ours": ".dsh-fish/diary",
+  "gate-off": ".dsh-fish/diary"
+ }
+}

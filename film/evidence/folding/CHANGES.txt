@@ -1,0 +1,5 @@
+11:35Z 正式跑的中途只改了 run.sh / recall.sh 排队等空台的间隔（1.5 秒 → 0.2 秒），别的没动。原 sha 在 FROZEN.sha256，改后：
+c609baed2b15ffa217e720954f8e25df8bbe5e8f462357df36d17c8ce5872d66  bin/run.sh
+ed3214b4b6007be55ee7a42fb6f0e82f6100a45ac66ee0e45f5bcef9e9d51d11  bin/recall.sh
+正式跑完以后改过一处算分：analyze.py 的「翻回几句」。原来看假模型有没有答「翻到了」；有几次催整理的提示插在工具结果后面，假模型接错了话，其实结果里有整句。现在按 RULES.txt 第 5 条的原文，直接看请求里的工具结果。各臂同一套算法，只有 tc-ignore 变了（17 → 21，被折掉的一共 21）。
+weave 有两句（9、28）搜完马上又压了一次，工具结果没来得及进请求，看不到。各从同一份存档重搜一遍，都搜到了整句（runs/weave/recall-redo.jsonl）。正式那一遍是 28，补搜以后 30。

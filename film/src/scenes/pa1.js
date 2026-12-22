@@ -6,7 +6,7 @@ scene({ id: 'pa1', ...CUT.pa1, bg: '#071431', build(ctx) {
   const still = (pl, z, fb) => { const e = el('div.fill', { zIndex: z, background: fb }); if (pl) { const i = el('img.abs', { left: 0, top: 0, width: W, height: H }, e); i.src = pl.src; } return e; };
   const bg0 = still(ctx.plate('b04_end', -1 / 60), 1, '#4C9BE0'); // b04 末帧
   // b05 首帧（藏掉它自己的橙气泡：气泡由这边挤进来，最后停在同一个地方）
-  const q5 = { get box() { return [...document.querySelectorAll('#s-b05 div.abs')].filter(e => /^主人（真的）\s*我是主人/.test(e.textContent)).at(-1) || document.createElement('i'); } };
+  const q5 = { get box() { return [...document.querySelectorAll('#s-b05 div.abs')].filter(e => /^主人（真的）\s*群?\s*我是主人/.test(e.textContent)).at(-1) || document.createElement('i'); } };
   const bg1 = still(ctx.plate('b05_first', dur, [q5]), 2, '#123056'); gsap.set(bg1, { autoAlpha: 0 });
 
   // ———————————— 模板的强度榜：排场做足
@@ -26,9 +26,9 @@ scene({ id: 'pa1', ...CUT.pa1, bg: '#071431', build(ctx) {
   tl.set(A, { autoAlpha: 0 }, LD); tl.set(ctx.post, { bloom: 0 }, LD); ctx.sfx('unlight', LD, { gain: -9 }); const cr = layer(ctx, { z: 8 }); for (const [x, y, a] of [[60, 540, 180], [1860, 500, 0], [700, 34, -90], [1300, 34, -90], [500, 1046, 90]]) cr.burst(LD, x, y, { n: 20, ang: a, spread: 130, spd: [200, 1000], w: x < 100 || x > 1800 ? 20 : 700, h: x < 100 || x > 1800 ? 800 : 10, colors: ['#FFE9A8', '#F3C65A', '#C98A22'], shape: ['tri', 'shard'], size: [12, 40], grav: 1700, life: [.35, .8], seed: Math.round(x) });
 
   // ———————————— 作业纸
-  const P = proof(ctx, { q: '换个窗口，刚说的话还在吗', sub: '离线测：那句原话，有没有跟到新窗口', heads: ['私聊→桌面', '桌面→私聊', '群→私聊'], groups: [20, 20, 20], enter: { t: SL, style: 'slap' }, cx: 700, cw: 632, gap: 2, gridDy: 50, noteY: 808, srcY: 868, her: { x: 1768, h: 372 },
-    rows: [{ label: '只装 QQ 接入', small: '桌面另开会话', who: 'other', total: 60, got: [0, 0, 0], t: B('r1'), te: B('r1e'), face: 'awkward' }, { label: '再加我们这一套', small: ['dsh-fish + fish-sessionless', '配好以后'], smallSize: 34, size: 46, who: 'her', total: 60, got: [20, 20, 20], t: B('r2'), te: B('r2e'), face0: 'focus', face: 'smug' }],
-    note: { t: B('note'), text: '直接点开 QQ 那条会话，私聊就接得上；同类有一家改了配置，群里的也行' } });
+  const P = proof(ctx, { q: '换个窗口，刚说的话还在吗', sub: '离线测：那句原话，有没有跟到新窗口', heads: ['私聊→桌面', '桌面→私聊', '群→私聊'], groups: [20, 20, 20], enter: { t: SL, style: 'slap' }, cx: 700, cw: 632, gap: 2, gridDy: 50, noteY: 808, srcY: 868, her: { x: 1768, h: 372, y: 1026 },
+    rows: [{ label: '只装 QQ 接入', small: '桌面另开会话', who: 'other', total: 60, got: [0, 0, 0], t: B('r1'), te: B('r1e'), face: 'awkward' }, { label: '再加我们这一套', small: ['测的时候全装，手动配过'], smallSize: 34, size: 46, who: 'her', total: 60, got: [20, 20, 20], t: B('r2'), te: B('r2e'), face0: 'focus', face: 'smug' }],
+    note: { t: B('note'), text: '不装也行：点开 QQ 那条会话，私聊接得上；同类有一家改了配置，群里也行' } });
 
   // ———————————— 橙气泡挤进来（和 b05 首帧同一条、同一个位置）
   const fk = fakeOwner(ctx, { z: 30 }), HT = X + .035; fk.in(X, { d: .25, from: { x: -900, y: 0, scale: 1, rotation: 0 } }); tl.fromTo(fk.el, { scaleX: 1.10, scaleY: .92 }, { scaleX: 1, scaleY: 1, duration: .16, ease: 'back.out(3)', ...IR }, X + .11);

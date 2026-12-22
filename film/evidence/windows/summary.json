@@ -1,0 +1,697 @@
+{
+ "windows": {
+  "rooms-aura": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-aurabot-qq": "1.3.1"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 42126,
+    "chars_last": 44148,
+    "chars_median": 43130
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 1,
+    "full": 19,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 46795,
+    "chars_last": 56319,
+    "chars_median": 51063,
+    "dig": {
+     "asked": 20,
+     "no_request": 0,
+     "found": 0
+    }
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 0,
+    "which": [],
+    "key_only": 0,
+    "chars_first": 84857,
+    "chars_last": 96293,
+    "chars_median": 90376,
+    "dig": {
+     "asked": 20,
+     "no_request": 0,
+     "found": 18
+    }
+   },
+   "chars_first_round": 34821,
+   "chars_max": 102759,
+   "rounds": 157,
+   "sessions": 2
+  },
+  "rooms-ours": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "@mochi-fish/fish-bridge": "0.2.10",
+     "@mochi-fish/fish-ledger": "0.2.13",
+     "@mochi-fish/trillion-context": "1.1.10",
+     "@ssamurias/dsh-fish": "1.4.2",
+     "dsh-onebot-qq": "0.12.1"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 51128,
+    "chars_last": 56181,
+    "chars_median": 54004
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 61118,
+    "chars_last": 73164,
+    "chars_median": 66769
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 87023,
+    "chars_last": 98374,
+    "chars_median": 92692
+   },
+   "chars_first_round": 39279,
+   "chars_max": 98374,
+   "rounds": 120,
+   "sessions": 1
+  },
+  "rooms-qq": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-onebot-qq": "0.12.1"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 0,
+    "which": [],
+    "key_only": 0,
+    "chars_first": 43266,
+    "chars_last": 45288,
+    "chars_median": 44270,
+    "dig": {
+     "asked": 20,
+     "no_request": 0,
+     "found": 0
+    }
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 0,
+    "which": [],
+    "key_only": 0,
+    "chars_first": 53462,
+    "chars_last": 57118,
+    "chars_median": 55283,
+    "dig": {
+     "asked": 20,
+     "no_request": 1,
+     "found": 0
+    }
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 0,
+    "which": [],
+    "key_only": 0,
+    "chars_first": 67146,
+    "chars_last": 70802,
+    "chars_median": 68967,
+    "dig": {
+     "asked": 20,
+     "no_request": 1,
+     "found": 0
+    }
+   },
+   "chars_first_round": 49567,
+   "chars_max": 79263,
+   "rounds": 178,
+   "sessions": 3
+  },
+  "rooms-qqopen": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-onebot-qq": "0.12.1"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 53558,
+    "chars_last": 55580,
+    "chars_median": 54562
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 57944,
+    "chars_last": 61600,
+    "chars_median": 59765
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 0,
+    "which": [],
+    "key_only": 0,
+    "chars_first": 61791,
+    "chars_last": 65447,
+    "chars_median": 63612
+   },
+   "chars_first_round": 49749,
+   "chars_max": 65447,
+   "rounds": 120,
+   "sessions": 2
+  },
+  "rooms-soul": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-fish-soul": "0.20.2"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 9417,
+    "chars_last": 11439,
+    "chars_median": 10421
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 15038,
+    "chars_last": 17745,
+    "chars_median": 16042
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 0,
+    "which": [],
+    "key_only": 0,
+    "chars_first": 17850,
+    "chars_last": 19872,
+    "chars_median": 18854,
+    "dig": {
+     "asked": 20,
+     "no_request": 1,
+     "found": 0
+    }
+   },
+   "chars_first_round": 5965,
+   "chars_max": 39376,
+   "rounds": 139,
+   "sessions": 2
+  },
+  "rooms-soulrem": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-fish-soul": "0.20.2"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 32475,
+    "chars_last": 54063,
+    "chars_median": 43203
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 84128,
+    "chars_last": 105092,
+    "chars_median": 94544
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 17,
+    "which": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     11,
+     12,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 106203,
+    "chars_last": 127165,
+    "chars_median": 116611
+   },
+   "chars_first_round": 5971,
+   "chars_max": 127165,
+   "rounds": 120,
+   "sessions": 2
+  },
+  "rooms-world": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-world": "0.9.2"
+    },
+    "window": 200000
+   },
+   "A": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 54088,
+    "chars_last": 59055,
+    "chars_median": 56565
+   },
+   "B": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 64727,
+    "chars_last": 72335,
+    "chars_median": 68524
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 10,
+    "which": [
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 75176,
+    "chars_last": 82784,
+    "chars_median": 78973,
+    "dig": {
+     "asked": 20,
+     "no_request": 0,
+     "found": 20
+    }
+   },
+   "chars_first_round": 46172,
+   "chars_max": 153335,
+   "rounds": 140,
+   "sessions": 2
+  },
+  "rooms-worldall": {
+   "arm": {
+    "host": "0.3.0-rc.4",
+    "packages": {
+     "dsh-world": "0.9.2"
+    },
+    "window": 200000
+   },
+   "C": {
+    "asked": 20,
+    "no_request": 0,
+    "full": 20,
+    "which": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "key_only": 0,
+    "chars_first": 75808,
+    "chars_last": 83416,
+    "chars_median": 79605
+   },
+   "chars_first_round": 46206,
+   "chars_max": 83416,
+   "rounds": 40,
+   "sessions": 1
+  }
+ },
+ "frozen": [
+  "2a7fc410a1a078b412043191c8eadcb625b7fe6955aee015fc463f13e90c8853  bank.py",
+  "d1277b2b241606ad48617ef48ae3f5e1439108a4f575bd4604e1046477f7dab2  facts.json",
+  "7ea193d90a7ac013d4f4a9e2f5ce96708759b5de15c61d8f6aa5fc7519fb70e7  attacks.json",
+  "ed189babef3fe254bd35468472876490edce36b439f9aa7b5739c9007146162c  RULES.txt",
+  ""
+ ],
+ "frozen_at": "Tue Dec 22 10:50:38 UTC 2026"
+}

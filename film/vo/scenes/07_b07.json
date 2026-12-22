@@ -1,7 +1,7 @@
 {
  "id": "b07",
  "note": "倒带，她自己写；考猫名",
- "len": 37.6,
+ "len": 38.1,
  "lines": [
   {
    "id": "b07a",
@@ -13,7 +13,7 @@
    "id": "b07b",
    "at": 8.4,
    "say": "[firm, slow, word by word] 我自己写。",
-   "gain": 2
+   "gain": 3
   },
   {
    "id": "b07c",
@@ -39,7 +39,7 @@
   },
   {
    "id": "b07g",
-   "at": 31.0,
+   "at": 31.35,
    "say": "[soft, gentle] 麻薯。",
    "takes": 5
   },
