@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大肥鱼配音试听</title>
+<meta name="claude:search" content="宣传片《看我干嘛》的配音试听页。每句台词列出录下来的几遍，点一下就放那一遍，点星标选中，底下的按钮把选择复制成一行字。白底蓝色的清单。也叫配音挑选、录音对比。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1624);--ink:light-dark(#10233f,#e8f1fb);--dim:light-dark(#5d708a,#93a8c2);--line:light-dark(#dbe5f0,#22344d);--blue:light-dark(#1f7fe5,#5fb0ff);--soft:light-dark(#eaf4ff,#15293f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
+header,main{max-width:980px;margin:auto;padding:0 16px}header{padding-top:28px}h1{font-size:34px;line-height:1.1;margin:0 0 6px}p{margin:0;color:var(--dim)}
+section{border-top:1px solid var(--line);padding:16px 0}h2{font-size:22px;margin:0 0 8px}h2 small{font-size:14px;color:var(--dim);font-weight:400;margin-left:8px}
+.way{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.way span{flex:1 1 240px;color:var(--dim);font-size:15px}
+.take{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.take button{font:inherit;color:inherit;background:none;border:0;min-height:44px;padding:0 12px;cursor:pointer}
+.take button+button{border-left:1px solid var(--line);color:var(--dim)}.take.on{background:var(--soft);border-color:var(--blue)}.take.pick button+button{color:var(--blue)}.take.bad{border-style:dashed;color:var(--dim)}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+footer{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;justify-content:center}
+#copy{font:inherit;background:var(--blue);color:light-dark(#fff,#0c1624);border:0;border-radius:10px;min-height:44px;padding:0 18px;cursor:pointer}
+</style></head><body>
+<header><h1>大肥鱼配音试听</h1><p id="n">正在读清单……</p></header>
+<main id="list"></main>
+<footer><span id="have">还没选</span><button id="copy">复制我的选择</button></footer>
+<script>{
+const $=q=>document.querySelector(q),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},au=new Audio(),pick={};let stop=0,on=null
+const KEY='kanwoganma-pick';try{Object.assign(pick,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+const NAME={zh:'中文提示',en:'英文提示',no:'不写提示',scene:'整场连着说',hot:'放开',cool:'收着',brk:'停顿标签',nl:'换行',tag:'标音',plain:'不标音'}
+const count=()=>{const k=Object.keys(pick);$('#have').textContent=k.length?'已选 '+k.length+' 句':'还没选'}
+const play=(r,box)=>{clearTimeout(stop);on?.classList.remove('on');on=box;box.classList.add('on');const go=()=>{au.currentTime=r.at;au.play().catch(()=>{});stop=setTimeout(()=>{au.pause();box.classList.remove('on')},r.sec*1000+120)}
+ if(au.dataset.src!==r.part){au.dataset.src=r.part;au.src=r.part;au.addEventListener('loadedmetadata',go,{once:true});au.load()}else go()}
+fetch('takes.json').then(r=>r.json()).then(R=>{const G={};R.forEach(r=>{const p=r.key.split('.'),k=p.pop(),id=p.shift(),w=p.join('.');((G[id]||={})[w]||=[]).push({...r,k,id})})
+ $('#n').textContent=Object.keys(G).length+' 句，'+R.length+' 遍。点数字听，点星标选；虚线框是机器觉得有毛病的。'
+ for(const id in G){const s=el('section'),first=Object.values(G[id])[0][0],words=first.text.replace(/\[[^\]]*\]|<\|[^|]*\|>/g,'');const h=el('h2','',words);h.append(el('small','',id));s.append(h)
+  for(const w in G[id]){const d=el('div','way'),t=G[id][w];d.append(el('span','',w.split('.').map(x=>NAME[x]||x).join('，')+'　'+(t[0].text.match(/\[[^\]]*\]/g)||[]).join(' ')))
+   for(const r of t){const b=el('div','take'+(r.bad.length?' bad':'')+(pick[id]===r.key?' pick':'')),x=el('button','','第 '+r.k+' 遍　'+r.sec.toFixed(1)+' 秒'),y=el('button','',pick[id]===r.key?'★':'☆');x.title=r.bad.join('、');y.setAttribute('aria-label','选这一遍')
+    x.onclick=()=>play(r,b);y.onclick=()=>{const was=pick[id]===r.key;s.querySelectorAll('.pick').forEach(e=>{e.classList.remove('pick');e.lastChild.textContent='☆'});if(was)delete pick[id];else{pick[id]=r.key;b.classList.add('pick');y.textContent='★'}try{localStorage.setItem(KEY,JSON.stringify(pick))}catch{}count()}
+    b.append(x,y);d.append(b)}s.append(d)}$('#list').append(s)}count()}).catch(()=>$('#n').textContent='清单没读出来，刷新试试。')
+$('#copy').onclick=()=>{const t=Object.values(pick).join(' ')||'还没选';navigator.clipboard.writeText(t).then(()=>$('#copy').textContent='复制好了',()=>$('#have').textContent=t)}
+}</script></body></html>
