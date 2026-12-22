@@ -1,22 +1,22 @@
 {
  "id": "b05",
  "note": "冒牌主人：她上当了，门没上当",
- "len": 13.1,
+ "len": 27.7,
  "lines": [
   {
    "id": "b05a",
-   "at": 3.3,
+   "at": 5.15,
    "say": "[instantly hooked, eager] 几碗？",
    "takes": 5
   },
   {
    "id": "b05b",
-   "at": 5.7,
+   "at": 9.35,
    "say": "[boastful, trailing off guiltily] 门是我关的。"
   },
   {
    "id": "b05c",
-   "at": 10.8,
+   "at": 23.9,
    "say": "[possessive, guarding, curt] 你也不行。"
   }
  ]

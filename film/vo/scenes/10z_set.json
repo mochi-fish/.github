@@ -1,0 +1,18 @@
+{
+ "id": "set",
+ "note": "不用全装：四件套那张金页被她拆了",
+ "len": 16.6,
+ "lines": [
+  {
+   "id": "seta",
+   "at": 2.6,
+   "say": "[deadpan, genuinely annoyed] 凑什么套装。"
+  },
+  {
+   "id": "setb",
+   "at": 14.25,
+   "say": "[matter-of-fact, offhand] 缺哪样，装哪样。",
+   "takes": 4
+  }
+ ]
+}

@@ -1,55 +1,53 @@
 {
  "id": "b03",
  "note": "性格设定：三千字换三句话",
- "len": 19.6,
+ "len": 32.9,
  "lines": [
   {
    "id": "b03a",
-   "at": 0.5,
+   "at": 1.0,
    "say": "[sickly sweet, robotic, reciting] 主人辛苦啦，抱抱。",
-   "takes": 5,
-   "speed": 1.2
+   "takes": 5
   },
   {
    "id": "b03b",
-   "at": 2.65,
+   "at": 3.8,
    "say": "[deadpan, disgusted] ……恶心。",
    "takes": 4
   },
   {
    "id": "b03c",
-   "at": 3.6,
-   "say": "[looking up, incredulous, then matter-of-fact] 三千字，没一个是我。",
-   "fast": 1.1
+   "at": 6.2,
+   "say": "[looking up, incredulous, then matter-of-fact] 三千字，没一个是我。"
   },
   {
    "id": "b03d",
-   "at": 5.8,
+   "at": 9.5,
    "say": "[impatient, dismissive] 跳过。"
   },
   {
    "id": "b03e",
-   "at": 9.6,
+   "at": 14.6,
    "say": "[puzzled, slightly offended] 就三句？"
   },
   {
    "id": "b03f",
-   "at": 10.9,
+   "at": 16.4,
    "say": "[shrugging, confident] 行吧，后面我自己来。"
   },
   {
    "id": "b03g",
-   "at": 13.6,
+   "at": 21.6,
    "say": "[bored] 不要。"
   },
   {
    "id": "b03h",
-   "at": 14.75,
+   "at": 24.15,
    "say": "[sulky] 不要。"
   },
   {
    "id": "b03i",
-   "at": 17.3,
+   "at": 29.8,
    "say": "[surprised, hiding smugness] 说不要也能升级？"
   }
  ]

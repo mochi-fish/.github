@@ -24,9 +24,10 @@ def shapes(ch):
         out.append((t0 + (.82 - t0) * i / max(1, k), v, amp))
     if n: out.append((.72, 'n', .45))
     return out
-def heard(wav):
+def heard(wav, local=False):
     """听写成品音频，拿真实的逐字时间（按音频内容缓存）。配音接口自带的对齐不准，差得最多有一秒多"""
     import hashlib; k = hashlib.sha1(open(wav, 'rb').read()).hexdigest()[:16]; d = os.path.join(os.path.dirname(wav), '../../vo/stt'); os.makedirs(d, exist_ok=True); c = os.path.join(d, k + '.json')
+    if local and not os.path.exists(c): raise SystemExit('这句标了只许本机听，却没有对好字：' + wav)
     if not os.path.exists(c):
         for _ in range(3):
             r = subprocess.run(['curl', '-sS', '-m', '60', '-X', 'POST', 'https://api.us.elevenlabs.io/v1/speech-to-text', '--form-string', 'model_id=scribe_v2', '--form-string', 'language_code=zho', '--form-string', 'timestamps_granularity=character', '--form-string', 'tag_audio_events=false', '-F', 'file=@' + wav], capture_output=True, text=True)
@@ -39,10 +40,10 @@ def heard(wav):
         for q in (w.get('characters') or [w]):
             if re.match(r'[\u4e00-\u9fffA-Za-z0-9]', q['text']): out.append((q['text'], q['start'], q['end']))
     return out
-def real_words(wav, text, y):
+def real_words(wav, text, y, local=False):
     """台词的每个字 → 真实开口/收口时刻。字数对不上时按拼音对齐，中间的均分"""
     import difflib; from pypinyin import lazy_pinyin
-    cs = [c for c in text if re.match(r'[\u4e00-\u9fffA-Za-z0-9]', c)]; H = heard(wav)
+    cs = [c for c in text if re.match(r'[\u4e00-\u9fffA-Za-z0-9]', c)]; H = heard(wav, local)
     if not H or not cs: return None
     got = [None] * len(cs)
     if len(H) == len(cs): got = [(s, e) for _, s, e in H]
@@ -70,10 +71,20 @@ def real_words(wav, text, y):
     for i, c in enumerate(cs):
         n = st[i + 1] if i + 1 < len(cs) else None; e = max(got[i][1], st[i] + .06); e = min(e, n) if n else min(e, D); e = n if n and n - e < .09 else e; out.append((c, st[i], e))
     return out
-def build(spec):
-    L = json.load(open(spec)); out = {'lines': {}, 'order': []}; meter = pl.Meter(SR); root = os.path.dirname(os.path.abspath(spec)); film = os.path.join(root, '..') if os.path.basename(root) == 'vo' else '.'
+def align(todo):
+    """不外传的录音：在本机把字对好，写成和听写一样的缓存"""
+    import hashlib, tempfile; J = []
+    for wav, text in todo:
+        c = os.path.join(os.path.dirname(wav), '../../vo/stt', hashlib.sha1(open(wav, 'rb').read()).hexdigest()[:16] + '.json'); os.makedirs(os.path.dirname(c), exist_ok=True)
+        if not os.path.exists(c): J.append({'key': c, 'wav': os.path.abspath(wav), 'text': text})
+    if not J: return
+    T = os.path.dirname(os.path.abspath(__file__)); d = tempfile.mkdtemp(); json.dump(J, open(d + '/l.json', 'w'), ensure_ascii=False); r = subprocess.run([os.path.join(T, '../../ear/v/bin/python'), os.path.join(T, 'align.py'), d + '/l.json', d + '/r.json'], capture_output=True, text=True, env=dict(os.environ, OMP_NUM_THREADS='1'))
+    if r.returncode: raise SystemExit('本机对字失败：' + r.stderr[-600:])
+    for k, v in json.load(open(d + '/r.json')).items(): json.dump({'text': v['text'], 'words': [{'text': c, 'start': a, 'end': b} for c, a, b in v['words']]}, open(k, 'w'), ensure_ascii=False)
+def build(spec, words=True):
+    want = words; L = json.load(open(spec)); out = {'lines': {}, 'order': []}; meter = pl.Meter(SR); root = os.path.dirname(os.path.abspath(spec)); film = os.path.join(root, '..') if os.path.basename(root) == 'vo' else '.'
     for l in L:
-        f = l['file'] if os.path.isabs(l['file']) else os.path.join(film, l['file']); y = load(f + '.mp3'); al = json.load(open(f + '.align.json'))['alignment']; sp = l.get('speed', 1); fa = l.get('fast', 1)
+        f = l['file'] if os.path.isabs(l['file']) else os.path.join(film, l['file']); y = load(f + ('.mp3' if os.path.exists(f + '.mp3') else '.wav')); al = json.load(open(f + '.align.json'))['alignment']; sp = l.get('speed', 1); fa = l.get('fast', 1)
         cs = [(c, a, b) for c, a, b in zip(al['characters'], al['character_start_times_seconds'], al['character_end_times_seconds'])]; txt = ''.join(c for c, _, _ in cs); keep = [True] * len(cs)
         for m in re.finditer(r'\[[^\]]*\]', txt):
             for i in range(*m.span()): keep[i] = False
@@ -87,7 +98,11 @@ def build(spec):
         sp *= fa
         lu = meter.integrated_loudness(np.pad(y, (0, max(0, SR // 2 - len(y) + 1)))) if len(y) > SR * .45 else -20; g = 10 ** ((l.get('lufs', -18) - (lu if np.isfinite(lu) else -20)) / 20); y = y * min(g, .94 / (np.abs(y).max() + 1e-6)); fi = int(.008 * SR); y[:fi] *= np.linspace(0, 1, fi); fo = int(.04 * SR); y[-fo:] *= np.linspace(1, 0, fo)
         os.makedirs(os.path.join(film, 'audio/vo'), exist_ok=True); sf.write(os.path.join(film, f"audio/vo/{l['id']}.wav"), y, SR, subtype='PCM_24')
-        words, vis = [], []; wav = os.path.join(film, f"audio/vo/{l['id']}.wav"); R = real_words(wav, l['text'], y) or [(c, (s - a) / sp, (e - a) / sp) for c, s, e in cs if re.match(r'[\u4e00-\u9fffA-Za-z0-9]', c)]
+        l['_'] = (y, cs, a, sp)
+    if want: align([(os.path.join(film, f"audio/vo/{l['id']}.wav"), l['text']) for l in L if l.get('ears') == 'local'])
+    for l in L:
+        y, cs, a, sp = l.pop('_')
+        words, vis = [], []; wav = os.path.join(film, f"audio/vo/{l['id']}.wav"); R = (real_words(wav, l['text'], y, l.get('ears') == 'local') if want else None) or [(c, (s - a) / sp, (e - a) / sp) for c, s, e in cs if re.match(r'[\u4e00-\u9fffA-Za-z0-9]', c)]
         if 'first' in l: R[0] = (R[0][0], l['first'], R[0][2])  # 开口先笑再说字的句子，听写只认得字，嘴得从笑声那会儿就动
         for i, (c, s, e) in enumerate(R):
             words.append({'c': c, 'start': round(max(0, s), 3), 'end': round(max(0, e), 3)})

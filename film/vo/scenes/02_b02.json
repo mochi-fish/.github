@@ -1,39 +1,37 @@
 {
  "id": "b02",
  "note": "立绘登场：主人要拍宣传片，她捂体重",
- "len": 10.4,
+ "len": 14.9,
  "lines": [
   {
    "id": "b02a",
-   "at": 2.7,
+   "at": 3.6,
    "say": "[squinting, irritated] 哪来的风。"
   },
   {
    "id": "b02b",
-   "at": 4.0,
+   "at": 6.0,
    "say": "[laughing, annoyed, clear] 哈、别戳——",
    "takes": 4,
-   "fast": 1.187,
    "take": 3,
    "first": 0.04
   },
   {
    "id": "b02c",
-   "at": 5.9,
+   "at": 9.3,
    "say": "[panicked yell, lunging] 不许看！",
    "takes": 5
   },
   {
    "id": "b02d",
-   "at": 7.4,
+   "at": 10.9,
    "say": "[embarrassed, defensive, clear] ……那是水。",
    "take": 3,
-   "fast": 1.12,
    "takes": 4
   },
   {
    "id": "b02e",
-   "at": 8.8,
+   "at": 13.1,
    "say": "[flat, holding a grudge] 名字写错了。"
   }
  ]

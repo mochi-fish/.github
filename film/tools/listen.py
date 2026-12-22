@@ -2,7 +2,7 @@
 用法：ear/v/bin/python film/tools/listen.py 文件夹 结果.json [--words 只听字和时刻] [--part 0/2 只做这一份，结果写到 结果.json.0]
 每条记：听成什么字、每个字几秒（SenseVoice）；九种情绪各占多少（emotion2vec）；音高、起伏、尾音往上还是往下、用了多大劲、气声多不多（Praat）；和整批平均嗓音像不像（CAM++）。
 模型放在 ear/：sv.onnx、sv_tokens.txt、e2v/、3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx。"""
-import sys, os, json, glob, warnings, logging; warnings.filterwarnings('ignore'); logging.disable(logging.CRITICAL)
+import sys, os, json, glob, warnings, logging; os.environ.setdefault('OMP_NUM_THREADS', '1'); warnings.filterwarnings('ignore'); logging.disable(logging.CRITICAL)
 import numpy as np, soundfile as sf, scipy.signal as ss, parselmouth, sherpa_onnx
 E = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../ear'); D, OUT = sys.argv[1:3]; WORDS = '--words' in sys.argv; R = json.load(open(OUT)) if os.path.exists(OUT) else {}
 todo = [f for f in sorted(glob.glob(D + '/*.wav')) if os.path.basename(f)[:-4] not in R]
@@ -10,7 +10,7 @@ if '--part' in sys.argv: q, n = map(int, sys.argv[sys.argv.index('--part') + 1].
 if todo:
     sv = sherpa_onnx.OfflineRecognizer.from_sense_voice(model=E + '/sv.onnx', tokens=E + '/sv_tokens.txt', num_threads=1, use_itn=False, language='zh')
 if todo and not WORDS:
-    from funasr import AutoModel; import torch; torch.set_num_threads(1); emo = AutoModel(model=E + '/e2v', disable_update=True, device='cpu', disable_pbar=True, log_level='ERROR')
+    from funasr import AutoModel; import torch; torch.set_num_threads(1); emo = AutoModel(model=E + '/e2v', disable_update=True, device='cpu', disable_pbar=True, log_level='ERROR', ncpu=1); torch.set_num_threads(1)
     spk = sherpa_onnx.SpeakerEmbeddingExtractor(sherpa_onnx.SpeakerEmbeddingExtractorConfig(model=E + '/3dspeaker_speech_campplus_sv_zh-cn_16k-common.onnx', num_threads=1))
 def praat(y, sr):
     s = parselmouth.Sound(y.astype(float), sr); p = s.to_pitch_ac(time_step=.01, pitch_floor=110, pitch_ceiling=900); f = p.selected_array['frequency']; q = f[f > 0]
@@ -25,5 +25,5 @@ for n, f in enumerate(todo, 1):
     if WORDS: R[K] = base; continue
     r = emo.generate(x, granularity='utterance', extract_embedding=False)[0]; t = spk.create_stream(); t.accept_waveform(16000, np.tile(x, max(1, int(np.ceil(24000 / max(1, len(x))))))); t.input_finished()
     R[K] = dict(**base, emo={l.split('/')[-1]: round(float(v), 3) for l, v in zip(r['labels'], r['scores'])}, spk=[round(float(v), 4) for v in spk.compute(t)], **praat(y, sr))
-    if n % 40 == 0: json.dump(R, open(OUT, 'w'), ensure_ascii=False); print(n, '/', len(todo), flush=True)
+    if n % 20 == 0: json.dump(R, open(OUT, 'w'), ensure_ascii=False); print(n, '/', len(todo), flush=True)
 json.dump(R, open(OUT, 'w'), ensure_ascii=False); print('听了', len(todo), '条，一共', len(R), '条')

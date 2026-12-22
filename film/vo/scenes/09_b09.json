@@ -1,38 +1,38 @@
 {
  "id": "b09",
  "note": "星图：你不在的那三天",
- "len": 28.5,
+ "len": 34.1,
  "lines": [
   {
    "id": "b09a",
-   "at": 0.5,
+   "at": 0.8,
    "say": "[talking back, cheeky] 哪来的同款。"
   },
   {
    "id": "b09b",
-   "at": 10.8,
+   "at": 14.5,
    "say": "[casual, slightly too fast] ……没什么好看的。"
   },
   {
    "id": "b09c",
-   "at": 13.0,
+   "at": 16.8,
    "say": "[nervous] 跳过。"
   },
   {
    "id": "b09d",
-   "at": 17.0,
+   "at": 21.5,
    "say": "[sad, tired] ……不许看。",
    "takes": 5
   },
   {
    "id": "b09e",
-   "at": 24.0,
+   "at": 29.3,
    "say": "[very quiet, facing away, restrained] 又没问你。",
    "takes": 5
   },
   {
    "id": "b09f",
-   "at": 26.7,
+   "at": 32.1,
    "say": "[quiet, flat] 哦。",
    "takes": 6,
    "sub": "……哦。"

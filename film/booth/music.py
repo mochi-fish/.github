@@ -32,6 +32,13 @@ P.update({
 'battle':[C('[Climax from the first beat, maximum intensity]\n{brass stabs, galloping strings, electric guitar, choir}\n{everything stops dead}',10,['anime final attack cut-in music','brass stabs','galloping string ostinato','distorted electric guitar power chords','fast double time drums','wordless choir','triumphant','150 BPM'],['calm','breakdown'])],
 'guitar':[C('[Late evening, one guitar in a small room]\n{unhurried fingerpicking, never quite resolves}',14,['solo fingerpicked nylon guitar','close warm microphone','soft finger noise','cozy','tender','sparse','76 BPM'],['drums','synth','bass','strings','percussion'])],
 })
+# 第二版：片子放慢、多了实测纸和「不用全装」，补几段长一点的
+P.update({
+'count':[C('[Light steady groove, already playing from the first instant]\n{marimba ostinato in even eighth notes, pizzicato bass on one and three}\n{glockenspiel answers every second bar}\n{same energy all the way to the end}',26,['quiz show thinking music','marimba ostinato','pizzicato strings','light shaker','soft upright bass','glockenspiel','dry close recording','curious, tidy, a little smug','continuous','steady 112 BPM'],['epic','big drums','cymbal crash','synth','sad','silence','long pauses','slow build'])],
+'tiptoe':[C('[Tiptoe comedy underscore, starts instantly, steady all the way]\n{pizzicato strings and bass clarinet walk on tiptoe}\n{finger snaps on two and four, short cheeky xylophone answers}\n{plenty of air between the notes}',36,['playful pizzicato strings','bass clarinet','finger snaps','upright bass','xylophone','brushed snare','dry close recording','mischievous, sulky, light on its feet','steady 112 BPM'],['epic','synth','sub bass','big drums','cymbal crash'])],
+'mirror':[C('[Hall of mirrors, starts instantly]\n{three music boxes play the same little phrase slightly apart, like echoes that do not recognise each other}\n{glass harmonica shimmer underneath}\n{ends hanging}',14,['celesta','music box','glass harmonica','eerie but cute','slow waltz','sparse','wide stereo','90 BPM'],['drums','bass','horror','brass'],'medium')],
+'evening':[C('[Late evening, one nylon guitar in a small room, starts instantly]\n{unhurried fingerpicking, warm, simple, even}\n{keeps rolling gently, never quite resolves}',34,['solo fingerpicked nylon guitar','close warm microphone','soft finger noise','cozy','tender','sparse','steady 76 BPM'],['drums','synth','bass','strings','percussion'])],
+})
 def run(name,seed):
     f=f'music/raw/{name}_{seed}.mp3'
     if os.path.exists(f): return f'{f} 已有'

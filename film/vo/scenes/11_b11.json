@@ -1,16 +1,16 @@
 {
  "id": "b11",
  "note": "安装卡",
- "len": 6.0,
+ "len": 12.0,
  "lines": [
   {
    "id": "b11a",
-   "at": 1.2,
+   "at": 1.6,
    "say": "[not looking, offhand] 先装一个就行。"
   },
   {
    "id": "b11b",
-   "at": 3.2,
+   "at": 8.6,
    "say": "[impatient, bossy, short final word] 愣着干嘛，抄。"
   }
  ]

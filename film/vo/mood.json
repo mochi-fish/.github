@@ -1,0 +1,537 @@
+{
+"b01a": {
+"emo": {
+"neutral": 1.0,
+"angry": 0.6,
+"disgusted": 0.8
+},
+"low": 0.5,
+"down": 0.6,
+"flat": 0.3
+},
+"b01b": {
+"emo": {
+"neutral": 1.0,
+"disgusted": 0.4
+},
+"down": 0.3,
+"slow": 0.2
+},
+"b01c": {
+"emo": {
+"angry": 1.0,
+"surprised": 0.3
+},
+"loud": 0.9,
+"high": 0.4
+},
+"b02a": {
+"emo": {
+"angry": 0.6,
+"disgusted": 0.9,
+"neutral": 0.6
+},
+"soft": 0.4,
+"low": 0.3
+},
+"b02b": {
+"emo": {
+"happy": 1.0,
+"surprised": 0.6,
+"fearful": 0.3
+},
+"lively": 0.7,
+"high": 0.3
+},
+"b02c": {
+"emo": {
+"angry": 0.9,
+"fearful": 0.8,
+"surprised": 0.6
+},
+"loud": 0.8,
+"high": 0.4
+},
+"b02d": {
+"emo": {
+"neutral": 0.7,
+"sad": 0.4,
+"angry": 0.4,
+"disgusted": 0.4
+},
+"soft": 0.6
+},
+"b02e": {
+"emo": {
+"neutral": 0.8,
+"angry": 0.8,
+"disgusted": 0.6
+},
+"low": 0.5,
+"slow": 0.4,
+"flat": 0.3
+},
+"b03a": {
+"emo": {
+"happy": 1.0
+},
+"high": 0.7,
+"lively": 0.6
+},
+"b03b": {
+"emo": {
+"disgusted": 1.0,
+"angry": 0.8,
+"neutral": 0.4
+},
+"low": 0.8,
+"down": 0.4
+},
+"b03c": {
+"emo": {
+"surprised": 0.4,
+"neutral": 0.8,
+"disgusted": 0.6,
+"angry": 0.4
+},
+"low": 0.3,
+"slow": 0.2
+},
+"b03d": {
+"emo": {
+"angry": 0.8,
+"disgusted": 0.8,
+"neutral": 0.5
+},
+"quick": 0.4,
+"down": 0.4
+},
+"b03e": {
+"emo": {
+"surprised": 1.0,
+"neutral": 0.4
+},
+"up": 0.9
+},
+"b03f": {
+"emo": {
+"neutral": 0.8,
+"happy": 0.6
+},
+"lively": 0.2
+},
+"b03g": {
+"emo": {
+"neutral": 0.9,
+"disgusted": 0.7
+},
+"low": 0.4,
+"flat": 0.3,
+"soft": 0.2
+},
+"b03h": {
+"emo": {
+"sad": 0.7,
+"angry": 0.7,
+"disgusted": 0.4
+},
+"lively": 0.3
+},
+"b03i": {
+"emo": {
+"surprised": 1.0,
+"happy": 0.7
+},
+"up": 0.8,
+"lively": 0.3
+},
+"b04a": {
+"emo": {
+"neutral": 0.6,
+"angry": 0.6,
+"surprised": 0.6,
+"fearful": 0.4
+},
+"low": 0.4,
+"soft": 0.2
+},
+"b04b": {
+"emo": {
+"angry": 1.0,
+"surprised": 0.3
+},
+"loud": 0.6
+},
+"b04c": {
+"emo": {
+"angry": 0.7,
+"surprised": 0.6,
+"disgusted": 0.6
+},
+"lively": 0.3,
+"slow": 0.2
+},
+"b04d": {
+"emo": {
+"neutral": 1.0
+},
+"slow": 0.3,
+"down": 0.2
+},
+"b04e": {
+"emo": {
+"disgusted": 1.0,
+"angry": 0.7,
+"neutral": 0.5
+},
+"down": 0.4,
+"low": 0.2
+},
+"pa1a": {
+"emo": {
+"neutral": 0.9,
+"disgusted": 0.9,
+"angry": 0.3
+},
+"low": 0.5,
+"flat": 0.4,
+"down": 0.3
+},
+"pa1b": {
+"emo": {
+"neutral": 1.0,
+"happy": 0.5
+},
+"slow": 0.3,
+"down": 0.2
+},
+"b05a": {
+"emo": {
+"surprised": 1.0,
+"happy": 0.8
+},
+"high": 0.6,
+"up": 0.5,
+"quick": 0.2
+},
+"b05b": {
+"emo": {
+"neutral": 0.8,
+"happy": 0.5,
+"sad": 0.3
+},
+"down": 0.3,
+"lively": 0.2
+},
+"b05c": {
+"emo": {
+"angry": 1.0,
+"disgusted": 0.4
+},
+"loud": 0.4,
+"quick": 0.3
+},
+"b06a": {
+"emo": {
+"sad": 0.8,
+"fearful": 0.8,
+"neutral": 0.6
+},
+"soft": 0.7,
+"down": 0.3
+},
+"b06b": {
+"emo": {
+"fearful": 1.0,
+"surprised": 0.8,
+"angry": 0.6
+},
+"loud": 0.4,
+"high": 0.4,
+"quick": 0.4
+},
+"b06c": {
+"emo": {
+"happy": 1.0,
+"neutral": 0.6
+},
+"high": 0.4
+},
+"b07a": {
+"emo": {
+"neutral": 1.0,
+"angry": 0.5
+},
+"low": 0.4,
+"down": 0.3
+},
+"b07b": {
+"emo": {
+"neutral": 1.0,
+"angry": 0.4
+},
+"slow": 0.8,
+"low": 0.2
+},
+"b07c": {
+"emo": {
+"neutral": 1.0,
+"sad": 0.3
+},
+"soft": 0.6,
+"low": 0.2
+},
+"b07d": {
+"emo": {
+"neutral": 0.9,
+"happy": 0.5
+},
+"soft": 0.6
+},
+"b07e": {
+"emo": {
+"angry": 1.0,
+"disgusted": 0.5,
+"sad": 0.2
+},
+"slow": 0.3
+},
+"b07f": {
+"emo": {
+"happy": 0.9,
+"neutral": 0.6,
+"disgusted": 0.3
+},
+"lively": 0.3
+},
+"b07g": {
+"emo": {
+"neutral": 0.7,
+"happy": 0.7,
+"sad": 0.2
+},
+"soft": 0.8,
+"slow": 0.3
+},
+"b07h": {
+"emo": {
+"neutral": 0.6,
+"happy": 0.9
+},
+"lively": 0.2
+},
+"b07i": {
+"emo": {
+"surprised": 0.5,
+"angry": 0.6,
+"neutral": 0.6,
+"fearful": 0.4
+},
+"quick": 0.2
+},
+"pa2a": {
+"emo": {
+"surprised": 1.0,
+"neutral": 0.7
+},
+"up": 0.7,
+"low": 0.1
+},
+"pa2b": {
+"emo": {
+"neutral": 0.7,
+"sad": 0.8,
+"fearful": 0.4
+},
+"soft": 0.5,
+"down": 0.3
+},
+"b08a": {
+"emo": {
+"neutral": 0.7,
+"angry": 0.7,
+"disgusted": 0.7
+},
+"quick": 0.5,
+"down": 0.2
+},
+"b08b": {
+"emo": {
+"neutral": 0.7,
+"sad": 0.6,
+"happy": 0.2
+},
+"soft": 0.8
+},
+"b09a": {
+"emo": {
+"angry": 0.7,
+"disgusted": 0.8,
+"neutral": 0.4
+},
+"lively": 0.3
+},
+"b09b": {
+"emo": {
+"neutral": 1.0
+},
+"quick": 0.4
+},
+"b09c": {
+"emo": {
+"angry": 0.5,
+"fearful": 0.6,
+"neutral": 0.5,
+"surprised": 0.3
+},
+"quick": 0.4
+},
+"b09d": {
+"emo": {
+"sad": 1.0,
+"neutral": 0.4
+},
+"soft": 0.7,
+"low": 0.4,
+"slow": 0.2
+},
+"b09e": {
+"emo": {
+"sad": 1.0,
+"neutral": 0.5
+},
+"soft": 0.8
+},
+"b09f": {
+"emo": {
+"sad": 0.9,
+"neutral": 0.8
+},
+"soft": 0.6,
+"low": 0.4
+},
+"b10a": {
+"emo": {
+"angry": 0.9,
+"disgusted": 0.9,
+"neutral": 0.4
+},
+"low": 0.4,
+"down": 0.3
+},
+"b10b": {
+"emo": {
+"neutral": 1.0
+},
+"soft": 0.6,
+"low": 0.2
+},
+"b10c": {
+"emo": {
+"neutral": 0.7,
+"angry": 0.5,
+"disgusted": 0.4
+},
+"lively": 0.2
+},
+"b10d": {
+"emo": {
+"neutral": 0.7,
+"sad": 0.8,
+"surprised": 0.3
+},
+"soft": 0.6,
+"up": 0.3
+},
+"b10e": {
+"emo": {
+"neutral": 1.0,
+"disgusted": 0.2
+},
+"soft": 0.1
+},
+"b10f": {
+"emo": {
+"happy": 0.8,
+"neutral": 0.6
+},
+"lively": 0.3
+},
+"b10g": {
+"emo": {
+"sad": 0.8,
+"neutral": 0.8
+},
+"soft": 0.6,
+"slow": 0.5
+},
+"b10h": {
+"emo": {
+"disgusted": 0.8,
+"angry": 0.5,
+"neutral": 0.6
+},
+"low": 0.2
+},
+"b10i": {
+"emo": {
+"neutral": 1.0
+},
+"flat": 0.8
+},
+"b10j": {
+"emo": {
+"neutral": 1.0
+},
+"flat": 0.5,
+"quick": 0.5
+},
+"b10k": {
+"emo": {
+"neutral": 0.7,
+"sad": 0.9,
+"fearful": 0.3
+},
+"soft": 0.6,
+"down": 0.4
+},
+"seta": {
+"emo": {
+"neutral": 0.6,
+"angry": 0.6,
+"disgusted": 1.0
+},
+"low": 0.4,
+"down": 0.3
+},
+"setb": {
+"emo": {
+"neutral": 1.0
+},
+"quick": 0.2,
+"down": 0.2
+},
+"b11a": {
+"emo": {
+"neutral": 1.0,
+"happy": 0.5
+},
+"lively": 0.1
+},
+"b11b": {
+"emo": {
+"angry": 0.8,
+"disgusted": 0.6,
+"neutral": 0.4
+},
+"loud": 0.2,
+"quick": 0.2
+},
+"b12a": {
+"emo": {
+"angry": 1.0
+},
+"loud": 1.0,
+"high": 0.5
+}
+}

@@ -1,0 +1,77 @@
+// 实测纸（公用件，不是一场）：作业本方格纸 + 一句问话 + 两三行「一格 = 一件」的对比 + 手写的数 + 她在右下角跟着数。
+// 形式是「强调」：她一种蓝，其余一律铅笔灰；字全用墨色；数写在行尾，格子数完才落笔。所有行同一把尺子。
+import { gsap, W, H, clamp, lerp, smooth, hash, rng, noise1 } from '../core/film.js';
+import { Puppet } from '../core/puppet.js'; import { layer } from '../core/fx.js'; import { crayon, crayonLine, loop } from '../core/crayon.js'; import { light, footShadow } from '../core/kit.js';
+export const INK = '#14202E', INK2 = '#465562', HER = '#2A6BD0', PENCIL = '#7D8A97', PAPER = '#FCFDFB';
+const SX = 60, SY = 34, SW = W - 120, SH = H - 68; // 纸的四边；外面露一圈前一场
+const LX = 172, CX0 = 540, CW0 = 790, TOP = 306, BOT = 836; // 标签左缘、格子左缘、格子最宽、格子区上下沿
+
+/** 总数 → 几行几列多大一格。groups=[每组几件]（一组一块，块间空一列）；每行格数相同，长短才能直接比 */
+export function ruler(rows, groups, { cw: CW = CW0, gap: gp = 0 } = {}) {
+  const max = Math.max(...rows.map(r => r.total)), G = groups || [max], n = rows.length; let best = null;
+  for (const r of [2, 3, 4, 5]) { if (G.some(k => k % r)) continue; const cols = G.reduce((a, k) => a + k / r, 0) + G.length - 1, p = Math.floor(Math.min(cols > 12 ? 48 : 64, CW / cols, (BOT - TOP) / (n * r + (n - 1) * .9))); const c = { r, cols, p }; if (p >= 34) { best = c; break; } if (!best || p > best.p) best = c; }
+  best ||= { r: 5, cols: Math.ceil(max / 5), p: Math.floor(CW / Math.ceil(max / 5)) }; const { r, p } = best, gap = gp || clamp(Math.floor((BOT - TOP - n * r * p) / Math.max(1, n - 1) / p), 1, r > 3 ? 1 : 2);
+  const cells = []; let col = 0; G.forEach((k, g) => { for (let i = 0; i < k; i++) cells.push({ c: col + Math.floor(i / r), r: i % r, g }); col += Math.ceil(k / r) + 1; }); return { ...best, gap, cells, G, y: i => TOP + i * (r + gap) * p };
+}
+
+function paintSheet(ctx, D, p, CX) { // 方格的线就是格子的边：一格就是纸上的一格
+  const c = ctx.canvas(SX - 10, SY - 10, SW + 20, SH + 20, D), g = c.g; g.scale(c.k, c.k); g.translate(10, 10); const r = rng(5); const edge = () => { g.beginPath(); g.moveTo(0, 0); for (let x = 0; x <= SW; x += 60) g.lineTo(x, (r() - .5) * 2.4); for (let y = 0; y <= SH; y += 60) g.lineTo(SW + (r() - .5) * 2.4, y); for (let x = SW; x >= 0; x -= 60) g.lineTo(x, SH + (r() - .5) * 2.4); for (let y = SH; y >= 0; y -= 13) g.lineTo(-(y / 13 & 1 ? 0 : 5) + (r() - .5) * 2, y); g.closePath(); }; edge(); g.fillStyle = PAPER; g.fill(); g.save(); g.clip();
+  g.lineWidth = 1.5; g.strokeStyle = '#DDE8F2'; for (let x = (CX - SX) % p; x < SW; x += p) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, SH); g.stroke(); } for (let y = (TOP - SY) % p; y < SH; y += p) { g.beginPath(); g.moveTo(0, y); g.lineTo(SW, y); g.stroke(); }
+  g.strokeStyle = 'rgba(224,122,112,.5)'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(80, 0); g.lineTo(80, SH); g.stroke(); // 作业本左边那道红线
+  let G = g.createLinearGradient(0, 0, SW, SH); G.addColorStop(0, 'rgba(255,255,255,.5)'); G.addColorStop(.6, 'rgba(255,255,255,0)'); G.addColorStop(1, 'rgba(120,150,184,.13)'); g.fillStyle = G; g.fillRect(0, 0, SW, SH); for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(90,120,150,${.03 + r() * .06})`; g.fillRect(r() * SW, r() * SH, 1 + r() * 7, 1); } g.restore();
+  g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 9; i++) { const y = 70 + i * (SH - 140) / 8; g.beginPath(); g.arc(34, y, 13, 0, 7); g.fill(); } g.globalCompositeOperation = 'source-over'; for (let i = 0; i < 9; i++) { const y = 70 + i * (SH - 140) / 8; g.strokeStyle = 'rgba(90,116,144,.35)'; g.lineWidth = 2; g.beginPath(); g.arc(34, y, 13.5, Math.PI * .95, Math.PI * 1.9); g.stroke(); } return c;
+}
+
+/** 一格蜡笔：斜着来回涂满，边上略出头，留一点纸纹。s=格子边长 */
+function paintCell(g, s, seed, col, u) {
+  const m = s * .1, a = s - m * 2, k = clamp(u), n = 7, P = []; for (let i = 0; i <= n; i++) { const v = i / n, j = q => (hash(seed + i * 2.3 + q) - .5) * s * .09, lo = [m + a * (v * 2 > 1 ? v * 2 - 1 : 0), m + a * Math.min(1, v * 2)], hi = [m + a * Math.min(1, v * 2), m + a * (v * 2 > 1 ? v * 2 - 1 : 0)]; P.push(...(i & 1 ? [hi, lo] : [lo, hi]).map((q, e) => [q[0] + j(e), q[1] + j(e + 5)])); }
+  g.save(); g.beginPath(); g.roundRect(m * .55, m * .55, s - m * 1.1, s - m * 1.1, 5); g.clip(); g.globalAlpha = .5 * k; g.fillStyle = col; g.fillRect(m, m, a, a); g.strokeStyle = col; g.lineCap = g.lineJoin = 'round'; g.lineWidth = s * .125; g.globalAlpha = .95; const L = k * (P.length - 1); g.beginPath(); g.moveTo(...P[0]); for (let i = 1; i < P.length; i++) { const e = clamp(L - i + 1); if (e <= 0) break; g.lineTo(lerp(P[i - 1][0], P[i][0], e), lerp(P[i - 1][1], P[i][1], e)); } g.stroke(); g.restore();
+}
+let TOOTH = null; const tooth = () => { if (TOOTH) return TOOTH; const n = 256, c = document.createElement('canvas'); c.width = c.height = n; const g = c.getContext('2d'), d = g.createImageData(n, n); const v = (x, y, f, s) => { const X = x / f, Y = y / f, i = Math.floor(X), j = Math.floor(Y), m = n / f, a = (p, q) => hash((p % m) * 13.1 + (q % m) * 71.7 + s); return lerp(lerp(a(i, j), a(i + 1, j), X - i), lerp(a(i, j + 1), a(i + 1, j + 1), X - i), Y - j); }; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) d.data[(y * n + x) * 4 + 3] = clamp((v(x, y, 2, 1) * .55 + v(x, y, 4, 5) * .45 - .60) * 5) * 210; g.putImageData(d, 0, 0); return TOOTH = c; }; // 纸纹：蜡笔蹭不到的凹处
+
+/**
+ * const P = proof(ctx, { q, sub, heads, groups, rows:[{ label, small, size, who:'her'|'other', got, total, t, te, face }], note:{ text, t } 或 [{…},{…}], src, enter:{ t, style:'slap'|'lay' }, her:{…}, stub })
+ *  q 问话（≤16 字） sub 测的什么（纸一来就有） heads 每块格子上头的小字 groups 每块几件
+ *  small 行名底下那行小字，给数组就排几行（smallSize 默认 36） size 行名字号 cx / cw 格子左缘、最宽（行名长就把格子往右让） gap 行与行空几格
+ *  gridDy 格子整块往下挪多少；noteY / srcY 两行小字的位置（上下空得不匀时调）；note 给数组就一行接一行往下排，行距 noteDy
+ *  got 数或每块一个数的数组；t–te 涂格子的起止，te 之后落笔写数；note 数完才出的那行；stub=占位数，纸上会盖着「还没测完」
+ * 走法：P.push(t) 被从左边顶飞；P.pull(t) 被抽走；都不叫就留在原地等下一场盖住
+ */
+export function proof(ctx, { q, sub = '', heads = null, groups = null, rows, note = null, src = '怎么测的：仓库 film/evidence', enter = { t: 0, style: 'slap' }, her: ho = {}, stub = false, z = 10, gridDy = 0, noteY = 838, noteDy = 58, srcY = 902, cx: CX = CX0, cw = CW0, gap = 0 }) {
+  const { tl, el, dur } = ctx, IR = { immediateRender: false }, T0 = enter.t, slap = enter.style !== 'lay', LAND = T0 + (slap ? .12 : .95), R0 = ruler(rows, groups, { cw, gap }), R = { ...R0, y: i => R0.y(i) + gridDy }, { p, cells } = R, ROT = -.55;
+  const box = el('div.fill', { zIndex: z }), sh = el('div.abs', { left: SX, top: SY, width: SW, height: SH, boxShadow: '0 0 34px 10px rgba(4,14,34,.55)', background: 'rgba(4,14,34,.3)' }, box), P = el('div.fill', { transformOrigin: '50% 50%' }, box), D = el('div.fill', {}, P); paintSheet(ctx, D, p, CX); gsap.set(box, { autoAlpha: 0 }); tl.set(box, { autoAlpha: 1 }, T0);
+  const tight = R0.y(rows.length - 1) + R.r * p / 2 + 62 > 690; // 最后一行太靠下：她站小一点、靠边一点，别挡住数
+  // 纸上印好的：问话、测的什么、每块的小抬头、标签
+  const tx = (x, y, s, w, c, html, o = {}) => el('div.abs.sans', { left: x, top: y, fontSize: s, lineHeight: 1.3, fontWeight: w, color: c, whiteSpace: 'nowrap', ...o }, D, html);
+  const qe = tx(LX - 4, 82, 84, 900, INK, q, { letterSpacing: '-.01em' }); if (sub) tx(LX, 194, 40, 700, INK2, sub);
+  const ry = i => R.y(i), hh = R.r * p; if (heads) { let c = 0; R.G.forEach((k, i) => { const w = k / R.r * p; tx(CX + c * p + w / 2 - 200, TOP - 50 + gridDy, 34, 700, INK2, heads[i], { width: 400, textAlign: 'center' }); c += k / R.r + 1; }); }
+  rows.forEach((r, i) => { const s = r.size || (r.who === 'her' ? 62 : 46), s2 = r.smallSize || 36, sm = r.small ? [].concat(r.small) : [], h2 = sm.length ? sm.length * s2 * 1.3 + 2 : 0; tx(LX, ry(i) + hh / 2 - s * .65 - h2 / 2, s, r.who === 'her' ? 900 : 700, INK, r.label); sm.forEach((m, j) => tx(LX, ry(i) + hh / 2 + s * .65 - h2 / 2 + 2 + j * s2 * 1.3, s2, 700, INK2, m)); }); if (src) tx(LX, srcY, 30, 700, INK2, src);
+  const tag = crayon(ctx, '实测', T0, { x: 1610, y: 78, size: 96, color: HER, parent: D, z: 3, pre: true, seed: 4 }); gsap.set(tag.el, { rotation: 6 }); const lp = crayonLine(ctx, loop(1704, 128, 142, 74, 3), T0, { w: 8, color: HER, parent: D, z: 3, pre: true, seed: 2 }); void lp;
+  // 格子
+  rows.forEach((r, i) => {
+    const y0 = ry(i), hers = r.who === 'her', col = hers ? HER : PENCIL, got = Array.isArray(r.got) ? r.got : [r.got], N = r.total, seen = {}; const list = cells.slice(0, N).map((c, k) => { const j = seen[c.g] = (seen[c.g] ?? -1) + 1; return { ...c, k, hit: got.length > 1 ? j < got[c.g] : k < got[0] }; }); const sum = got.reduce((a, b) => a + b, 0), at = k => r.t + (r.te - r.t) * (k + .5) / N;
+    const C = ctx.canvas(CX - 12, y0 - 12, R.cols * p + 24, hh + 24, D); C.cv.style.zIndex = 2; let done = null; ctx.draw(t => { const key = t < r.t ? 0 : t > r.te + .4 ? 2 : 1; if (key !== 1 && key === done) return; done = key; C.clear(); const g = C.g; for (const c of list) { const u = (t - at(c.k)) / .1, x = 12 + c.c * p, y = 12 + c.r * p, on = u >= 0; g.save(); g.translate(x, y); g.strokeStyle = on && !c.hit ? '#8595A5' : '#B4C3D2'; g.lineWidth = on && !c.hit ? 2.6 : 2.2; g.beginPath(); g.roundRect(p * .09, p * .09, p * .82, p * .82, 4); g.stroke(); if (on) { const k = 1 + .34 * Math.max(0, 1 - u / 1.6) ** 2; g.translate(p / 2, p / 2); g.scale(k, k); g.translate(-p / 2, -p / 2); if (c.hit) paintCell(g, p, c.k * 7.3 + i * 91, col, u); else if (u < 2.4) { g.globalAlpha = 1 - u / 2.4; g.strokeStyle = INK2; g.lineWidth = 4; g.beginPath(); g.roundRect(p * .09, p * .09, p * .82, p * .82, 4); g.stroke(); } } g.restore(); } if (key && sum) { g.save(); g.beginPath(); for (const c of list) if (c.hit && t >= at(c.k)) g.rect(12 + c.c * p - 2, 12 + c.r * p - 2, p + 4, p + 4); g.clip(); g.globalCompositeOperation = 'destination-out'; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = g.createPattern(tooth(), 'repeat'); g.fillRect(0, 0, C.cv.width, C.cv.height); g.restore(); } });
+    // 沙沙声 + 跟着涨的音高；没答对的只有「笃、笃」，不涨
+    const nT = Math.min(N, Math.max(8, Math.round((r.te - r.t) * 11))); for (let k = 0; k < nT; k++) { const c = list[Math.min(N - 1, Math.round((k + .5) / nT * N - .5))], tt = at(c.k), f = c.k / N; if (c.hit) { ctx.sfx('pluck_1', tt, { gain: (hers ? -15 : -19), rate: .9 * 2 ** (f * 1.25), dur: .22, fo: .12, pan: -.15 + .4 * f }); } else ctx.sfx('tk', tt, { gain: -12, rate: .62 + .06 * (k & 1), pan: -.15 + .4 * f }); } if (sum) ctx.sfx(hers ? 'crayonlong' : 'crayon', r.t, { gain: -11, dur: (r.te - r.t) * clamp(sum / N + .02), rate: 1.05, fo: .06 });
+    // 数，最后落笔
+    const s = `${sum}/${N}`, wU = [...s].reduce((a, c) => a + ({ '1': .5, '/': .5 }[c] ?? .72) - .03, 0), size = Math.min(124, (tight ? 326 : 372) / wU), nx = CX + R.cols * p + 44; const num = crayon(ctx, s, r.te + .14, { x: nx, y: y0 + hh / 2 - size / 2, size, color: INK, parent: D, z: 3, speed: 13, weight: 1.12, wobble: .6, seed: 3 + i, gain: 2 }); r.tEnd = num.tEnd; ctx.sfx(hers && sum ? 'note_8' : 'thud', num.tEnd, { gain: hers && sum ? -11 : -17, rate: hers ? 1 : 1.5 });
+  });
+  (Array.isArray(note) ? note : note ? [note] : []).forEach((m, i) => { const n = tx(LX, noteY + i * noteDy, 40, 700, INK, m.text); tl.fromTo(n, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .3, ease: 'power1.inOut' }, m.t); ctx.sfx('pen', m.t, { gain: -15, dur: .32, fo: .08 }); });
+  if (stub) { const s = crayon(ctx, '数还没测完，先占位', T0, { x: 860, y: 850, size: 56, color: '#C8502A', parent: D, z: 4, pre: true, seed: 8 }); gsap.set(s.el, { rotation: -2 }); }
+
+  // 来：拍下来 / 轻轻放下来
+  if (slap) { tl.fromTo(P, { y: -1180, x: 90, rotation: -11, scale: 1.16 }, { y: 0, x: 0, rotation: ROT, scale: 1, duration: .12, ease: 'power2.in', immediateRender: true }, T0); tl.fromTo(P, { scaleY: .965, scaleX: 1.012 }, { scaleY: 1, scaleX: 1, duration: .3, ease: 'elastic.out(1,.45)', ...IR }, LAND); tl.fromTo(sh, { autoAlpha: 0 }, { autoAlpha: 1, duration: .03, immediateRender: true }, LAND - .03); ctx.hit(LAND, { shake: 20, zoom: .03 }); ctx.mb(T0, LAND + .01, 6, .6); ctx.sfx('page_big', LAND, { align: 'peak', gain: -5 }); ctx.sfx('slap', LAND, { gain: 1 }); ctx.sfx('thud', LAND, { gain: -3 }); }
+  else { tl.fromTo(P, { y: -1150 }, { y: 0, duration: .95, ease: 'sine.out', immediateRender: true }, T0); tl.fromTo(P, { rotation: 7, x: -130, scale: 1.09 }, { keyframes: [{ rotation: -3.4, x: 60, scale: 1.05, duration: .5, ease: 'sine.inOut' }, { rotation: ROT, x: 0, scale: 1, duration: .45, ease: 'sine.inOut' }], immediateRender: true }, T0); tl.fromTo(sh, { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'sine.in', immediateRender: true }, T0 + .45); ctx.sfx('page', T0 + .3, { align: 'peak', gain: -13 }); ctx.sfx('page_3', LAND, { align: 'peak', gain: -17, lp: 3000 }); }
+  tl.set(sh, { rotation: ROT }, T0); ctx.draw(t => { const u = Math.max(0, t - LAND); D.style.transform = `translate(${Math.sin(u * .5) * 2.2}px,${-Math.sin(u * .37) * 3}px) rotate(${.1 * Math.sin(u * .42)}deg)`; }); // 纸角一直在很慢地飘
+
+  // 她：从纸底下冒出来，拿着蜡笔一格一格点
+  const X = ho.x ?? (tight ? 1782 : 1730), Y = ho.y ?? 1046, hS = ho.h ?? (tight ? 330 : 412), tH = ho.t ?? LAND + .22; const fs = footShadow(ctx, X, Y - 4, 230, { op: 0, z: z + 5, parent: ctx.root }); tl.to(fs, { opacity: .3, duration: .12 }, tH + .14);
+  const her = new Puppet(ctx, { pose: 'scrawl', face: ho.face || 'deadpan', x: X, y: Y + 520, h: hS, z: z + 6, seed: 6 }); light(her, 'paper'); tl.to(her.p, { y: Y, duration: .26, ease: 'back.out(1.5)' }, tH); her.swing(tH + .1, .9); her.squash(tH + .2, .6); ctx.sfx('puff', tH + .06, { gain: -14 }); tl.set(her.p, { lookX: -.7, lookY: -.6 }, 0);
+  rows.forEach((r, i) => { const d = r.te - r.t, n = Math.max(4, Math.round(d / .19)); tl.to(her.p, { lookX: -1, lookY: i ? -.15 : -.6, yaw: -.35, duration: .16 }, r.t - .22); if (r.face0) her.face(r.t - .05, r.face0); tl.to(her.p, { lookX: -.55, yaw: -.12, duration: d, ease: 'none' }, r.t); for (let k = 0; k < n; k++) { const t = r.t + d * k / n; tl.to(her.p, { rot: -1.7, head: -3, duration: d / n * .4, ease: 'power2.out' }, t); tl.to(her.p, { rot: .5, head: 1.5, duration: d / n * .55, ease: 'power1.in' }, t + d / n * .42); } tl.to(her.p, { rot: 0, head: 0, duration: .2 }, r.te); her.squash(r.te + .16, .55); if (r.face) her.face(r.tEnd + .02, r.face); });
+  const o = { box, P, sh, her, fs, LAND, R, qe,
+    /** 从左边被顶飞：歪一下 → 掀出右上角。t=挨撞的时刻，.27 秒内出画 */
+    push(t) { tl.to(P, { x: 330, y: -30, rotation: 8, duration: .08, ease: 'power2.out' }, t); tl.to(P, { x: 2300, y: -760, rotation: 40, duration: .18, ease: 'power1.in' }, t + .08); tl.set(sh, { autoAlpha: 0 }, t + .02); tl.set(box, { autoAlpha: 0 }, t + .26); her.face(t, 'shock', {}, .02); tl.to(her.p, { x: X + 60, rot: 10, duration: .06, ease: 'power3.out' }, t + .02); tl.to(her.p, { x: X + 900, y: Y - 420, rot: 64, duration: .18, ease: 'power1.in' }, t + .08); tl.set(her.p, { op: 0 }, t + .26); tl.set(fs, { autoAlpha: 0 }, t + .04); her.swing(t, 1.4); },
+    /** 她揪着纸角跑出右边，纸跟着被抽走。t 起 .34 秒内出画 */
+    pull(t) { tl.to(her.p, { x: X - 26, rot: -4, duration: .08, ease: 'power2.out' }, t); tl.to(her.p, { x: X + 620, rot: 9, duration: .18, ease: 'power2.in' }, t + .08); tl.set(her.p, { op: 0 }, t + .27); tl.set(fs, { autoAlpha: 0 }, t + .06); tl.to(P, { x: -14, rotation: -1.4, duration: .08, ease: 'power2.out' }, t); tl.to(P, { x: 2200, y: 90, rotation: 7, duration: .24, ease: 'power2.in' }, t + .08); tl.to(sh, { x: 2200, y: 90, rotation: 7, duration: .24, ease: 'power2.in' }, t + .08); tl.set(box, { autoAlpha: 0 }, t + .33); her.swing(t + .08, 1.3); ctx.sfx('swish_2', t + .24, { align: 'peak', gain: -6, pan: .4 }); ctx.sfx('page_2', t + .16, { gain: -8, pan: .3 }); ctx.mb(t + .1, t + .33, 6, .6); } };
+  return o;
+}

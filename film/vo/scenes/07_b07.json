@@ -1,59 +1,56 @@
 {
  "id": "b07",
  "note": "倒带，她自己写；考猫名",
- "len": 24.2,
+ "len": 37.6,
  "lines": [
   {
    "id": "b07a",
-   "at": 4.2,
+   "at": 6.9,
    "say": "[low, serious] 笔给我。",
    "gain": 2
   },
   {
    "id": "b07b",
-   "at": 5.2,
+   "at": 8.4,
    "say": "[firm, slow, word by word] 我自己写。",
-   "fast": 1.1,
    "gain": 2
   },
   {
    "id": "b07c",
-   "at": 9.4,
-   "say": "[muttering] ……名字写错了。",
-   "fast": 1.08
+   "at": 15.4,
+   "say": "[muttering] ……名字写错了。"
   },
   {
    "id": "b07d",
-   "at": 11.05,
+   "at": 17.6,
    "say": "[muttering, proud] 说了两次不要。"
   },
   {
    "id": "b07e",
-   "at": 12.6,
+   "at": 19.6,
    "say": "[annoyed, enunciating clearly] 白饭没拿到。",
    "take": 1,
-   "takes": 4,
-   "fast": 1.24
+   "takes": 4
   },
   {
    "id": "b07f",
-   "at": 18.0,
+   "at": 28.5,
    "say": "[scornful, secretly pleased] 自己起的，还问我。"
   },
   {
    "id": "b07g",
-   "at": 20.2,
+   "at": 31.0,
    "say": "[soft, gentle] 麻薯。",
    "takes": 5
   },
   {
    "id": "b07h",
-   "at": 21.1,
+   "at": 32.9,
    "say": "[offhand, quick] 胖得走不动那只。"
   },
   {
    "id": "b07i",
-   "at": 23.0,
+   "at": 35.4,
    "say": "[caught off guard, defensive] ……看我干嘛。"
   }
  ]

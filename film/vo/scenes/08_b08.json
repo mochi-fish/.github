@@ -1,16 +1,16 @@
 {
  "id": "b08",
  "note": "身体：挥一下手，没人管就停",
- "len": 12.3,
+ "len": 16.8,
  "lines": [
   {
    "id": "b08a",
-   "at": 1.8,
+   "at": 2.8,
    "say": "[quickly] 不要。"
   },
   {
    "id": "b08b",
-   "at": 3.4,
+   "at": 4.7,
    "say": "[mumbling, embarrassed] ……就一下。"
   }
  ]

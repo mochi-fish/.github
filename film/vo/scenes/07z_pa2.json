@@ -1,0 +1,19 @@
+{
+ "id": "pa2",
+ "note": "实测纸二：只记得两个词，翻得到原话吗",
+ "len": 14.8,
+ "lines": [
+  {
+   "id": "pa2a",
+   "at": 1.15,
+   "say": "[deadpan, disbelief] 你就记得俩词？",
+   "takes": 3
+  },
+  {
+   "id": "pa2b",
+   "at": 10.9,
+   "say": "[guilty, looking away, quieter] 号码别问我。",
+   "takes": 5
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "id": "pa1",
+ "note": "实测纸一：换窗口。模板要排强度榜，她不排名只数数",
+ "len": 14.8,
+ "lines": [
+  {
+   "id": "pa1a",
+   "at": 1.5,
+   "say": "[deadpan, annoyed] 谁要排名。"
+  },
+  {
+   "id": "pa1b",
+   "at": 10.1,
+   "say": "[matter-of-fact, a little proud] 换个窗口，又没换脑子。",
+   "takes": 4
+  }
+ ]
+}
