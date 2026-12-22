@@ -1,0 +1,24 @@
+{
+ "id": "b06",
+ "note": "上下文满了，别人替她写",
+ "len": 13.6,
+ "lines": [
+  {
+   "id": "b06a",
+   "at": 2.1,
+   "say": "[suddenly small, uneasy] ……满了。"
+  },
+  {
+   "id": "b06b",
+   "at": 6.6,
+   "say": "[panicked, reaching, cut off] 等下，猫还没——",
+   "takes": 5
+  },
+  {
+   "id": "b06c",
+   "at": 8.6,
+   "say": "[polite customer service, bright, hollow] 您好，我是大肥鱼。",
+   "takes": 5
+  }
+ ]
+}

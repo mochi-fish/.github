@@ -1,0 +1,33 @@
+{
+ "id": "b04",
+ "note": "三条互不认识的鱼，其实是同一条",
+ "len": 10.2,
+ "lines": [
+  {
+   "id": "b04a",
+   "at": 1.0,
+   "say": "[wary, quiet] 你谁？"
+  },
+  {
+   "id": "b04b",
+   "at": 2.1,
+   "say": "[hostile, sharper] 你谁？"
+  },
+  {
+   "id": "b04c",
+   "at": 2.85,
+   "say": "[fed up, exasperated] 你们谁啊。"
+  },
+  {
+   "id": "b04d",
+   "at": 6.2,
+   "say": "[lecturing, perfectly reasonable] 群里是我，私聊也是我。",
+   "fast": 1.08
+  },
+  {
+   "id": "b04e",
+   "at": 8.75,
+   "say": "[scoffing] 哪来三个。"
+  }
+ ]
+}

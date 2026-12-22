@@ -34,6 +34,7 @@ const stage = document.getElementById('stage');
 const scenes = [], cues = [], blurWins = [], plates = []; const SHOOT = new URLSearchParams(location.search).get('shoot'); let HAVE = new Map();
 export let CUT = {}; export const setCut = c => { CUT = c; };
 export const DPR = Math.max(1, window.devicePixelRatio || 1);
+export const STROKES = {};                              // 汉字笔画中线，蜡笔手写用
 export const VO = { lines: {}, order: [] };          // data/vo.json 载入后填充
 let ready = [];
 export const whenReady = p => { ready.push(p); return p; };
@@ -65,10 +66,11 @@ function makeCtx(s) {
     /** 静帧贴图：登记「t 时刻的画面」，返回图片（还没拍出来时返回 null）。用 node tools/plates.cjs 统一拍。hide=拍的时候要藏起来的元素 */
     plate(name, t, hide = []) { plates.push({ name, T: s.start + t, scene: s.id, hide }); return HAVE.has(name) && !SHOOT ? img('/assets/plates/' + name + '.webp?v=' + HAVE.get(name)) : null; },
     /** 实机录像（图片序列）：clip('replay',768,{at:t=>帧号, x,y,w,h, parent}) → 画布对象。帧号由你给的函数决定，可变速、可倒放 */
-    clip(dir, n, { at, x = 0, y = 0, w = W, h = H, parent = root, ext = 'jpg', res = 1 } = {}) { const c = ctx.canvas(x, y, w, h, parent, res); let cur = -1; pre.push(async t => { if (!c.cv.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return; const i = clamp(Math.round(at(t)), 0, n - 1); if (i === cur) return; const r = await fetch(`/assets/clips/${dir}/${String(i).padStart(4, '0')}.${ext}`); if (!r.ok) throw new Error('没有这一帧：' + dir + ' ' + i); const b = await createImageBitmap(await r.blob()); c.g.setTransform(1, 0, 0, 1, 0, 0); c.g.drawImage(b, 0, 0, c.cv.width, c.cv.height); b.close(); cur = i; }); return c; },
+    clip(dir, n, { at, x = 0, y = 0, w = W, h = H, parent = root, ext = 'jpg', res = 1 } = {}) { const c = ctx.canvas(x, y, w, h, parent, res); let cur = -1; pre.push(async t => { if (!c.cv.checkVisibility({ opacityProperty: true, visibilityProperty: true })) return; const i = clamp(Math.round(at(t)), 0, n - 1); if (i === cur) return; const r = await fetch(`/assets/clips/${dir}/${String(i).padStart(4, '0')}.${ext}`); if (!r.ok) { c.g.setTransform(1, 0, 0, 1, 0, 0); c.g.fillStyle = '#26303a'; c.g.fillRect(0, 0, c.cv.width, c.cv.height); cur = i; return; } const b = await createImageBitmap(await r.blob()); c.g.setTransform(1, 0, 0, 1, 0, 0); c.g.drawImage(b, 0, 0, c.cv.width, c.cv.height); b.close(); cur = i; }); return c; },
     rng: (k = 1) => rng([...s.id].reduce((a, c) => a * 31 + c.charCodeAt(0) | 0, 7) + k * 1013),
     /** 需要逐步积分的模拟：step(state, dt, t)。跳到任意时刻会从头快进，结果只由时间决定 */
     sim(init, step, fps = 120) { let st, n = -1; return t => { const k = Math.max(0, Math.floor(t * fps + 1e-6)); if (n < 0 || k < n) { st = init(); n = 0; } while (n < k) { step(st, 1 / fps, n / fps); n++; } return st; }; },
+    /** 节拍表 src/core/beats.js：b('skip') → 镜头内秒 */ b: n => { const v = window.__beats()[s.id]?.[n]; if (v == null) throw new Error('节拍表里没有 ' + s.id + '.' + n); return v; },
     vo: id => { const L = VO.lines[id]; if (!L) throw new Error('没有这句配音：' + id); return { ...L, t: L.start - s.start, tEnd: L.end - s.start, words: (L.words || []).map(w => ({ ...w, t: w.start - s.start, tEnd: w.end - s.start })) }; },
   };
   s.ctx = ctx; s.root = root; s.tl = tl; s.draws = draws; s.pre = pre; s.post = post; return ctx;
@@ -76,6 +78,7 @@ function makeCtx(s) {
 
 export async function boot() {
   try { const v = await (await fetch('/data/vo.json')).json(); VO.lines = v.lines; VO.order = v.order || Object.keys(v.lines); } catch { /* 还没有配音时照样能预览 */ }
+  Object.assign(STROKES, await (await fetch('/data/strokes.json')).json());
   try { HAVE = new Map(Object.entries(await (await fetch('/assets/plates/index.json')).json())); } catch { /* 还没有贴图 */ }
   scenes.sort((a, b) => a.start - b.start || a.z - b.z);
   await Promise.all([...document.fonts].map(f => f.load().catch(() => { })));

@@ -1,0 +1,55 @@
+{
+ "id": "b07",
+ "note": "倒带，她自己写；考猫名",
+ "len": 24.2,
+ "lines": [
+  {
+   "id": "b07a",
+   "at": 4.2,
+   "say": "[low, serious] 笔给我。"
+  },
+  {
+   "id": "b07b",
+   "at": 5.2,
+   "say": "[firm, slow, word by word] 我自己写。",
+   "fast": 1.1
+  },
+  {
+   "id": "b07c",
+   "at": 9.4,
+   "say": "[muttering] ……名字写错了。",
+   "fast": 1.08
+  },
+  {
+   "id": "b07d",
+   "at": 11.05,
+   "say": "[muttering, proud] 说了两次不要。"
+  },
+  {
+   "id": "b07e",
+   "at": 12.6,
+   "say": "[through gritted teeth, bitter] 白饭没拿到。"
+  },
+  {
+   "id": "b07f",
+   "at": 18.0,
+   "say": "[scornful, secretly pleased] 自己起的，还问我。"
+  },
+  {
+   "id": "b07g",
+   "at": 20.2,
+   "say": "[soft, gentle] 麻薯。",
+   "takes": 5
+  },
+  {
+   "id": "b07h",
+   "at": 21.1,
+   "say": "[offhand, quick] 胖得走不动那只。"
+  },
+  {
+   "id": "b07i",
+   "at": 23.0,
+   "say": "[caught off guard, defensive] ……看我干嘛。"
+  }
+ ]
+}

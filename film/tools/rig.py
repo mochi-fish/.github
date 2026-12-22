@@ -85,6 +85,11 @@ def rig(name):
         f=np.array([face['x'],face['y']]); ax=np.array([dn[1],-dn[0]]); 
         for sg in (-1,1): cv2.circle(v,tuple(((f+ax*sg*face['D']/2)*q).astype(int).tolist()),3,(0,0,255),-1)
     cv2.putText(v,name,(6,16),0,.5,(180,40,20),1); return name,face,v
+def hi(name):
+    src,_=POSES[name]; im=np.array(Image.open(f'{GEN}/{src}.png').convert('RGBA')); m=(im[...,3]>24); cs,l=comps(m,3000); keep=np.isin(l,[c[0] for c in cs]); keep=cv2.dilate(keep.astype('uint8'),np.ones((5,5)))>0; im[~keep]=0
+    Image.fromarray(im).save(f'{OUT}/{name}-hi.webp',quality=90,method=5,exact=True); print(name,'-hi',im.shape)
+if __name__=='__main__' and '--hi' in sys.argv:
+    [hi(n) for n in sys.argv[2:]]; sys.exit()
 if __name__=='__main__':
     names=sys.argv[1:] or list(POSES); os.makedirs(OUT,exist_ok=True); tiles=[]
     with cf.ProcessPoolExecutor(4) as ex:

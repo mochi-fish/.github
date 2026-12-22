@@ -1,0 +1,24 @@
+{
+ "id": "b01",
+ "note": "聊天框里：主人说猫胖，她对号入座",
+ "len": 5.05,
+ "lines": [
+  {
+   "id": "b01a",
+   "at": 0.5,
+   "say": "[deadpan, cold, side-eye] 看我干嘛。"
+  },
+  {
+   "id": "b01b",
+   "at": 2.3,
+   "say": "[flat, stressing the last word] 胖的是猫。"
+  },
+  {
+   "id": "b01c",
+   "at": 4.4,
+   "say": "[furious shouting, voice cracking] 才不是大肥鱼！",
+   "takes": 6
+  }
+ ],
+ "spill": 1
+}

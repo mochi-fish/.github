@@ -1,0 +1,4 @@
+import { scene } from './core/film.js'; import { crayon, crayonLine, scribble, loop } from './core/crayon.js';
+scene({ id: 'cr', start: 0, end: 8, bg: '#F6F9FC', build(ctx) {
+  crayon(ctx, '没有', .1, { x: 100, y: 60, size: 260 }); crayon(ctx, '我家那个', .4, { x: 760, y: 80, size: 200, seed: 3 }); crayon(ctx, '还没想好', 1.2, { x: 100, y: 380, size: 130, seed: 5 }); crayon(ctx, '名字写错了。\n说了两次不要。\n白饭没拿到。', 1.5, { x: 760, y: 340, size: 110, seed: 2, speed: 7 }); crayon(ctx, '×1 就一个', 2, { x: 100, y: 560, size: 120, seed: 7 }); crayon(ctx, '你会，而且不说去哪', 2.2, { x: 100, y: 780, size: 150, seed: 9, color: '#3F86E8' }); crayon(ctx, '才不是大肥鱼！', 2.2, { x: 1300, y: 700, size: 84, seed: 9 }); ctx.el('div.abs.round', { left: 100, top: 700, fontSize: 60 }, ctx.root, '你不会连着三天不来'); crayonLine(ctx, [[90, 742], [300, 730], [660, 748]], 3.4, { d: .5 }); crayonLine(ctx, loop(1700, 160, 160, 90), 3.6, { d: .5, color: '#EB6834' });
+} });

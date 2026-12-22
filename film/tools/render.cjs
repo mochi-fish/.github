@@ -2,7 +2,7 @@
 // 每个工人连续渲自己那几段，段落写进 out/_seg/<名字>/，最后无损拼起来。已渲好的段落默认重用 --keep
 const { open } = require('./page.cjs'), { spawn, spawnSync } = require('child_process'), fs = require('fs'), path = require('path');
 const A = Object.fromEntries(process.argv.slice(2).join(' ').split('--').filter(Boolean).map(s => { const [k, ...v] = s.trim().split(' '); return [k, v.join(' ') || true]; }));
-if (A.s) { const c = JSON.parse(fs.readFileSync('data/cut.json'))[A.s]; A.scenes = A.s + (A.sub ? ',subs' : ''); A.t0 = c.start + +(A.t0 || 0); A.t1 = A.t1 ? c.start + +A.t1 : c.end; } const PY = path.resolve(__dirname, '../../venv/bin/python'), fps = +(A.fps || 60), scale = +(A.scale || 1), mod = A.m || '/src/main.js', N = +(A.workers || 4), out = A.out || 'out/film.mp4', segDur = +(A.seg || 3);
+if (A.s) { const c = JSON.parse(fs.readFileSync('data/cut.json'))[A.s]; A.scenes = A.s + (A.all ? ',subs,hud,marks' : A.sub ? ',subs' : ''); A.t0 = c.start + +(A.t0 || 0); A.t1 = A.t1 ? c.start + +A.t1 : c.end; } const PY = path.resolve(__dirname, '../../venv/bin/python'), fps = +(A.fps || 60), scale = +(A.scale || 1), mod = A.m || '/src/main.js', N = +(A.workers || 4), out = A.out || 'out/film.mp4', segDur = +(A.seg || 3);
 const dir = path.join('out/_seg', path.basename(out).replace(/\W+/g, '_')); if (!A.keep) fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
 (async () => {
   const probe = await open({ mod, scale: 1, scenes: A.scenes || '', quiet: true }); const meta = await probe.meta(); await probe.close(); const t0 = +(A.t0 || 0), t1 = A.t1 ? +A.t1 : meta.end; const f0 = Math.round(t0 * fps), f1 = Math.round(t1 * fps); fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta));

@@ -1,0 +1,2 @@
+// 节拍表打印：node tools/beats.cjs [b03]   镜头内秒
+const { open } = require('./page.cjs'); (async () => { const pg = await open({ mod: '/src/main.js', scale: .25, scenes: 'none', quiet: true }); const b = await pg.page.evaluate(() => window.__beats()); await pg.close(); const want = process.argv.slice(2); require('fs').writeFileSync('data/beats.json', JSON.stringify(b)); for (const k in b) if (!want.length || want.includes(k)) console.log(k, Object.entries(b[k]).map(([n, v]) => n + '=' + (Array.isArray(v) ? v.map(x => x.toFixed(2)).join('/') : v.toFixed(2))).join('  ')); })();

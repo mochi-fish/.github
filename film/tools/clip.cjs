@@ -1,0 +1,10 @@
+// 把某一场的一段拍成图片序列，给别的场当素材（比如 b07 开头倒放 b06）：node tools/clip.cjs b06 4.0 13.6 30 b06 [scale=1]
+// → assets/clips/b06/0000.jpg…，第 i 张 = 场内第 t0 + i/fps 秒，带后期，不带字幕和 HUD
+const { open } = require('./page.cjs'), { spawn, spawnSync } = require('child_process'), fs = require('fs'), path = require('path'); const [id, a, b, fps, name, scale] = process.argv.slice(2); const c = JSON.parse(fs.readFileSync('data/cut.json'))[id]; const PY = path.resolve(__dirname, '../../venv/bin/python');
+(async () => {
+  const n = Math.round((+b - +a) * +fps), W = +(process.env.W || 2), tmp = fs.mkdtempSync('out/_cl'); fs.mkdirSync('assets/clips/' + name, { recursive: true }); const u32 = n => { const b = Buffer.alloc(4); b.writeUInt32LE(n); return b; }; const st = Date.now(); let done = 0;
+  await Promise.all(Array.from({ length: W }, async (_, w) => { const pg = await open({ scale: +(scale || 1), scenes: id, quiet: true }); const py = spawn(PY, [path.join(__dirname, 'post.py'), path.join(tmp, '%.png'), String(fps), '0', 'x', 'stills'], { stdio: ['pipe', 'inherit', 'inherit'] });
+    for (let i = w; i < n; i += W) { const T = c.start + +a + i / +fps; const r = await pg.seek(T), s = await pg.shot(); const h = Buffer.from(JSON.stringify({ f: Math.round(T * 60), T, post: r.post, n: 1, name: String(i).padStart(4, '0') })); await new Promise(q => py.stdin.write(Buffer.concat([u32(h.length), h, u32(s.length), s]), q)); if (++done % 60 === 0) console.log(done + '/' + n, ((Date.now() - st) / done).toFixed(0) + ' 毫秒/帧'); }
+    const e = await pg.err(); if (e) console.log('页面错误', e); await pg.close(); await new Promise(r => { py.on('exit', r); py.stdin.end(); }); }));
+  spawnSync(PY, ['-c', `import glob,sys,os;from PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'): Image.open(f).convert('RGB').save(sys.argv[2]+'/'+os.path.basename(f)[:-4]+'.jpg',quality=90)`, tmp, 'assets/clips/' + name], { stdio: 'inherit' }); fs.rmSync(tmp, { recursive: true, force: true }); console.log('完成', name, n, '帧', ((Date.now() - st) / 1000).toFixed(0) + ' 秒');
+})().catch(e => { console.error(e.message); process.exit(1); });

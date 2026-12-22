@@ -568,5 +568,475 @@
   "file": "audio/sfx/ring.ogg",
   "dur": 6.0,
   "peak": 0
+ },
+ "tpl": {
+  "file": "audio/sfx/tpl.ogg",
+  "dur": 2.6,
+  "peak": 0.318
+ },
+ "tpl4": {
+  "file": "audio/sfx/tpl4.ogg",
+  "dur": 1.9,
+  "peak": 0.216
+ },
+ "dong": {
+  "file": "audio/sfx/dong.ogg",
+  "dur": 3.4,
+  "peak": 0.01
+ },
+ "dong_dry": {
+  "file": "audio/sfx/dong_dry.ogg",
+  "dur": 2.2,
+  "peak": 0.01
+ },
+ "timpani": {
+  "file": "audio/sfx/timpani.ogg",
+  "dur": 1.8,
+  "peak": 0.01
+ },
+ "timpani_2": {
+  "file": "audio/sfx/timpani_2.ogg",
+  "dur": 1.8,
+  "peak": 0.01
+ },
+ "note_1": {
+  "file": "audio/sfx/note_1.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_2": {
+  "file": "audio/sfx/note_2.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_3": {
+  "file": "audio/sfx/note_3.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_4": {
+  "file": "audio/sfx/note_4.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_5": {
+  "file": "audio/sfx/note_5.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_6": {
+  "file": "audio/sfx/note_6.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_7": {
+  "file": "audio/sfx/note_7.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_8": {
+  "file": "audio/sfx/note_8.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_9": {
+  "file": "audio/sfx/note_9.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "note_10": {
+  "file": "audio/sfx/note_10.ogg",
+  "dur": 2.6,
+  "peak": 0.012
+ },
+ "star_1": {
+  "file": "audio/sfx/star_1.ogg",
+  "dur": 1.7,
+  "peak": 0.01
+ },
+ "star_2": {
+  "file": "audio/sfx/star_2.ogg",
+  "dur": 1.7,
+  "peak": 0.01
+ },
+ "star_3": {
+  "file": "audio/sfx/star_3.ogg",
+  "dur": 1.7,
+  "peak": 0.01
+ },
+ "star_4": {
+  "file": "audio/sfx/star_4.ogg",
+  "dur": 1.7,
+  "peak": 0.01
+ },
+ "star_5": {
+  "file": "audio/sfx/star_5.ogg",
+  "dur": 1.7,
+  "peak": 0.01
+ },
+ "pluck_1": {
+  "file": "audio/sfx/pluck_1.ogg",
+  "dur": 0.9,
+  "peak": 0.012
+ },
+ "pluck_2": {
+  "file": "audio/sfx/pluck_2.ogg",
+  "dur": 0.9,
+  "peak": 0.012
+ },
+ "pluck_3": {
+  "file": "audio/sfx/pluck_3.ogg",
+  "dur": 0.9,
+  "peak": 0.012
+ },
+ "pluck_4": {
+  "file": "audio/sfx/pluck_4.ogg",
+  "dur": 0.9,
+  "peak": 0.012
+ },
+ "pluck_5": {
+  "file": "audio/sfx/pluck_5.ogg",
+  "dur": 0.9,
+  "peak": 0.012
+ },
+ "pluck_6": {
+  "file": "audio/sfx/pluck_6.ogg",
+  "dur": 0.9,
+  "peak": 0.012
+ },
+ "tpl_box": {
+  "file": "audio/sfx/tpl_box.ogg",
+  "dur": 3.2,
+  "peak": 0.01
+ },
+ "lift": {
+  "file": "audio/sfx/lift.ogg",
+  "dur": 18.9,
+  "peak": 0.01
+ },
+ "tpl_8bit": {
+  "file": "audio/sfx/tpl_8bit.ogg",
+  "dur": 0.9,
+  "peak": 0.4
+ },
+ "bgm_8bit": {
+  "file": "audio/sfx/bgm_8bit.ogg",
+  "dur": 8.0,
+  "peak": 0.01
+ },
+ "tpl_guitar4": {
+  "file": "audio/sfx/tpl_guitar4.ogg",
+  "dur": 4.6,
+  "peak": 0.01
+ },
+ "tpl_piano4": {
+  "file": "audio/sfx/tpl_piano4.ogg",
+  "dur": 5.6,
+  "peak": 0.01
+ },
+ "organ": {
+  "file": "audio/sfx/organ.ogg",
+  "dur": 4.8,
+  "peak": 0.4
+ },
+ "organ_cut": {
+  "file": "audio/sfx/organ_cut.ogg",
+  "dur": 0.52,
+  "peak": 0.2
+ },
+ "arp": {
+  "file": "audio/sfx/arp.ogg",
+  "dur": 1.9,
+  "peak": 0.55
+ },
+ "heart": {
+  "file": "audio/sfx/heart.ogg",
+  "dur": 0.69,
+  "peak": 0.02
+ },
+ "flat": {
+  "file": "audio/sfx/flat.ogg",
+  "dur": 3.2,
+  "peak": 0.02
+ },
+ "beepdot": {
+  "file": "audio/sfx/beepdot.ogg",
+  "dur": 0.09,
+  "peak": 0.004
+ },
+ "revcym": {
+  "file": "audio/sfx/revcym.ogg",
+  "dur": 1.6,
+  "peak": 1.59
+ },
+ "unlight": {
+  "file": "audio/sfx/unlight.ogg",
+  "dur": 1.1,
+  "peak": 0.02
+ },
+ "lightup": {
+  "file": "audio/sfx/lightup.ogg",
+  "dur": 1.4,
+  "peak": 0.05
+ },
+ "foil": {
+  "file": "audio/sfx/foil.ogg",
+  "dur": 0.846,
+  "peak": 0.62
+ },
+ "foil_2": {
+  "file": "audio/sfx/foil_2.ogg",
+  "dur": 0.932,
+  "peak": 0.738
+ },
+ "crayon": {
+  "file": "audio/sfx/crayon.ogg",
+  "dur": 1.034,
+  "peak": 0.913
+ },
+ "crayon_2": {
+  "file": "audio/sfx/crayon_2.ogg",
+  "dur": 1.01,
+  "peak": 0.985
+ },
+ "crayonlong": {
+  "file": "audio/sfx/crayonlong.ogg",
+  "dur": 2.153,
+  "peak": 2.119
+ },
+ "crayonlong_2": {
+  "file": "audio/sfx/crayonlong_2.ogg",
+  "dur": 2.288,
+  "peak": 2.262
+ },
+ "bowl": {
+  "file": "audio/sfx/bowl.ogg",
+  "dur": 1.05,
+  "peak": 0.706
+ },
+ "ricefall": {
+  "file": "audio/sfx/ricefall.ogg",
+  "dur": 1.392,
+  "peak": 0.524
+ },
+ "ricefall_2": {
+  "file": "audio/sfx/ricefall_2.ogg",
+  "dur": 1.264,
+  "peak": 0.206
+ },
+ "slot": {
+  "file": "audio/sfx/slot.ogg",
+  "dur": 1.091,
+  "peak": 0.923
+ },
+ "slot_2": {
+  "file": "audio/sfx/slot_2.ogg",
+  "dur": 0.327,
+  "peak": 0.021
+ },
+ "typebell": {
+  "file": "audio/sfx/typebell.ogg",
+  "dur": 0.774,
+  "peak": 0.053
+ },
+ "band": {
+  "file": "audio/sfx/band.ogg",
+  "dur": 0.756,
+  "peak": 0.69
+ },
+ "band_2": {
+  "file": "audio/sfx/band_2.ogg",
+  "dur": 0.664,
+  "peak": 0.474
+ },
+ "duck": {
+  "file": "audio/sfx/duck.ogg",
+  "dur": 0.317,
+  "peak": 0.025
+ },
+ "duck_2": {
+  "file": "audio/sfx/duck_2.ogg",
+  "dur": 0.335,
+  "peak": 0.092
+ },
+ "leadsnap": {
+  "file": "audio/sfx/leadsnap.ogg",
+  "dur": 0.342,
+  "peak": 0.028
+ },
+ "drape": {
+  "file": "audio/sfx/drape.ogg",
+  "dur": 0.97,
+  "peak": 0.103
+ },
+ "drape_2": {
+  "file": "audio/sfx/drape_2.ogg",
+  "dur": 1.042,
+  "peak": 0.072
+ },
+ "rings": {
+  "file": "audio/sfx/rings.ogg",
+  "dur": 0.896,
+  "peak": 0.285
+ },
+ "rings_2": {
+  "file": "audio/sfx/rings_2.ogg",
+  "dur": 0.898,
+  "peak": 0.263
+ },
+ "wheels": {
+  "file": "audio/sfx/wheels.ogg",
+  "dur": 1.572,
+  "peak": 0.612
+ },
+ "chain": {
+  "file": "audio/sfx/chain.ogg",
+  "dur": 0.529,
+  "peak": 0.062
+ },
+ "wave": {
+  "file": "audio/sfx/wave.ogg",
+  "dur": 2.631,
+  "peak": 0.771
+ },
+ "wave_2": {
+  "file": "audio/sfx/wave_2.ogg",
+  "dur": 2.646,
+  "peak": 0.852
+ },
+ "stringpull": {
+  "file": "audio/sfx/stringpull.ogg",
+  "dur": 0.324,
+  "peak": 0.046
+ },
+ "stringcut": {
+  "file": "audio/sfx/stringcut.ogg",
+  "dur": 0.157,
+  "peak": 0.029
+ },
+ "page_big": {
+  "file": "audio/sfx/page_big.ogg",
+  "dur": 0.509,
+  "peak": 0.309
+ },
+ "page_big_2": {
+  "file": "audio/sfx/page_big_2.ogg",
+  "dur": 0.317,
+  "peak": 0.19
+ },
+ "tailslap": {
+  "file": "audio/sfx/tailslap.ogg",
+  "dur": 0.2,
+  "peak": 0.018
+ },
+ "shutter": {
+  "file": "audio/sfx/shutter.ogg",
+  "dur": 0.6,
+  "peak": 0.266
+ },
+ "roomcold": {
+  "file": "audio/sfx/roomcold.ogg",
+  "dur": 8.0,
+  "peak": 4.361
+ },
+ "tw_1": {
+  "file": "audio/sfx/tw_1.ogg",
+  "dur": 0.11,
+  "peak": 0.011
+ },
+ "tw_2": {
+  "file": "audio/sfx/tw_2.ogg",
+  "dur": 0.11,
+  "peak": 0.009
+ },
+ "tw_3": {
+  "file": "audio/sfx/tw_3.ogg",
+  "dur": 0.11,
+  "peak": 0.01
+ },
+ "tw_4": {
+  "file": "audio/sfx/tw_4.ogg",
+  "dur": 0.11,
+  "peak": 0.01
+ },
+ "tw_5": {
+  "file": "audio/sfx/tw_5.ogg",
+  "dur": 0.11,
+  "peak": 0.01
+ },
+ "tw_6": {
+  "file": "audio/sfx/tw_6.ogg",
+  "dur": 0.11,
+  "peak": 0.011
+ },
+ "tw_7": {
+  "file": "audio/sfx/tw_7.ogg",
+  "dur": 0.11,
+  "peak": 0.013
+ },
+ "tw_8": {
+  "file": "audio/sfx/tw_8.ogg",
+  "dur": 0.11,
+  "peak": 0.01
+ },
+ "printer": {
+  "file": "audio/sfx/printer.ogg",
+  "dur": 0.62,
+  "peak": 0.555
+ },
+ "twang": {
+  "file": "audio/sfx/twang.ogg",
+  "dur": 0.95,
+  "peak": 0.004
+ },
+ "bat": {
+  "file": "audio/sfx/bat.ogg",
+  "dur": 0.53,
+  "peak": 0.004
+ },
+ "wind": {
+  "file": "audio/sfx/wind.ogg",
+  "dur": 5.0,
+  "peak": 0.398
+ },
+ "waterdrop": {
+  "file": "audio/sfx/waterdrop.ogg",
+  "dur": 0.42,
+  "peak": 0.01
+ },
+ "waterdrop_2": {
+  "file": "audio/sfx/waterdrop_2.ogg",
+  "dur": 0.42,
+  "peak": 0.01
+ },
+ "tank": {
+  "file": "audio/sfx/tank.ogg",
+  "dur": 8.0,
+  "peak": 3.367
+ },
+ "confetti": {
+  "file": "audio/sfx/confetti.ogg",
+  "dur": 0.87,
+  "peak": 0.006
+ },
+ "pixel": {
+  "file": "audio/sfx/pixel.ogg",
+  "dur": 0.9,
+  "peak": 0.184
+ },
+ "squish": {
+  "file": "audio/sfx/squish.ogg",
+  "dur": 0.18,
+  "peak": 0.01
+ },
+ "puff": {
+  "file": "audio/sfx/puff.ogg",
+  "dur": 0.28,
+  "peak": 0.116
+ },
+ "tk": {
+  "file": "audio/sfx/tk.ogg",
+  "dur": 0.03,
+  "peak": 0.002
  }
 }

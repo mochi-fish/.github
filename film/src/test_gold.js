@@ -1,0 +1,4 @@
+import { scene, W, H } from './core/film.js'; import { gold, goldLine, goldPanel, goldStars } from './core/gold.js'; import { shader, DEEP, layer } from './core/fx.js'; import { crayon, crayonLine } from './core/crayon.js';
+scene({ id: 'gd', start: 0, end: 8, bg: '#061423', build(ctx) {
+  shader(ctx, DEEP, { uni: t => ({ depth: .25, rays: .8, cst: .5 }) }); const a = gold(ctx, '性格设定', { x: 960, y: 130, size: 230, align: 'center' }); a.in(.2); goldLine(ctx, { x: 960, y: 450, w: 1300 }).in(.3); const v = gold(ctx, '大肥鱼', { x: 120, y: 160, size: 190, vertical: true }); v.in(.4, { style: 'slam', stagger: .16 }); goldStars(ctx, { x: 340, y: 760, t: 1, size: 84 }); const p = goldPanel(ctx, { x: 1240, y: 520, w: 560, h: 420 }); p.in(.8); const e = gold(ctx, '能量', { x: 760, y: 560, size: 120 }); e.in(.6, { style: 'rise' }); e.peel(2.4, 1.2); a.peel(4, 1.3); crayonLine(ctx, [[560, 290], [960, 250], [1420, 300]], 3, { w: 30 });
+} });

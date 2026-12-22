@@ -1,7 +1,7 @@
 """替我听声音：python listen.py 文件… → 每条的前几个声音类别 + 起音时刻、尾长、响度"""
 import sys, subprocess, numpy as np, zipfile, warnings; warnings.filterwarnings('ignore')
 from ai_edge_litert.interpreter import Interpreter
-M='/tmp/claude-0/s/289075798705/scratchpad/models/yamnet.tflite'
+M='./models/yamnet.tflite'
 LAB=zipfile.ZipFile(M).read('yamnet_label_list.txt').decode().splitlines(); I=Interpreter(M); I.allocate_tensors(); IN=I.get_input_details()[0]; OUT=I.get_output_details()[0]; n=IN['shape'][-1]
 def load(f,sr): r=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','f32le','-ac','1','-ar',str(sr),'-'],capture_output=True).stdout; return np.frombuffer(r,np.float32).copy()
 def tags(f,k=4,per=False):

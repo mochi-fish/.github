@@ -1,0 +1,3 @@
+import { scene, setCut } from './core/film.js'; setCut({ b01: { start: 0, end: 8 } }); const K = await import('./core/kit.js'), { drawRing } = await import('./core/hud.js');
+scene({ id: 'k1', start: 0, end: 4, bg: '#0A1A33', build(ctx) { const g = ctx.canvas(); ctx.draw((t, T) => { g.clear(); K.pillar(g.g, { T, w: 420 }); }); K.fakeOwner(ctx).in(0); } });
+scene({ id: 'k2', start: 4, end: 8, bg: K.BIG.bg, build(ctx) { const g = ctx.canvas(); ctx.draw((t, T) => { g.clear(); for (const x of [360, 1560]) K.pillar(g.g, { T, cx: x, w: 480, k: .8, core: 0 }); g.g.translate(K.BIG.x, K.BIG.y); drawRing(g.g, { v: 97, gold: 1, R: K.BIG.R, num: true }); }); } });

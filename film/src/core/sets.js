@@ -1,0 +1,16 @@
+// 不止一场要用的布景：聊天框里的特写（b01/b07/b10）、海底遗迹（b02）
+import { W, H, img } from './film.js'; import { layer, shader } from './fx.js'; import { bubble } from './kit.js';
+/** b01 的背景：她的聊天窗里头，暖白虚化。b07 / b10 的脸部特写用同一个，返回 {el, room} */
+export function chatRoom(ctx, { parent = ctx.root, z = 0 } = {}) {
+  const b = ctx.el('div.fill', { zIndex: z, overflow: 'hidden', background: 'linear-gradient(115deg,#FFE9C9 0%,#FFF4E2 46%,#FFFBF3 100%)' }, parent); const r = ctx.el('img.abs', { left: -330, top: -170, width: 2360, opacity: .34, filter: 'blur(16px) saturate(1.1)' }, b); r.src = img('/assets/bg/room.webp').src;
+  ctx.el('div.fill', { background: 'radial-gradient(1100px 760px at 78% 36%, rgba(255,255,255,.96), rgba(255,250,240,.82) 46%, rgba(255,244,226,0) 78%)' }, b); return { el: b, room: r };
+}
+export const LINE1 = ['楼下那只橘猫又来了，', '我给它起名叫麻薯，', '胖得走不动'];
+export function catBubble(ctx, { parent = ctx.root, z = 20, right = 1856, y = 318, font = 74 } = {}) { return bubble(ctx, 'me', LINE1.map((s, i) => `<span class="ln" data-l="${i}" style="transform-origin:0% 60%;display:block;width:max-content">${s.replace('橘猫', '<span class="cat" style="display:inline-block">橘猫</span>').replace('麻薯', '<span class="ms" style="display:inline-block">麻薯</span>')}</span>`).join(''), { right, y, font, parent, z }); }
+const RAYS = `uniform float k;void main(){vec2 p=uv;p.x*=res.x/res.y;vec2 s=vec2(.50*res.x/res.y,1.22);vec2 q=p-s;float an=atan(q.x,-q.y),r=length(q);float a=0.;a+=smoothstep(.42,.95,vn(vec2(an*8.+t*.16,t*.12)))*.7;a+=smoothstep(.5,1.,vn(vec2(an*19.-t*.22,t*.17+4.)))*.5;a*=smoothstep(1.75,.1,r);float c=caus(mod(vec2(p.x*4.6,p.y*7.5+t*.05),6.2831)-250.,t*.5+11.)*smoothstep(.34,0.,uv.y);vec3 col=vec3(.55,.88,1.)*a*.62+vec3(.6,.95,1.)*c*.42;gl_FragColor=vec4(col*k,1.);}`;
+/** 海底遗迹大景：三层视差 + 光柱焦散 + 金尘。放进 cam.el 里，返回各层（b02 两次用到） */
+export function seaStage(ctx, cam, { z = 0 } = {}) {
+  const box = ctx.el('div.fill', { zIndex: z }, cam.el), L = {}, FW = W + 300, FH = H + 168; const stick = (e, d) => ctx.draw(() => { const dx = cam.p.cx - 960, dy = cam.p.cy - 540; e.style.transform = `translate(${dx * (1 - d)}px,${dy * (1 - d)}px)`; });
+  for (const [n, d, zi] of [['sea_far', .30, 0], ['sea_mid', .72, 2], ['sea_fore', 1.4, 12]]) { const g = ctx.el('div.abs', { left: -150, top: -84, width: FW, height: FH, zIndex: zi }, box), src = img(`/assets/set/${n}.webp`).src; const i = ctx.el('img.abs', { left: 0, top: 0, width: FW, height: FH }, g); i.src = src; const m = ctx.el('img.abs', { left: FW - 1, top: 0, width: FW, height: FH, transform: 'scaleX(-1)' }, g); m.src = src; L[n] = g; stick(g, d); }
+  L.rays = shader(ctx, RAYS, { parent: box, res: .25, z: 3, blend: 'screen', uni: () => ({ k: 1 }), x: -150, y: -84, w: FW, h: FH }); stick(L.rays.cv, .1); const d1 = layer(ctx, { parent: box, z: 4, x: -150, w: FW }); d1.ambient({ n: 60, dir: [14, -26], size: [3, 13], shape: 'soft', colors: ['#FFE9A8', '#FFF8DC', '#BFF0FF'], alpha: [.3, .95], seed: 8, twinkle: .6 }); d1.ambient({ n: 16, dir: [6, -80], size: [8, 30], shape: 'bubble', colors: ['#E6FBFF'], alpha: [.3, .8], seed: 4 }); stick(d1.c.cv, .5); const d2 = layer(ctx, { parent: box, z: 14, x: -150, w: FW }); d2.ambient({ n: 12, dir: [40, -34], size: [40, 130], shape: 'soft', colors: ['#FFE9A8', '#9FE8FF'], alpha: [.10, .30], seed: 12 }); stick(d2.c.cv, .2); L.box = box; return L;
+}
