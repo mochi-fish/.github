@@ -12,31 +12,34 @@
 
 > 给大肥鱼拍宣传片，她负责拆台。
 >
-> 想养一只，先装 dsh-fish 这一个：
+> 不用全装，缺哪样装哪样：
+> 只想要她｜dsh-fish：没有人设面板，开局只有三句话，剩下的她自己长
+> 只嫌聊满了被代写｜trillion-context：开了「不代写」，摘要由她自己写；折起来的原话在这条会话里还能翻回来
+> QQ 里也想是她｜fish-sessionless（桥和账本，配着 dsh-fish 用）：QQ 私聊、群、桌面走同一条会话，要手动配
+> 她的身体｜vrc-body，独立程序：在你自己的 VRChat 里动一动（桌面模式，默认关；她听不见、看不到、不出声；要 Windows + WSL + N 卡和装好骨架的 Avatar；不保证不封号，先读风险说明）
+>
+> 拿不准就先装 dsh-fish 这一个：
 > dsh plugin --profile desktop add "@ssamurias/dsh-fish"
 > 装完重启 DSH，打开 设置 → 大肥鱼。Windows 提示找不到 dsh，看置顶评论第 1 条。
+> 都在 GitHub 组织 mochi-fish，全部开源。早期版本，边养边改；陪伴向的开关大多默认关，要哪样开哪样。
 >
-> 片里四样都开源，GitHub 搜 mochi-fish：
-> 她是谁｜dsh-fish：没有人设面板，开局只有三句话，剩下的她自己长
-> 她住哪｜fish-sessionless：QQ 私聊、群、桌面是同一个她；桥和账本配好后，群里那几轮翻不了旧账和日记，你自己在群里叫她也一样
-> 她怎么记｜trillion-context：开了「不代写」，摘要就由她自己写；折起来的原话在这条会话里还能翻回来
-> 她的身体｜vrc-body：在你自己的 VRChat 里动一动（桌面模式，默认关；她听不见也看不到画面；不保证不封号，先读风险说明）
-> 早期版本，边养边改。陪伴向的开关大多默认关，要哪样开哪样。
+> 片里那三张实测纸怎么测的、题目和原始结果，都在 github.com/mochi-fish/.github 的 film/evidence，没赢的也写在里面。
 >
 > 角色「大肥鱼」© ZipZipPipe（space.bilibili.com/4168597），CC BY-NC-SA 4.0，有改编。本片同样以 CC BY-NC-SA 4.0 发布，不接商单、不开收益。
-> 配音、配乐、部分音效由 ElevenLabs 生成；她的各种姿势由 Gemini 照着原形象改绘，背景和小猫也是 Gemini 画的；动画是代码逐帧做的。片中对话都是演示，星图用的是示例数据。
-> trillion-context 派生自 ranxianglei 的 billion-context（github.com/ranxianglei/billion-context）；vrc-body 的动作服务器派生自 HoppouAI/ProjectGabriel-Remastered，动作模型 Kimodo / ARDY 来自 NVIDIA。社区项目，和 DeepSeek、DSH、VRChat 官方没有关系。
+> 配音用自己部署的 Fish Audio Drama 3 生成（Built with Fish Audio）；配乐和部分音效由 ElevenLabs 生成；她的各种姿势由 Gemini 照着原形象改绘，背景和小猫也是 Gemini 画的；动画是代码逐帧做的。片中对话除了写明「实测」的都是演示，星图用的是示例数据。
+> trillion-context 派生自 ranxianglei 的 billion-context（github.com/ranxianglei/billion-context）；vrc-body 派生自 HoppouAI/ProjectGabriel-Remastered，动作模型 Kimodo / ARDY 来自 NVIDIA。社区项目，和 DeepSeek、DSH、VRChat 官方没有关系。
 
 ## 置顶评论
 
 > 装之前看一眼：
 > 1. Windows 提示找不到 dsh，就用它自己目录里的那个："<DSH 安装目录>/resources/runtime/cli/bin/dsh.cmd" plugin --profile desktop add "@ssamurias/dsh-fish"。PowerShell 里最前面加一个 & 和空格。
 > 2. desktop 是桌面版的 profile 名，别的 profile 换成自己的名字。第一次装不用退出 DSH；升级、重装要先完全退出。
-> 3. trillion-context 的「不代写」和中文检索都要自己打开，写在 ~/.config/trillion-context/trillion-context.json 的 compress 里：`"noGhostwrite": true`、`"search": { "engine": "cjk" }`。不开的话，对话满了可能由后台模型替她写摘要。
-> 4. 她要用得上折叠和翻旧账，得在 dsh-fish 的工具白名单里放行 compress、search_context、decompress；要在 QQ 上说话，再放行 im_send。
+> 3. trillion-context 的「不代写」和中文检索都要自己打开，写在 ~/.config/trillion-context/trillion-context.json 的 compress 里：`"noGhostwrite": true`、`"search": { "engine": "cjk" }`。不开「不代写」，对话满了可能由后台模型替她写摘要；开了以后，她要是一直不整理，写满了会回不了话，关掉开关、重启就能接回来。中文检索开了以后，常搜日期和号码的反而更难搜中。
+> 4. 和 dsh-fish 一起装，她要用得上折叠和翻旧账，得在 设置 → 大肥鱼 → 插件 里放行 compress、search_context、decompress；要在 QQ 上说话，再放行 im_send。
 > 5. 接 QQ 要 dsh-onebot-qq 和一个 OneBot v11 实现。桥要手动写进 cordis.patch.yml，桥和账本认同一份身份文件，没配好之前门不会自己关。桥和账本目前支持到 DSH 0.3.0，更高的版本会被跳过，不报错。
-> 6. 群聊隔离还没做完：群里那几轮，她手边仍然有私聊的上下文，门拦的是翻旧账和日记这类工具。
-> 7. 搬家只能在新的一局还没开始前做，已经养起来的那只导不进去。带得走人设正文（2000 字以内）、称呼、工具白名单；天数、疤、日记带不走。
+> 6. 群聊隔离还没做完：群里那几轮，刚聊过的私聊还在她眼前，门只拦翻旧账和日记这类工具。
+> 7. 桥有个已知毛病：聊久以后，发给模型的内容里可能丢掉她的身份那一段。进度看 github.com/mochi-fish/fish-sessionless/issues/33。
+> 8. 搬家只能在新的一局还没开始前做，已经养起来的那只导不进去。带得走人设正文（2000 字以内）、称呼、工具白名单；天数、疤、日记带不走。
 
 ## 投稿时要勾的
 
@@ -44,3 +47,4 @@
 - 不要开创作激励、充电专属、商单：角色许可是非商业。
 - 字幕已经压在画面里，`.srt` 可以另外传成 CC 字幕。
 - 封面 16:10，文件在成片旁边。
+- 发片之前先看两件事：`film/evidence` 在 mochi-fish/.github 的 main 分支上打得开；fish-sessionless 的 33 号 issue 修好没有，修好发版了就把置顶第 7 条删掉。

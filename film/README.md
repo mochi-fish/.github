@@ -1,6 +1,6 @@
 # 《看我干嘛》源工程
 
-mochi-fish 的介绍片，2 分 59 秒，1080p60。画面是代码逐帧画的（HTML + GSAP + Canvas + WebGL），再过一遍后期、混音，压成视频。时间轴是确定的，同一份源码重渲，画面不会变。
+mochi-fish 的介绍片，5 分 48 秒，1080p60。画面是代码逐帧画的（HTML + GSAP + Canvas + WebGL），再过一遍后期、混音，压成视频。时间轴是确定的，同一份源码重渲，画面不会变。
 
 ## 授权
 
@@ -29,14 +29,14 @@ mochi-fish 的介绍片，2 分 59 秒，1080p60。画面是代码逐帧画的�
 
 ## 怎么渲
 
-要 Node 22、Python 3.11 以上、ffmpeg 和 Playwright 的 Chromium。没有显卡也能渲，只是慢：4 核机器渲一遍 1080p60 要一个多小时。
+要 Node 22、Python 3.11 以上、ffmpeg 和 Playwright 的 Chromium。没有显卡也能渲，只是慢：4 核机器渲一遍 1080p60 要两个多小时。
 
 `tools/` 里的脚本按「`film/` 的上一级有个 Python 虚拟环境 `venv/`」来找解释器，里面要装 `numpy opencv-python-headless pillow soundfile scipy librosa pedalboard pyloudnorm pypinyin fonttools brotli`。
 
 下面这几样太大或者不该放进来，没进仓库，第一次要自己补：
 
 - `fonts/`：把上面列的字体按 `src/base.css` 里的文件名放好，跑 `python tools/subset.py` 裁小。
-- `assets/clips/`：录像序列，几百 MB。星图用 `starfilm/` 里的脚本录；b06 那段用 `node tools/clip.cjs b06 4.0 13.6 30 b06` 拍。
+- `assets/clips/`：录像序列，几百 MB。星图用 `starfilm/` 里的脚本录；b06 那段用 `node tools/clip.cjs b06 5.9 17.7 30 b06` 拍。
 - `audio/` 里存的是 ogg；`data/music.json`、`audio/sfx.json` 指着哪个文件，就用哪个。配音的单句录音不放进仓库，字幕和口型的时刻在 `data/vo.json` 里，没有录音也能渲画面。
 
 ```bash
@@ -60,7 +60,7 @@ ffmpeg -i out/m60.mp4 -i out/mix.wav -map 0:v -map 1:a \
   -c:v libx264 -preset slow -crf 17 -maxrate 40M -bufsize 60M -profile:v high -level 4.2 -pix_fmt yuv420p \
   -x264-params aq-mode=3:aq-strength=0.9:keyint=120:min-keyint=1 \
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv \
-  -c:a aac -b:a 320k -ar 48000 -t 179.65 -movflags +faststart out/film.mp4
+  -c:a aac -b:a 320k -ar 48000 -t 348.30 -movflags +faststart out/film.mp4
 ```
 
 改了某一场，只重渲那一场：在渲中间片那条命令后面加 `--redo b03,b10@2-6`（场号，可以带场内的秒数范围）。看单帧用 `tools/sheet.cjs`，从成片里抽帧用 `tools/strip.py`。
