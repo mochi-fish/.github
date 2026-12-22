@@ -46,9 +46,13 @@ for c in cues:
     if c.get('lp'): y=Pedalboard([LowpassFilter(c['lp'])])(y.T,SR).T
     if c.get('wet'): y=np.concatenate([y,np.zeros((int(1.5*SR),2),np.float32)]); y=Pedalboard([Reverb(.75,.4,c['wet'],1-c['wet']*.5)])(y.T,SR).T
     t=c['T']-(max(0,b['peak']-c.get('from',0))/r if c.get('align')=='peak' else 0); place(keep if c.get('keep') else fxb,y,t,c.get('gain',0)-6,c.get('pan',0))
-base=Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
+VOICE=J('vo/voice.json',{}); lost=[]
+# 每副嗓子一套均衡。mira（Drama 3 克隆的）天生闷一点：600 赫兹附近鼓、5 千赫以上少，12 千赫以上没有，补到和片子别的声音差不多亮
+base=Pedalboard([HighpassFilter(95),PeakFilter(250,1.5,.9),PeakFilter(640,-3.6,1.),PeakFilter(3400,1.4,.9),PeakFilter(6400,5.,.9),HighShelfFilter(9000,2.5),Compressor(-22,3,4,90)]) if VOICE.get('dir')=='mira' else Pedalboard([HighpassFilter(95),PeakFilter(320,-1.8,1.),PeakFilter(3400,1.8,.9),HighShelfFilter(9500,2.2),Compressor(-22,3,4,90)])
 for k in vo['order']:
-    l=vo['lines'][k]; y=wav(f'audio/vo/{k}.wav'); y=np.concatenate([y,np.zeros((int(1.2*SR),2),np.float32)]); y=base(y.T,SR).T
+    l=vo['lines'][k]; f0=f'audio/vo/{k}.wav'
+    if not any(os.path.exists(f0[:-4]+e) for e in ('.wav','.ogg')): lost.append(k); continue
+    y=wav(f0); y=np.concatenate([y,np.zeros((int(1.2*SR),2),np.float32)]); y=base(y.T,SR).T
     for f in (l.get('fx') or '').split('+'):
         if f: y=Pedalboard(FX[f])(y.T,SR).T
     place(voc,y,l['start'],l.get('gain',0)+1.5)
@@ -72,4 +76,4 @@ def seg(b):
     try: return round(M.integrated_loudness(b),1)
     except Exception: return None
 if len(sys.argv)>3: a0,b0=float(sys.argv[2]),float(sys.argv[3]); mix=mix[int(a0*SR):int(b0*SR)]
-sf.write(sys.argv[1],mix,SR,subtype='PCM_24'); up=ss.resample_poly(mix,4,1,axis=0); print('缺音效' ,sorted(miss)) if miss else None; print(f'响度 {M.integrated_loudness(mix):.1f} LUFS 真峰值 {20*np.log10(np.abs(up).max()):.1f} dB｜人声{seg(voc)} 音效{seg(fxb)} 配乐{seg(mb) if mus else "无"}')
+sf.write(sys.argv[1],mix,SR,subtype='PCM_24'); up=ss.resample_poly(mix,4,1,axis=0); print('缺音效' ,sorted(miss)) if miss else None; print('缺配音',len(lost),'句') if lost else None; print(f'响度 {M.integrated_loudness(mix):.1f} LUFS 真峰值 {20*np.log10(np.abs(up).max()):.1f} dB｜人声{seg(voc)} 音效{seg(fxb)} 配乐{seg(mb) if mus else "无"}')

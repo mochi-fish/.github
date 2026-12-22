@@ -1,4 +1,4 @@
-{"voice": "deepseek-mira", "jobs": [
+{"voice": "换成你自己的音色名", "jobs": [
 {"id": "b01a.s.cool", "text": "[没睡醒，冷冷地斜你一眼，慢悠悠]看我……干嘛。", "n": 2, "gap": 2.5, "sec": 1.57, "temperature": 0.7, "top_p": 0.7},
 {"id": "b01a.s.hot", "text": "[没睡醒，冷冷地斜你一眼，慢悠悠]看我……干嘛。", "n": 2, "gap": 2.5, "sec": 1.57, "temperature": 1.0, "top_p": 0.9},
 {"id": "b01a.t.cool", "text": "[冷冷的，没好气，拖着音]看——我干嘛。", "n": 1, "gap": 2.5, "sec": 1.57, "temperature": 0.7, "top_p": 0.7},

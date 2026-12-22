@@ -3,5 +3,17 @@
     "profile/assets/banner.jpg",
     "film/assets/**",
     "film/audio/**"
+  ],
+  "allow": [
+    {
+      "path": "film/evidence/search/seed-*/corpus.txt",
+      "rule": "qq-context",
+      "reason": "程序随机编的门锁密码和步数（5～6 位数），同一行有「私聊」两个字才被当成号码；语料是 search/bin/corpus.mjs 编的，不含真人"
+    },
+    {
+      "path": "film/evidence/search/seed-*/raw/*.json",
+      "rule": "qq-context",
+      "reason": "各家从上面那份语料里搜出来的句子，另有几个被截断的消息编号，不含真人"
+    }
   ]
 }

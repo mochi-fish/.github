@@ -21,7 +21,7 @@ footer button{font:inherit;border:1px solid var(--blue);background:none;color:va
 <script>{
 const $=q=>document.querySelector(q),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},pick={},KEY='kanwoganma-pick'
 try{Object.assign(pick,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-const NAME={zh:'中文语气',en:'英文语气',no:'不写语气',x:'慢版',scene:'整场连着说',hot:'放开',cool:'收着',brk:'停顿标签',nl:'换行',tag:'标音',plain:'不标音'},ORDER='b01 b02 b03 b04 pa1 b05 b06 b07 pa2 b08 b09 pa3 b10 set b11 b12'.split(' ')
+const NAME={zh:'中文语气',en:'英文语气',no:'不写语气',x:'慢版',s:'字中间停一下',t:'拖长音',scene:'整场连着说',hot:'放开',cool:'收着',brk:'停顿标签',nl:'换行',tag:'标音',plain:'不标音'},ORDER='b01 b02 b03 b04 pa1 b05 b06 b07 pa2 b08 b09 pa3 b10 set b11 b12'.split(' ')
 const count=()=>{const k=Object.keys(pick);$('#have').textContent=k.length?'你选了 '+k.length+' 句':'还没选'}
 let ac,now=null,chain=0;const buf={}
 const halt=()=>{if(now){now.src.onended=null;try{now.src.stop()}catch{}now.box?.classList.remove('on');const d=now.done;now=null;d?.(false)}}

@@ -6,18 +6,20 @@ mochi-fish 的介绍片，2 分 59 秒，1080p60。画面是代码逐帧画的�
 
 - 大肥鱼的形象出自 [@ZipZipPipe](https://space.bilibili.com/4168597)，CC BY-NC-SA 4.0。`assets/poses/` 里的立绘在它的基础上改编、拆件、绑骨。
 - 所以 `assets/`、`audio/` 和成片也按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 走：署名、不商用、相同方式共享。仓库根上的 MIT 不管这个目录。
-- 配音、配乐、部分音效由 ElevenLabs 生成；其余音效是代码合成的，主题那几个音和八音盒用 FluidR3 音色库弹出来。她的各种姿势由 Gemini 照着原形象改绘，再拆件绑骨；背景和小猫也是 Gemini 画的。
+- 配音由自己部署的 [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) 生成（Built with Fish Audio）。配乐、部分音效由 ElevenLabs 生成；其余音效是代码合成的，主题那几个音和八音盒用 FluidR3 音色库弹出来。她的各种姿势由 Gemini 照着原形象改绘，再拆件绑骨；背景和小猫也是 Gemini 画的。
 - 手写字的笔画来自 hanzi-writer-data（Make Me a Hanzi，Arphic Public License）。字体都是 SIL OFL：昭源环方、思源黑体、思源宋体、站酷快乐体、霞鹜漫黑、JetBrains Mono、Google Sans、Cinzel。
-- 片里提到的 vrc-body，动作服务器派生自 HoppouAI/ProjectGabriel-Remastered，动作模型 Kimodo / ARDY 来自 NVIDIA；trillion-context 派生自 [billion-context](https://github.com/ranxianglei/billion-context)。
+- 片里提到的 vrc-body，派生自 HoppouAI/ProjectGabriel-Remastered，动作模型 Kimodo / ARDY 来自 NVIDIA；trillion-context 派生自 [billion-context](https://github.com/ranxianglei/billion-context)。
 
 ## 目录
 
 | 目录 | 里面是什么 |
 | --- | --- |
-| `script/` | 定稿分镜：每一拍的画面、台词、字、声音 |
+| `script/` | 分镜：`FINAL.md` 是第一版，`V2.md` 是第二版改了什么，两份打架的时候听 `V2.md` 的 |
 | `src/core/` | 时间轴、节拍表、人物木偶、特效、界面层、公用部件 |
-| `src/scenes/` | 每场一个文件，`b01` 到 `b12`；`subs` 字幕、`hud` 界面、`marks` 小字贯穿全片 |
-| `vo/` | 台词、声音设置、每句选用的录音 |
+| `src/scenes/` | 每场一个文件：`b01` 到 `b12` 是正片，`pa1`、`pa2`、`pa3` 是三张实测纸，`set` 是「不用全装」；`subs` 字幕、`hud` 界面、`marks` 小字贯穿全片 |
+| `vo/` | 台词、每句开口的时刻、选用了哪一遍录音 |
+| `voicekit/` | 配音用的录音清单和脚本：每句写了几种演法，交给 Drama 3 去录 |
+| `evidence/` | 片里三张实测纸的测法、题目、原始结果和核对脚本，没赢的也在里面 |
 | `booth/` | 录音棚：配音、音效、主题动机、配乐 |
 | `art/` | 生图用的提示词和客户端 |
 | `starfilm/` | 用示例数据录 dsh-fish 真的记忆星图页面 |
@@ -35,7 +37,7 @@ mochi-fish 的介绍片，2 分 59 秒，1080p60。画面是代码逐帧画的�
 
 - `fonts/`：把上面列的字体按 `src/base.css` 里的文件名放好，跑 `python tools/subset.py` 裁小。
 - `assets/clips/`：录像序列，几百 MB。星图用 `starfilm/` 里的脚本录；b06 那段用 `node tools/clip.cjs b06 4.0 13.6 30 b06` 拍。
-- `audio/` 里存的是 ogg；`data/vo.json`、`audio/sfx.json` 指着哪个文件，就用哪个。
+- `audio/` 里存的是 ogg；`data/music.json`、`audio/sfx.json` 指着哪个文件，就用哪个。配音的单句录音不放进仓库，字幕和口型的时刻在 `data/vo.json` 里，没有录音也能渲画面。
 
 ```bash
 npm install

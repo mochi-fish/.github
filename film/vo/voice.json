@@ -1,8 +1,5 @@
 {
- "id": "ByhETIclHirOlWnWKhHc",
- "name": "ShanShan",
- "speed": 1.0,
- "stability": 0.35,
- "similarity": 0.8,
- "takes": 3
+ "dir": "mira",
+ "name": "自己部署的 Fish Audio Drama 3，参考音色 换成你自己的音色名",
+ "speed": 1.0
 }

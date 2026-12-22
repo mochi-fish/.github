@@ -1,4 +1,4 @@
-{"voice": "deepseek-mira", "jobs": [
+{"voice": "换成你自己的音色名", "jobs": [
 {"id": "b01a.x.cool", "text": "[刚被吵醒，冷冷的，没好气，说得很慢]看我干嘛。", "n": 2, "gap": 2.5, "sec": 1.57, "temperature": 0.7, "top_p": 0.7},
 {"id": "b01a.x.hot", "text": "[刚被吵醒，冷冷的，没好气，说得很慢]看我干嘛。", "n": 1, "gap": 2.5, "sec": 1.57, "temperature": 1.0, "top_p": 0.9},
 {"id": "b01b.zh.cool", "text": "[平平淡淡地纠正，不紧不慢]胖的是[emphasis]猫。", "n": 2, "sec": 1.76, "temperature": 0.7, "top_p": 0.7},

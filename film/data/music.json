@@ -1,8 +1,8 @@
 [
 {
 "file": "audio/music/b02_theme.wav",
-"at": 7.688,
-"dur": 8.765,
+"at": 7.6047,
+"dur": 8.75,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -10,7 +10,7 @@
 },
 {
 "file": "audio/music/b03_box.wav",
-"at": 21.9,
+"at": 21.8333,
 "dur": 3.72,
 "gain": 0,
 "fi": 0.002,
@@ -19,7 +19,7 @@
 },
 {
 "file": "audio/music/b03_scroll.wav",
-"at": 27.25,
+"at": 27.1833,
 "dur": 4.52,
 "gain": 0,
 "fi": 0.002,
@@ -28,8 +28,8 @@
 },
 {
 "file": "audio/music/b03_sneak1.wav",
-"at": 39.1,
-"dur": 4.665,
+"at": 39.0333,
+"dur": 4.64,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -37,8 +37,8 @@
 },
 {
 "file": "audio/music/b03_sneak2.wav",
-"at": 44.5,
-"dur": 1.79,
+"at": 44.4333,
+"dur": 1.69,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -46,7 +46,7 @@
 },
 {
 "file": "audio/music/b03_sneak3.wav",
-"at": 47.2,
+"at": 47.1333,
 "dur": 3.4,
 "gain": 0,
 "fi": 0.002,
@@ -55,7 +55,7 @@
 },
 {
 "file": "audio/music/b03_swell.wav",
-"at": 50.9,
+"at": 50.8333,
 "dur": 3.6,
 "gain": 0,
 "fi": 0.002,
@@ -64,7 +64,7 @@
 },
 {
 "file": "audio/music/b04_mirror.wav",
-"at": 55.0,
+"at": 54.9333,
 "dur": 7.72,
 "gain": 0,
 "fi": 0.002,
@@ -73,7 +73,7 @@
 },
 {
 "file": "audio/music/b04_water.wav",
-"at": 63.988,
+"at": 63.9213,
 "dur": 8.05,
 "gain": 0,
 "fi": 0.002,
@@ -82,8 +82,8 @@
 },
 {
 "file": "audio/music/pa1_tpl.wav",
-"at": 71.81,
-"dur": 3.195,
+"at": 71.7433,
+"dur": 3.42,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -91,8 +91,8 @@
 },
 {
 "file": "audio/music/pa1_count.wav",
-"at": 75.365,
-"dur": 10.945,
+"at": 75.523,
+"dur": 10.72,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -100,7 +100,7 @@
 },
 {
 "file": "audio/music/b05_sneak1.wav",
-"at": 86.77,
+"at": 86.7033,
 "dur": 6.58,
 "gain": 0,
 "fi": 0.002,
@@ -109,8 +109,8 @@
 },
 {
 "file": "audio/music/b05_sneak2.wav",
-"at": 106.25,
-"dur": 4.235,
+"at": 106.1833,
+"dur": 4.22,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -118,7 +118,7 @@
 },
 {
 "file": "audio/music/b06_organ.wav",
-"at": 113.83,
+"at": 113.7633,
 "dur": 2.96,
 "gain": 0,
 "fi": 0.002,
@@ -127,7 +127,7 @@
 },
 {
 "file": "audio/music/b06_hold.wav",
-"at": 125.65,
+"at": 125.5833,
 "dur": 6.18,
 "gain": 0,
 "fi": 0.002,
@@ -136,7 +136,7 @@
 },
 {
 "file": "audio/music/b07_rew.wav",
-"at": 131.95,
+"at": 131.8833,
 "dur": 2.5,
 "gain": 0,
 "fi": 0.002,
@@ -145,8 +145,8 @@
 },
 {
 "file": "audio/music/b07_battle.wav",
-"at": 138.965,
-"dur": 4.905,
+"at": 138.908,
+"dur": 4.895,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -154,8 +154,8 @@
 },
 {
 "file": "audio/music/b07_write.wav",
-"at": 147.25,
-"dur": 6.12,
+"at": 147.1833,
+"dur": 5.675,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -163,7 +163,7 @@
 },
 {
 "file": "audio/music/b07_fold.wav",
-"at": 154.15,
+"at": 154.0833,
 "dur": 3.75,
 "gain": 0,
 "fi": 0.002,
@@ -172,30 +172,30 @@
 },
 {
 "file": "audio/music/b07_box.wav",
-"at": 162.15,
-"dur": 3.36,
+"at": 162.0833,
+"dur": 3.305,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
 "duck": 7,
 "auto": [
 [
-162.14999999999998,
+162.08329999999998,
 -10
 ],
 [
-162.56999999999996,
+162.50329999999997,
 -10
 ],
 [
-162.74999999999997,
+162.68329999999997,
 0
 ]
 ]
 },
 {
 "file": "audio/music/pa2_count.wav",
-"at": 169.79,
+"at": 169.7233,
 "dur": 14.18,
 "gain": 0,
 "fi": 0.002,
@@ -204,7 +204,7 @@
 },
 {
 "file": "audio/music/b08_chip1.wav",
-"at": 184.75,
+"at": 184.6833,
 "dur": 2.4,
 "gain": 0,
 "fi": 0.002,
@@ -213,7 +213,7 @@
 },
 {
 "file": "audio/music/b08_chip2.wav",
-"at": 190.75,
+"at": 190.6833,
 "dur": 2.6,
 "gain": 0,
 "fi": 0.002,
@@ -222,7 +222,7 @@
 },
 {
 "file": "audio/music/b08_chip3.wav",
-"at": 193.35,
+"at": 193.2833,
 "dur": 3.19,
 "gain": 0,
 "fi": 0.002,
@@ -231,7 +231,7 @@
 },
 {
 "file": "audio/music/b09_pad.wav",
-"at": 203.95,
+"at": 203.8833,
 "dur": 17.93,
 "gain": 0,
 "fi": 0.002,
@@ -240,7 +240,7 @@
 },
 {
 "file": "audio/music/b09_n1.wav",
-"at": 224.0,
+"at": 223.9333,
 "dur": 4.2,
 "gain": 0,
 "fi": 0.002,
@@ -249,7 +249,7 @@
 },
 {
 "file": "audio/music/b09_n2.wav",
-"at": 224.45,
+"at": 224.3833,
 "dur": 4.2,
 "gain": 0,
 "fi": 0.002,
@@ -258,7 +258,7 @@
 },
 {
 "file": "audio/music/b09_n3.wav",
-"at": 224.9,
+"at": 224.8333,
 "dur": 4.2,
 "gain": 0,
 "fi": 0.002,
@@ -267,7 +267,7 @@
 },
 {
 "file": "audio/music/b09_n4.wav",
-"at": 225.35,
+"at": 225.2833,
 "dur": 4.2,
 "gain": 0,
 "fi": 0.002,
@@ -276,7 +276,7 @@
 },
 {
 "file": "audio/music/b09_warm1.wav",
-"at": 228.65,
+"at": 228.5833,
 "dur": 3.5,
 "gain": 0,
 "fi": 0.002,
@@ -285,7 +285,7 @@
 },
 {
 "file": "audio/music/b09_warm2.wav",
-"at": 231.85,
+"at": 231.7833,
 "dur": 4.0,
 "gain": 0,
 "fi": 0.002,
@@ -294,8 +294,8 @@
 },
 {
 "file": "audio/music/b10_carnival.wav",
-"at": 235.25,
-"dur": 3.36,
+"at": 235.1833,
+"dur": 3.19,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -303,8 +303,8 @@
 },
 {
 "file": "audio/music/b10_sneak1.wav",
-"at": 246.45,
-"dur": 6.45,
+"at": 246.3833,
+"dur": 7.045,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -312,8 +312,8 @@
 },
 {
 "file": "audio/music/b10_box.wav",
-"at": 255.74,
-"dur": 3.01,
+"at": 255.603,
+"dur": 3.08,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -321,8 +321,8 @@
 },
 {
 "file": "audio/music/set_tpl.wav",
-"at": 269.05,
-"dur": 3.325,
+"at": 268.9833,
+"dur": 3.05,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -330,8 +330,8 @@
 },
 {
 "file": "audio/music/set_count.wav",
-"at": 272.905,
-"dur": 12.415,
+"at": 272.563,
+"dur": 12.69,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -339,7 +339,7 @@
 },
 {
 "file": "audio/music/b11_guitar.wav",
-"at": 285.4,
+"at": 285.3333,
 "dur": 11.98,
 "gain": 0,
 "fi": 0.002,
@@ -348,7 +348,7 @@
 },
 {
 "file": "audio/music/b11_four.wav",
-"at": 296.15,
+"at": 296.0833,
 "dur": 1.2,
 "gain": 0,
 "fi": 0.002,
@@ -357,8 +357,8 @@
 },
 {
 "file": "audio/music/b12_hit.wav",
-"at": 310.155,
-"dur": 1.195,
+"at": 309.993,
+"dur": 1.47,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,
@@ -366,8 +366,8 @@
 },
 {
 "file": "audio/music/b12_end.wav",
-"at": 311.94,
-"dur": 8.91,
+"at": 312.053,
+"dur": 8.73,
 "gain": 0,
 "fi": 0.002,
 "fo": 0.01,

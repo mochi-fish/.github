@@ -1,4 +1,4 @@
-{"voice": "deepseek-mira", "jobs": [
+{"voice": "换成你自己的音色名", "jobs": [
 {"id": "b01a.zh.hot", "text": "[冷冷的，没好气，语调往下沉]看我干嘛。", "n": 2, "sec": 0.98, "temperature": 1.0, "top_p": 0.9},
 {"id": "b01a.zh.cool", "text": "[冷冷的，没好气，语调往下沉]看我干嘛。", "n": 2, "sec": 0.98, "temperature": 0.7, "top_p": 0.7},
 {"id": "b01a.en.hot", "text": "[cold, flat, mildly annoyed]看我干嘛。", "n": 2, "sec": 0.98, "temperature": 1.0, "top_p": 0.9},

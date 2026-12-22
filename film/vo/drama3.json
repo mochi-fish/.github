@@ -1,4 +1,4 @@
-{"voice": "deepseek-mira", "lines": {
+{"voice": "换成你自己的音色名", "lines": {
 "b01a": {"zh": "[冷冷的，没好气，语调往下沉]看我干嘛。", "en": "[cold, flat, mildly annoyed]看我干嘛。", "x": "[刚被吵醒，冷冷的，没好气，说得很慢]看我干嘛。", "s": "[没睡醒，冷冷地斜你一眼，慢悠悠]看我……干嘛。", "t": "[冷冷的，没好气，拖着音]看——我干嘛。"},
 "b01b": {"zh": "[平平淡淡地纠正，不紧不慢]胖的是[emphasis]猫。", "en": "[deadpan, correcting someone, unhurried]胖的是[emphasis]猫。", "x": "[平平淡淡地纠正，慢悠悠的]胖的，是猫。"},
 "b01c": {"zh": "[又羞又恼，扯着嗓子大喊]才不是大肥鱼！", "en": "[angry, embarrassed, shouting]才不是大肥鱼！", "x": "[又羞又恼，扯着嗓子大喊，喊到破音]才不是大肥鱼——！"},
