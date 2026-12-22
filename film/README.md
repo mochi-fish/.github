@@ -54,7 +54,7 @@ npm install && npm install --no-save playwright@1.63.0 && npx playwright install
 node tools/beats.cjs && node tools/cues.cjs && ../venv/bin/python tools/mix.py out/mix.wav
 ```
 
-声音混好以后，一条命令出片。b06 的小画面、全片画面、压片、体检和审片小样都在里面，哪个浏览器自己倒了，会换一个重渲那一段；整个断了就再跑一遍，渲好的段不会重来：
+声音混好以后，一条命令出片。b06 的小画面、全片画面、压片、体检和审片小样都在里面，哪个浏览器自己倒了（截不到图，或者图形进程崩过、WebGL 画的东西没了），会换一个重渲那一段；整个断了就再跑一遍，渲好的段不会重来：
 
 ```bash
 WORKERS=4 bash tools/final.sh out/mix.wav
