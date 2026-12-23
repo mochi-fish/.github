@@ -17,9 +17,9 @@ R=(--m /src/main.js --fps 60 --scale 1 --out $M --workers $W --crf 11 --preset v
 for i in 1 2 3; do GRAIN_K=0.5 node tools/render.cjs "${R[@]}" && break; [ $i = 3 ] && exit 1; echo "[$(date +%T)] 断了，接着渲（第 $((i+1)) 遍）"; done
 echo "[$(date +%T)] 画面好了：$(ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets,width,height -of csv=p=0 $M)"
 case $A in *.m4a) AC=(-c:a copy);; *) AC=(-c:a aac -b:a 320k -ar 48000);; esac
-ffmpeg -v error -y -i $M -i "$A" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 17 -maxrate 40M -bufsize 60M -profile:v high -level 4.2 -pix_fmt yuv420p \
+ffmpeg -v error -y -i $M -i "$A" -i tools/film.ffmeta -map 0:v -map 1:a -map_metadata 2 -c:v libx264 -preset slow -crf 17 -maxrate 40M -bufsize 60M -profile:v high -level 4.2 -pix_fmt yuv420p \
   -x264-params aq-mode=3:aq-strength=0.9:keyint=120:min-keyint=1 -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv "${AC[@]}" -t $T -movflags +faststart \
-  -metadata title='看我干嘛｜mochi-fish' -metadata copyright='角色「大肥鱼」© ZipZipPipe（space.bilibili.com/4168597），有改编；本片 CC BY-NC-SA 4.0（creativecommons.org/licenses/by-nc-sa/4.0）；编剧、动画、剪辑、实测 Claude；配音由 AI 合成：Fish Audio Drama 3（Built with Fish Audio）+ 音色模型 yu1大肥鱼 by 铭言sir（space.bilibili.com/386992101，CC BY-NC-SA 4.0，模型未改动）；配乐 ElevenLabs；社区项目，非官方' "$O"
+  "$O"
 echo "[$(date +%T)] 成片 $(stat -c %s "$O") 字节 $(sha256sum "$O" | cut -c1-64)"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,nb_frames,duration,bit_rate -of compact=p=0 "$O"
 ../venv/bin/python tools/qc.py "$O" > out/qc.txt 2>&1 || true

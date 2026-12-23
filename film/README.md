@@ -35,7 +35,7 @@ mochi-fish 的介绍片，6 分 01 秒（正片 5 分 48 秒，后面跟 13 秒�
 
 ## 怎么渲
 
-要 Node 22、Python 3.11 以上、ffmpeg 和 Playwright 的 Chromium。没有显卡也能渲，只是慢：4 核机器渲一遍 1080p60 要两个多小时。
+要 Node 22、Python 3.11 以上、ffmpeg 和 Playwright 的 Chromium。没有显卡也能渲，只是慢：4 核机器渲一遍 1080p60 要两个多小时，20 核的机器开 8 个浏览器大约 50 分钟。
 
 `tools/` 里的脚本按「`film/` 的上一级有个 Python 虚拟环境 `venv/`」来找解释器，里面要装 `numpy opencv-python-headless pillow soundfile scipy librosa pedalboard pyloudnorm pypinyin fonttools brotli`。
 
@@ -64,6 +64,12 @@ WORKERS=4 bash tools/final.sh out/mix.wav
 
 ```bash
 REDO=b03,b10@2-6 bash tools/final.sh out/mix.wav
+```
+
+只改了声音，画面不用重压，换一下就行：
+
+```bash
+bash tools/resound.sh out/mix.wav
 ```
 
 看单帧用 `tools/sheet.cjs`，从成片里抽帧用 `tools/strip.py`，查有没有字掉到系统字体上用 `tools/fontcheck.cjs`。
