@@ -49,7 +49,7 @@
 | 仓库 | 定位 | 管哪一件事 | 许可 |
 |---|---|---|---|
 | **[`dsh-fish`](https://github.com/mochi-fish/dsh-fish)** | 人格诞生与自主成长插件 | **「她是谁、如何长大」** —— 没有捏人设面板，默认从空白养起；在日常相处、自主刷 B 站、做作品、记跨天便条、睡前自省与立场检验中自然形成认知与性格。 | MIT |
-| **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** | 单会话（Sessionless）长期陪伴架构主仓 | **「一份生活史，每次只带眼前合适的部分」** —— 她终身只住一条主会话，回复全部落回同一份主日志；主人轮走**主链**照旧放行，群聊与来客轮过**失败即关（Fail-Closed）工具门**并分流**受众链**，岸边由**模型外证据账**（只存指针与带盐哈希，零原文）全程记账对账。桥 `fish-bridge`、证据账、受众门、身份配置、中文规则包、隐私扫描都在这里，各自发成 npm 包；另带一份 Linux + Docker 参考部署（`deploy/linux-docker`）。 | MIT |
+| **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** | 单会话（Sessionless）长期陪伴架构主仓 | **「一份生活史，每次只带眼前合适的部分」** —— 她终身只住一条主会话，回复全部落回同一份主日志；主人轮走**主链**照旧放行，群聊与来客轮过**失败即关（Fail-Closed）工具门**并分流**受众链**，岸边由**模型外证据账**（只存指针与带盐哈希，零原文）全程记账对账。桥 `fish-bridge`、Telegram 接入、B 站直播插件 `fish-live`、证据账、受众门、身份配置、中文规则包、隐私扫描都在这里，各自发成 npm 包；另带一份 Linux + Docker 参考部署（`deploy/linux-docker`）。 | MIT |
 | **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** | 面向长期陪伴场景的上下文管理代理 | **「折掉的不等于丢掉：原话一直在」** —— 派生自面向代码工程任务的 [`billion-context`](https://github.com/ranxianglei/billion-context)，转为**长期陪伴类上下文管理**：越过水位只催她亲手折叠而绝不代写摘要，定制中文单双字 BM25 原话检索、`around` 前后文展开、旧话相对日期括号注记与多模型平滑切换护栏。npm 包名 `@mochi-fish/trillion-context`；从 `billion-context` 换过来时旧配置照读、旧数据目录原地沿用。 | MIT + 署名 |
 | **[`vrc-body`](https://github.com/mochi-fish/vrc-body)** | VRChat 里的身体 | **「借主人开着的桌面 VRChat 动起来、在头顶说话」** —— 身体进程按 60 Hz 用 OSC 驱动 avatar、排队发聊天框、出事把身体交还给游戏；动作服务器在 [ProjectGabriel-Remastered](https://github.com/HoppouAI/ProjectGabriel-Remastered) 上加 Kimodo 引擎与按 avatar 标定的重定向。桥里的 VRChat 那一条缺省关。**用的是你自己的 VRChat 账号，先读仓库里的风险说明。** | AGPL-3.0-only |
 
@@ -60,6 +60,8 @@
 | [`@ssamurias/dsh-fish`](https://www.npmjs.com/package/@ssamurias/dsh-fish) | dsh-fish | DSH 插件：人格诞生与自主成长（包名沿用迁入组织前的发布者） |
 | [`@mochi-fish/fish-bridge`](https://www.npmjs.com/package/@mochi-fish/fish-bridge) | fish-sessionless | DSH 插件：一条会话接 QQ、群、桌面，管来话怎么送进来、回话怎么发出去、哪一轮能用哪些工具 |
 | [`@mochi-fish/fish-ledger`](https://www.npmjs.com/package/@mochi-fish/fish-ledger) | fish-sessionless | DSH 插件：无原文证据账、受众工具门、url-public 先解析再判 |
+| [`@mochi-fish/fish-telegram`](https://www.npmjs.com/package/@mochi-fish/fish-telegram) | fish-sessionless | DSH 插件：把 Telegram 接进同一条会话 |
+| [`@mochi-fish/fish-live`](https://www.npmjs.com/package/@mochi-fish/fish-live) | fish-sessionless | DSH 插件：B 站直播。弹幕递给她，她决定说什么；带语音、舞台页和直播控制台 |
 | [`@mochi-fish/audience`](https://www.npmjs.com/package/@mochi-fish/audience) | fish-sessionless | 按受众与工具白名单判定的纯函数门，零依赖 |
 | [`@mochi-fish/ledger-core`](https://www.npmjs.com/package/@mochi-fish/ledger-core) | fish-sessionless | 证据账核心：带盐 HMAC 指纹、渠道假名、单写者追加日志与三方对账，零依赖 |
 | [`@mochi-fish/config`](https://www.npmjs.com/package/@mochi-fish/config) | fish-sessionless | 主人和陪伴体的身份配置：读一份 JSON、核过、冻住；读不到就当没有主人 |
@@ -78,7 +80,7 @@
 2. **陪伴体的记忆只由她自己落笔，原物层永远只读**  
    代码任务的压缩器可以让旁路小模型后台代写进度摘要，陪伴体不行——代笔会抹掉她的口吻与立场。折掉的旧事只是退出了眼前的请求，原话、原事件与压缩块原文永远原封不动留在原物层，证据账只记去哪找的指针与哈希。
 3. **重确定性机制，拒黑盒双写**  
-   不引重型图数据库、不在每轮背后强塞未过滤的自动回忆、不用模型去猜约定改没改（状态只认明确句式，查不清就记「未知」），每一层改造均支持独立验证与成对回退。
+   不引重型图数据库、不用模型去猜约定改没改（状态只认明确句式，查不清就记「未知」），外部记忆的自动回忆缺省关、开不开由主人定，每一层改造均支持独立验证与成对回退。
 
 ---
 
@@ -93,7 +95,7 @@
 - **[`vrc-body`](https://github.com/mochi-fish/vrc-body)** — **A body in VRChat** (AGPL-3.0-only): drives the avatar of the owner's own desktop-mode VRChat over OSC at 60 Hz and queues chatbox lines, with a watchdog that hands the body back to the game; the motion server builds on [ProjectGabriel-Remastered](https://github.com/HoppouAI/ProjectGabriel-Remastered) with a Kimodo engine and per-avatar calibrated retargeting. It runs on your own VRChat account: read the risk notes first.
 - **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** — **Companion Context Management Proxy** (forked from [`billion-context`](https://github.com/ranxianglei/billion-context)): Re-targets coding-task compression toward **long-term companionship** — self-written folding only (`noGhostwrite`), CJK unigram+bigram BM25 verbatim recall with `around` expansion, execution-time relative-date annotations, and multi-model switching guards, all behind default-off switches verified byte-identical (`E0-wire`) to upstream when off. Published as `@mochi-fish/trillion-context`; switching over from `billion-context` keeps reading the old config and uses the old data directories in place.
 
-The bridge (`@mochi-fish/fish-bridge`), the ledger, the audience gate, the identity config, the Chinese rule pack, the privacy scanner and the OneBot recorder are all on npm under [`@mochi-fish`](https://www.npmjs.com/org/mochi-fish); new versions are published from GitHub Actions via trusted publishing, with provenance. `fish-sessionless` also ships a reference Linux + Docker deployment (`deploy/linux-docker`).
+The bridge (`@mochi-fish/fish-bridge`), the Telegram and Bilibili live-streaming plugins, the ledger, the audience gate, the identity config, the Chinese rule pack, the privacy scanner and the OneBot recorder are all on npm under [`@mochi-fish`](https://www.npmjs.com/org/mochi-fish); new versions are published from GitHub Actions via trusted publishing, with provenance. `fish-sessionless` also ships a reference Linux + Docker deployment (`deploy/linux-docker`).
 
 ## ⚖️ 许可与致谢
 
