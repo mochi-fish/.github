@@ -49,7 +49,8 @@
 | 仓库 | 定位 | 管哪一件事 | 许可 |
 |---|---|---|---|
 | **[`dsh-fish`](https://github.com/mochi-fish/dsh-fish)** | 人格诞生与自主成长插件 | **「她是谁、如何长大」** —— 没有捏人设面板，默认从空白养起；在日常相处、自主刷 B 站、做作品、记跨天便条、睡前自省与立场检验中自然形成认知与性格。 | MIT |
-| **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** | 单会话（Sessionless）长期陪伴架构主仓 | **「一份生活史，每次只带眼前合适的部分」** —— 她终身只住一条主会话，回复全部落回同一份主日志；主人轮走**主链**照旧放行，群聊与来客轮过**失败即关（Fail-Closed）工具门**并分流**受众链**，岸边由**模型外证据账**（只存指针与带盐哈希，零原文）全程记账对账。桥 `fish-bridge`、Telegram 接入、B 站直播插件 `fish-live`、证据账、受众门、身份配置、中文规则包、隐私扫描都在这里，各自发成 npm 包；另带一份 Linux + Docker 参考部署（`deploy/linux-docker`）。 | MIT |
+| **[`fish-sessionless`](https://github.com/mochi-fish/fish-sessionless)** | 单会话（Sessionless）长期陪伴架构主仓 | **「一份生活史，每次只带眼前合适的部分」** —— 她终身只住一条主会话，回复全部落回同一份主日志；主人轮走**主链**照旧放行，群聊与来客轮过**失败即关（Fail-Closed）工具门**并分流**受众链**，岸边由**模型外证据账**（只存指针与带盐哈希，零原文）全程记账对账。桥 `fish-bridge`、Telegram 接入、证据账、受众门、身份配置、中文规则包、隐私扫描都在这里，各自发成 npm 包；另带一份 Linux + Docker 参考部署（`deploy/linux-docker`）。 | MIT |
+| **[`fish-live`](https://github.com/mochi-fish/fish-live)** | B 站直播插件（彩排版） | **「弹幕递给她，她决定说什么」** —— 收弹幕、排队念出来，给 OBS 用的舞台页（可配 Live2D）和本机直播控制台，能一边播一边玩 Minecraft 或 RimWorld。npm 包名 `@mochi-fish/fish-live`。 | MIT |
 | **[`trillion-context`](https://github.com/mochi-fish/trillion-context)** | 面向长期陪伴场景的上下文管理代理 | **「折掉的不等于丢掉：原话一直在」** —— 派生自面向代码工程任务的 [`billion-context`](https://github.com/ranxianglei/billion-context)，转为**长期陪伴类上下文管理**：越过水位只催她亲手折叠而绝不代写摘要，定制中文单双字 BM25 原话检索、`around` 前后文展开、旧话相对日期括号注记与多模型平滑切换护栏。npm 包名 `@mochi-fish/trillion-context`；从 `billion-context` 换过来时旧配置照读、旧数据目录原地沿用。 | MIT + 署名 |
 | **[`vrc-body`](https://github.com/mochi-fish/vrc-body)** | VRChat 里的身体 | **「借主人开着的桌面 VRChat 动起来、在头顶说话」** —— 身体进程按 60 Hz 用 OSC 驱动 avatar、排队发聊天框、出事把身体交还给游戏；动作服务器在 [ProjectGabriel-Remastered](https://github.com/HoppouAI/ProjectGabriel-Remastered) 上加 Kimodo 引擎与按 avatar 标定的重定向。桥里的 VRChat 那一条缺省关。**用的是你自己的 VRChat 账号，先读仓库里的风险说明。** | AGPL-3.0-only |
 
@@ -61,7 +62,7 @@
 | [`@mochi-fish/fish-bridge`](https://www.npmjs.com/package/@mochi-fish/fish-bridge) | fish-sessionless | DSH 插件：一条会话接 QQ、群、桌面，管来话怎么送进来、回话怎么发出去、哪一轮能用哪些工具 |
 | [`@mochi-fish/fish-ledger`](https://www.npmjs.com/package/@mochi-fish/fish-ledger) | fish-sessionless | DSH 插件：无原文证据账、受众工具门、url-public 先解析再判 |
 | [`@mochi-fish/fish-telegram`](https://www.npmjs.com/package/@mochi-fish/fish-telegram) | fish-sessionless | DSH 插件：把 Telegram 接进同一条会话 |
-| [`@mochi-fish/fish-live`](https://www.npmjs.com/package/@mochi-fish/fish-live) | fish-sessionless | DSH 插件：B 站直播。弹幕递给她，她决定说什么；带语音、舞台页和直播控制台 |
+| [`@mochi-fish/fish-live`](https://www.npmjs.com/package/@mochi-fish/fish-live) | [fish-live](https://github.com/mochi-fish/fish-live) | DSH 插件：B 站直播。弹幕递给她，她决定说什么；带语音、舞台页和直播控制台 |
 | [`@mochi-fish/audience`](https://www.npmjs.com/package/@mochi-fish/audience) | fish-sessionless | 按受众与工具白名单判定的纯函数门，零依赖 |
 | [`@mochi-fish/ledger-core`](https://www.npmjs.com/package/@mochi-fish/ledger-core) | fish-sessionless | 证据账核心：带盐 HMAC 指纹、渠道假名、单写者追加日志与三方对账，零依赖 |
 | [`@mochi-fish/config`](https://www.npmjs.com/package/@mochi-fish/config) | fish-sessionless | 主人和陪伴体的身份配置：读一份 JSON、核过、冻住；读不到就当没有主人 |
